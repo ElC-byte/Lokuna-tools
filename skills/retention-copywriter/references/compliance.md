@@ -19,4 +19,4 @@ General guidance, not legal advice. Rules depend on where the customer lives, so
 
 If the user asks to skip an unsubscribe link or message people who opted out, say no and explain why.
 
-Official sources: [CAN-SPAM guide (US)](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business), [CASL (Canada)](https://crtc.gc.ca/eng/internet/anti.htm).
+Official sources: [CAN-SPAM guide (US)](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business), [anti-spam legislation (Canada)](https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en).
