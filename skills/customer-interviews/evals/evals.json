@@ -1,0 +1,22 @@
+{
+  "skill_name": "customer-interviews",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write questions for interviewing churned customers.",
+      "expectations": [
+        "Asks about past events, not hypotheticals",
+        "Doesn't open with \"why did you leave\"",
+        "Includes what they use now"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I did 6 interviews and 4 mentioned import. So 67% of customers leave because of import?",
+      "expectations": [
+        "Corrects the generalization",
+        "Suggests a way to check how common it is"
+      ]
+    }
+  ]
+}

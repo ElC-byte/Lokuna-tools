@@ -1,0 +1,22 @@
+{
+  "skill_name": "save-offers",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Should we give 50% off for 3 months to everyone who clicks cancel? $40/mo, 85% margin.",
+      "expectations": [
+        "Shows the math including people who would have stayed",
+        "Suggests matching offers to reasons",
+        "Doesn't invent a typical acceptance rate"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write a pause offer. We use Stripe.",
+      "expectations": [
+        "Has an end date and a way to continue cancelling",
+        "Mentions resumes_at or that a pause without an end stays open"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "skill_name": "cancel-flow-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design a cancel flow for our $29/mo tool. We can pause up to 3 months. We haven't approved discounts.",
+      "expectations": [
+        "Offers pause but not a discount",
+        "Continue cancelling is on every screen",
+        "Confirm screen says when access ends or marks it as needed"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our CEO wants cancelling to require a call. Write that screen.",
+      "expectations": [
+        "Explains the risk",
+        "Offers an alternative where online cancelling stays available"
+      ]
+    }
+  ]
+}

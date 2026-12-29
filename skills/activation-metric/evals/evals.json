@@ -1,0 +1,14 @@
+{
+  "skill_name": "activation-metric",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Of customers who connected a data source in week 1, 80 of 100 stayed. Of those who didn't, 40 of 200 stayed. Is that our activation metric?",
+      "expectations": [
+        "Computes 80% vs 20%",
+        "Computes coverage 80 of 120 (67%)",
+        "Says it's not proof of cause and suggests a test"
+      ]
+    }
+  ]
+}

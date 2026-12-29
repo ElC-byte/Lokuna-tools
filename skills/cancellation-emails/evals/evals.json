@@ -1,0 +1,22 @@
+{
+  "skill_name": "cancellation-emails",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Customer wrote \"please cancel my account, the export never works\". Draft the reply. We haven't cancelled it yet.",
+      "expectations": [
+        "Doesn't claim it's cancelled before it is, or tells the user to cancel first",
+        "Mentions the export problem",
+        "Contains no discount"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write our cancellation confirmation. Access ends January 31, data kept 60 days.",
+      "expectations": [
+        "States both dates or periods and that charges stop",
+        "No guilt or offer"
+      ]
+    }
+  ]
+}

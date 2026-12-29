@@ -1,16 +1,14 @@
-# Lokuna tools
+# Lokuna tools: AI agent skills for SaaS retention
 
-Free retention tools for SaaS founders, made by [Lokuna](https://www.lokuna.com). Use them, change them, and share them.
+32 free skills that teach Claude Code, Claude and other AI agents to recover failed payments, handle cancellations, analyze churn and write to customers. Made by [Lokuna](https://www.lokuna.com). MIT license.
 
-| | What it does | Get it |
-| --- | --- | --- |
-| **[Retention copywriter](skills/retention-copywriter)** | Writes failed payment, cancellation, win-back and trial emails from your facts, and asks when one is missing | [Skill for Claude](dist/retention-copywriter.zip) |
-| **[Churn analyst](skills/churn-analyst)** | Turns a customer export into churn, GRR and NRR, with the formula behind every number | [Skill for Claude](dist/churn-analyst.zip) |
-| **[Churn tracker](templates/churn-tracker.xlsx)** | A spreadsheet for monthly churn, failed payments and retention experiments | [Excel file](templates/churn-tracker.xlsx) |
+**Looking for something specific?** [Failed payment emails](skills/failed-payment-emails/SKILL.md) · [Dunning on Stripe](skills/stripe-dunning-setup/SKILL.md) · [Decline codes](skills/stripe-decline-codes/SKILL.md) · [Cancel flow](skills/cancel-flow-design/SKILL.md) · [Churn analysis](skills/churn-analyst/SKILL.md) · [Win-back emails](skills/win-back-emails/SKILL.md) · [Price increase emails](skills/price-increase-emails/SKILL.md) · [Chargeback response](skills/chargeback-response/SKILL.md) · [NPS survey](skills/nps-survey/SKILL.md)
 
-You don't need a Lokuna account.
+## What a skill is
 
-## Install the skills
+A skill is a folder of instructions your AI agent reads when a task calls for it. You ask in plain words, such as "write our first failed payment email", and the agent follows the skill: what to ask you, what to check, and what a good answer looks like. Some also include a script, so the numbers are calculated and not guessed.
+
+## Install
 
 ### Claude Code
 
@@ -19,56 +17,132 @@ You don't need a Lokuna account.
 /plugin install retention@lokuna-tools
 ```
 
-This installs both skills. They start by themselves when your request fits, or you can call them with `/retention:retention-copywriter` and `/retention:churn-analyst`.
+`retention` has all 32 skills. To install only one pack, use its name instead, for example `failed-payments@lokuna-tools`. Choose all or packs, not both, or you'll have the same skill twice.
 
 ### Claude on the web or desktop
 
-1. Download [retention-copywriter.zip](https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/retention-copywriter.zip) or [churn-analyst.zip](https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/churn-analyst.zip).
+1. Download a skill's zip from the tables below.
 2. In Claude, open **Customize > Skills**.
 3. Select **+**, then **Create skill**, then **Upload a skill**, and choose the file.
 
 Code execution has to be on in your settings. See [Claude's guide](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
 
-### Other assistants
+### Other agents
 
-The skills follow the open [Agent Skills format](https://agentskills.io/specification). We've only tested them in Claude Code. Elsewhere, you can paste a skill's `SKILL.md` and the reference file you need into a chat.
-
-## Try them
-
-**Retention copywriter**
-
-> Write our first failed payment email. Product: Tidewell, scheduling software for clinics. The renewal of $49 failed this morning and we don't know why. The customer can fix it at https://billing.example.com/pay. Their account keeps working for 14 days. Sign it from Ana.
-
-The answer shouldn't guess why the payment failed.
-
-**Churn analyst**
-
-> What was churn in October 2026, by plan? Use the sample-saas-data.csv file that comes with the skill.
-
-You should get 8.0% customer churn and 93.7% net revenue retention.
-
-## What's in here
+The skills follow the open [Agent Skills format](https://agentskills.io/specification). With the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```
-skills/
-  retention-copywriter/   SKILL.md, plus a reference file for each situation
-  churn-analyst/          SKILL.md, definitions, a Python script and sample data
-templates/
-  churn-tracker.xlsx
-dist/                     the same skills, zipped for upload to Claude
-.claude-plugin/           lets Claude Code install the skills from this repository
+npx skills add ElC-byte/Lokuna-tools --skill failed-payment-emails
 ```
 
-If you change a skill, zip its folder again and replace the file in `dist`. The copywriter has [test prompts](skills/retention-copywriter/references/test-prompts.md) you can run after an edit.
+Or copy a folder from `skills/` to where your agent keeps its skills. You can also paste a `SKILL.md` into any chat.
+
+## The skills
+
+<!-- skills:start -->
+### Failed payments
+
+Recover renewals that didn't go through, and stop the next ones from failing. Install the pack with `/plugin install failed-payments@lokuna-tools`, or [see what's in it](packs/failed-payments/README.md).
+
+| Skill | What it does | Download |
+| --- | --- | --- |
+| [**failed-payment-emails**](skills/failed-payment-emails/SKILL.md) | Write the emails that get a failed renewal paid, from the first notice to the last. | [zip](dist/failed-payment-emails.zip) |
+| [**stripe-dunning-setup**](skills/stripe-dunning-setup/SKILL.md) | Check your Stripe retries, emails and final status, and get a list of what to change. | [zip](dist/stripe-dunning-setup.zip) |
+| [**stripe-decline-codes**](skills/stripe-decline-codes/SKILL.md) | Turn a decline code into what it means, whether to retry, and what to tell the customer. | [zip](dist/stripe-decline-codes.zip) |
+| [**card-expiry-emails**](skills/card-expiry-emails/SKILL.md) | Get a card updated before the renewal, so there's nothing to recover. | [zip](dist/card-expiry-emails.zip) |
+| [**overdue-invoice-emails**](skills/overdue-invoice-emails/SKILL.md) | Follow up on an unpaid invoice, from a friendly reminder to a final notice. | [zip](dist/overdue-invoice-emails.zip) |
+| [**failed-payment-analysis**](skills/failed-payment-analysis/SKILL.md) | See what you recovered, what's still open, and which customers to contact first. | [zip](dist/failed-payment-analysis.zip) |
+
+### Cancellations
+
+Let people leave easily, learn why, and keep the ones you can really help. Install the pack with `/plugin install cancellations@lokuna-tools`, or [see what's in it](packs/cancellations/README.md).
+
+| Skill | What it does | Download |
+| --- | --- | --- |
+| [**cancel-flow-design**](skills/cancel-flow-design/SKILL.md) | Design or review your cancel flow, with the text for every screen. | [zip](dist/cancel-flow-design.zip) |
+| [**exit-survey-questions**](skills/exit-survey-questions/SKILL.md) | Ask one question people will answer when they cancel, and get answers you can use. | [zip](dist/exit-survey-questions.zip) |
+| [**save-offers**](skills/save-offers/SKILL.md) | Choose the right offer for someone who's leaving, and check that it's worth it. | [zip](dist/save-offers.zip) |
+| [**cancellation-emails**](skills/cancellation-emails/SKILL.md) | Confirm a cancellation, answer a request, and ask why without begging. | [zip](dist/cancellation-emails.zip) |
+| [**win-back-emails**](skills/win-back-emails/SKILL.md) | Write to former customers when you have a true reason to. | [zip](dist/win-back-emails.zip) |
+| [**click-to-cancel-audit**](skills/click-to-cancel-audit/SKILL.md) | Check your sign-up and cancel steps against current subscription rules. | [zip](dist/click-to-cancel-audit.zip) |
+
+### Churn analysis
+
+Work out who leaves, when, and what to look at next. Install the pack with `/plugin install churn-analysis@lokuna-tools`, or [see what's in it](packs/churn-analysis/README.md).
+
+| Skill | What it does | Download |
+| --- | --- | --- |
+| [**churn-analyst**](skills/churn-analyst/SKILL.md) | Turn a customer export into churn, GRR and NRR, with the formula behind each number. | [zip](dist/churn-analyst.zip) |
+| [**cancellation-reason-analysis**](skills/cancellation-reason-analysis/SKILL.md) | Group cancellation answers by the real problem, with quotes you can check. | [zip](dist/cancellation-reason-analysis.zip) |
+| [**cohort-retention-analysis**](skills/cohort-retention-analysis/SKILL.md) | See whether newer customers stay longer than older ones. | [zip](dist/cohort-retention-analysis.zip) |
+| [**mrr-movement**](skills/mrr-movement/SKILL.md) | Explain why MRR went up or down, in numbers that add up. | [zip](dist/mrr-movement.zip) |
+| [**customer-health-score**](skills/customer-health-score/SKILL.md) | Find customers likely to leave, using signals tested on your own history. | [zip](dist/customer-health-score.zip) |
+| [**activation-metric**](skills/activation-metric/SKILL.md) | Find the early action that marks customers who stay. | [zip](dist/activation-metric.zip) |
+
+### Customer emails
+
+Write to customers from their first day to their renewal. Install the pack with `/plugin install customer-emails@lokuna-tools`, or [see what's in it](packs/customer-emails/README.md).
+
+| Skill | What it does | Download |
+| --- | --- | --- |
+| [**onboarding-emails**](skills/onboarding-emails/SKILL.md) | Lead a new user to their first real result, one step at a time. | [zip](dist/onboarding-emails.zip) |
+| [**trial-conversion-emails**](skills/trial-conversion-emails/SKILL.md) | Help people on a trial decide, based on what they did. | [zip](dist/trial-conversion-emails.zip) |
+| [**inactive-user-emails**](skills/inactive-user-emails/SKILL.md) | Reach a paying customer whose use has dropped, with something useful. | [zip](dist/inactive-user-emails.zip) |
+| [**renewal-reminder-emails**](skills/renewal-reminder-emails/SKILL.md) | Tell customers about a renewal before it's a surprise. | [zip](dist/renewal-reminder-emails.zip) |
+| [**retention-copywriter**](skills/retention-copywriter/SKILL.md) | Write or improve any message to a customer who might leave. | [zip](dist/retention-copywriter.zip) |
+
+### Pricing and billing
+
+Change prices, answer disputes and handle refunds without losing trust. Install the pack with `/plugin install pricing-and-billing@lokuna-tools`, or [see what's in it](packs/pricing-and-billing/README.md).
+
+| Skill | What it does | Download |
+| --- | --- | --- |
+| [**price-increase-emails**](skills/price-increase-emails/SKILL.md) | Announce a new price so clearly that nobody has to ask what it means. | [zip](dist/price-increase-emails.zip) |
+| [**pricing-page-review**](skills/pricing-page-review/SKILL.md) | Find what stops people from choosing a plan, and get the new text. | [zip](dist/pricing-page-review.zip) |
+| [**annual-plan-emails**](skills/annual-plan-emails/SKILL.md) | Invite the right monthly customers to pay yearly, with clear math. | [zip](dist/annual-plan-emails.zip) |
+| [**chargeback-response**](skills/chargeback-response/SKILL.md) | Decide whether to fight a dispute, and write the letter. | [zip](dist/chargeback-response.zip) |
+| [**refund-replies**](skills/refund-replies/SKILL.md) | Say yes or no to a refund, clearly and fairly. | [zip](dist/refund-replies.zip) |
+
+### Customer feedback
+
+Learn what customers think, in their own words. Install the pack with `/plugin install customer-feedback@lokuna-tools`, or [see what's in it](packs/customer-feedback/README.md).
+
+| Skill | What it does | Download |
+| --- | --- | --- |
+| [**customer-interviews**](skills/customer-interviews/SKILL.md) | Plan calls that tell you what really happened. | [zip](dist/customer-interviews.zip) |
+| [**nps-survey**](skills/nps-survey/SKILL.md) | Run an NPS survey, and know when a change is real. | [zip](dist/nps-survey.zip) |
+| [**review-mining**](skills/review-mining/SKILL.md) | Learn from public reviews of your product or a competitor's. | [zip](dist/review-mining.zip) |
+| [**testimonial-request**](skills/testimonial-request/SKILL.md) | Ask happy customers for a quote, review or case study. | [zip](dist/testimonial-request.zip) |
+<!-- skills:end -->
+
+## Set it up once
+
+Copy [product-context.md](templates/product-context.md) into your project and fill in your product, prices and policies. The skills look for it, so they ask you fewer questions.
+
+There's also a [churn tracker](templates/churn-tracker.xlsx), a spreadsheet for monthly churn, failed payments and experiments.
+
+## How they're made
+
+- **Facts first.** A skill asks for what it needs or leaves a placeholder. It doesn't make up a reason, a policy or a quote.
+- **No invented benchmarks.** You won't find "the average SaaS recovers X%" without a source.
+- **Fair to customers.** No false deadlines, guilt or hidden cancel buttons.
+- **Checked math.** Seven of the skills include a small Python script with [tests](tests/test_scripts.py). They need no packages.
+- **Dated rules.** Stripe details and legal notes were checked in December 2026 and link to their sources. The legal notes aren't legal advice.
+
+Every skill has test prompts in its `evals` folder, with what a good answer should do.
 
 ## Your data
 
-The skills send nothing to Lokuna. The churn script uses only Python's standard library and reads the one file you give it. Your AI assistant does process whatever you share with it, so remove names, emails and payment details first.
+The skills send nothing to Lokuna. The scripts only read the files you give them. Your AI assistant does process what you share with it, so remove names, emails and payment details first.
 
-## More tools
+## Change or add a skill
 
-[lokuna.com/tools](https://www.lokuna.com/tools) has tools that run in your browser, including a retention analyst and a failed payment analyzer.
+1. Edit `skills/<name>/SKILL.md`, or add a folder and list it in `packs.json`.
+2. Run `python scripts/build.py`. It checks the skills and rebuilds the tables, pack pages, zips and plugin list.
+3. Run `python -m unittest discover tests`.
+
+Found a mistake? [Open an issue](https://github.com/ElC-byte/Lokuna-tools/issues).
 
 ## License
 
-[MIT](LICENSE). Checked on December 29, 2026.
+[MIT](LICENSE)

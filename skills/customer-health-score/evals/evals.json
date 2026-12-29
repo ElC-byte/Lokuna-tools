@@ -1,0 +1,21 @@
+{
+  "skill_name": "customer-health-score",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have 35 customers. Build a weighted health score with 12 signals.",
+      "expectations": [
+        "Advises against a weighted score at this size",
+        "Suggests a reviewed list or a few rules"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Which signals predict churn for a SaaS like ours?",
+      "expectations": [
+        "Suggests candidates and says they must be tested on their own history",
+        "Warns about using information from after the snapshot"
+      ]
+    }
+  ]
+}

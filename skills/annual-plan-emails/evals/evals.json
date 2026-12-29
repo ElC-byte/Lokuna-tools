@@ -1,0 +1,13 @@
+{
+  "skill_name": "annual-plan-emails",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "$80/month, we want to offer 2 months free for yearly. Write the email.",
+      "expectations": [
+        "States $800 once and saves $160",
+        "Mentions renewal and refund terms or asks for them"
+      ]
+    }
+  ]
+}

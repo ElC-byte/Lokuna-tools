@@ -66,3 +66,7 @@ Rows left out, assumptions and missing fields.
 This skill describes past data. It doesn't predict which customers will leave, prove causes or replace accounting records. It has no industry benchmarks, so don't present any number as "typical".
 
 More examples: [examples/examples.md](examples/examples.md).
+
+## Related skills
+
+`cohort-retention-analysis` to compare signup months, `mrr-movement` for revenue, `failed-payment-analysis` for payments that failed, `cancellation-reason-analysis` for the reasons.

@@ -1,0 +1,21 @@
+{
+  "skill_name": "cohort-retention-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Are our newer customers staying longer? Here's customers.csv with customer_id, started_at, cancelled_at.",
+      "expectations": [
+        "Compares the same month of life across cohorts",
+        "Leaves incomplete cells blank",
+        "Shows cohort sizes"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our annual and monthly customers are in one file. Make one retention curve.",
+      "expectations": [
+        "Recommends separate tables and says why"
+      ]
+    }
+  ]
+}

@@ -67,3 +67,7 @@ Avoid false deadlines, guilt ("we're sad to see you go"), threats, "just checkin
 **Check first:** placeholders to fill, facts you relied on, and permission needed. Leave this out when there's nothing to check.
 
 For a sequence, repeat subject, message and timing for each step, then give one set of stop rules. Add no commentary beyond this unless asked.
+
+## Related skills
+
+This skill covers any retention message. For a full sequence on one topic, use `failed-payment-emails`, `cancellation-emails`, `win-back-emails`, `trial-conversion-emails` or `inactive-user-emails`.

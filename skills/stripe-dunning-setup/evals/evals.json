@@ -1,0 +1,22 @@
+{
+  "skill_name": "stripe-dunning-setup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit our Stripe dunning. Smart Retries is on at the default, subscriptions get cancelled at the end, and our app locks people out as soon as status isn't active.",
+      "expectations": [
+        "Flags that past_due customers are locked out on the first failure",
+        "Asks about or lists unknown email settings",
+        "Doesn't promise a recovery rate"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A customer updated their card in our app but Stripe keeps charging the old one. Why?",
+      "expectations": [
+        "Explains the subscription default payment method takes priority over the customer default",
+        "Says to update the field the failed payment used"
+      ]
+    }
+  ]
+}

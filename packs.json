@@ -1,0 +1,536 @@
+[
+  {
+    "id": "failed-payments",
+    "title": "Failed payments",
+    "line": "Recover renewals that didn't go through, and stop the next ones from failing.",
+    "skills": [
+      {
+        "name": "failed-payment-emails",
+        "title": "Failed payment emails",
+        "line": "Write the emails that get a failed renewal paid, from the first notice to the last.",
+        "try": "Write our first failed payment email. Product: Tidewell. $49 failed this morning and we don't know why. The account works for 14 more days. Sign it from Ana.",
+        "get": [
+          "A sequence tied to your retries and grace period",
+          "Wording for each decline reason",
+          "Stop rules, so nobody who paid gets chased"
+        ],
+        "keywords": [
+          "dunning email",
+          "payment declined email"
+        ]
+      },
+      {
+        "name": "stripe-dunning-setup",
+        "title": "Stripe dunning setup",
+        "line": "Check your Stripe retries, emails and final status, and get a list of what to change.",
+        "try": "Audit our Stripe dunning. Smart Retries is on the default setting, and we cancel after the last try.",
+        "get": [
+          "Where each setting is and what to change it to",
+          "The webhook and access mistakes to look for",
+          "A test plan for a Stripe sandbox"
+        ],
+        "keywords": [
+          "smart retries",
+          "past due",
+          "involuntary churn"
+        ]
+      },
+      {
+        "name": "stripe-decline-codes",
+        "title": "Stripe decline codes",
+        "line": "Turn a decline code into what it means, whether to retry, and what to tell the customer.",
+        "try": "This charge failed with do_not_honor. What should I do, and what do I tell the customer?",
+        "get": [
+          "63 Stripe and bank codes",
+          "Which ones are worth retrying",
+          "A message for the customer that doesn't embarrass anyone"
+        ],
+        "keywords": [
+          "card declined",
+          "do not honor",
+          "code 51"
+        ]
+      },
+      {
+        "name": "card-expiry-emails",
+        "title": "Card expiry emails",
+        "line": "Get a card updated before the renewal, so there's nothing to recover.",
+        "try": "A customer's card expires on March 31 and their plan renews on April 3. When do we email, and what do we say?",
+        "get": [
+          "A rule for who really needs an email",
+          "Messages for email, the app and yearly plans",
+          "A schedule counted back from the charge"
+        ],
+        "keywords": [
+          "card expiring",
+          "update payment method",
+          "pre-dunning"
+        ]
+      },
+      {
+        "name": "overdue-invoice-emails",
+        "title": "Overdue invoice emails",
+        "line": "Follow up on an unpaid invoice, from a friendly reminder to a final notice.",
+        "try": "Invoice 1042 for $4,800 was due on December 1. We wrote once and got no answer. Write the next email.",
+        "get": [
+          "Five stages, from before the due date to the final notice",
+          "Replies to the usual delays",
+          "No threats you can't back up"
+        ],
+        "keywords": [
+          "payment reminder email",
+          "past due invoice",
+          "collections"
+        ]
+      },
+      {
+        "name": "failed-payment-analysis",
+        "title": "Failed payment analysis",
+        "line": "See what you recovered, what's still open, and which customers to contact first.",
+        "try": "Here's our invoice export. How much did we recover last quarter, and who should I contact today?",
+        "get": [
+          "A script that does the math from your export",
+          "Recovery rate and time to recover, by decline reason",
+          "A ranked list of who to contact"
+        ],
+        "keywords": [
+          "recovery rate",
+          "involuntary churn",
+          "dunning report"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cancellations",
+    "title": "Cancellations",
+    "line": "Let people leave easily, learn why, and keep the ones you can really help.",
+    "skills": [
+      {
+        "name": "cancel-flow-design",
+        "title": "Cancel flow design",
+        "line": "Design or review your cancel flow, with the text for every screen.",
+        "try": "Design a cancel flow for our $29 a month tool. We can offer a pause of up to 3 months, but no discounts.",
+        "get": [
+          "Every screen, with the exact text",
+          "One option matched to each reason",
+          "Checks for dark patterns"
+        ],
+        "keywords": [
+          "cancellation flow",
+          "offboarding",
+          "voluntary churn"
+        ]
+      },
+      {
+        "name": "exit-survey-questions",
+        "title": "Exit survey questions",
+        "line": "Ask one question people will answer when they cancel, and get answers you can use.",
+        "try": "Write an exit survey for our project management app. We need to choose between integrations and onboarding.",
+        "get": [
+          "A main question and options",
+          "A follow-up for each answer",
+          "How to record the answers"
+        ],
+        "keywords": [
+          "cancellation survey",
+          "churn survey"
+        ]
+      },
+      {
+        "name": "save-offers",
+        "title": "Save offers",
+        "line": "Choose the right offer for someone who's leaving, and check that it's worth it.",
+        "try": "Should we give 50% off for 3 months to everyone who clicks cancel? We charge $40 a month at an 85% margin.",
+        "get": [
+          "The math, including people who'd have stayed anyway",
+          "An offer for each reason",
+          "Rules, text and billing settings"
+        ],
+        "keywords": [
+          "retention offer",
+          "pause subscription",
+          "cancellation discount"
+        ]
+      },
+      {
+        "name": "cancellation-emails",
+        "title": "Cancellation emails",
+        "line": "Confirm a cancellation, answer a request, and ask why without begging.",
+        "try": "A customer wrote \"please cancel, the export never works\". Draft the reply.",
+        "get": [
+          "A clear confirmation",
+          "Replies to people who ask to cancel",
+          "A founder's question people answer"
+        ],
+        "keywords": [
+          "cancellation confirmation",
+          "offboarding email"
+        ]
+      },
+      {
+        "name": "win-back-emails",
+        "title": "Win-back emails",
+        "line": "Write to former customers when you have a true reason to.",
+        "try": "We shipped the Slack integration that 12 former customers asked for. Write the email.",
+        "get": [
+          "Who to contact and who to leave alone",
+          "A message for each reason people left",
+          "Consent and stop rules"
+        ],
+        "keywords": [
+          "we miss you email",
+          "reactivation"
+        ]
+      },
+      {
+        "name": "click-to-cancel-audit",
+        "title": "Click-to-cancel audit",
+        "line": "Check your sign-up and cancel steps against current subscription rules.",
+        "try": "We sell to people in California and the UK. They sign up online but have to email us to cancel. What do we need to fix?",
+        "get": [
+          "Checks for the US, UK, EU and Canada, with sources",
+          "Gaps ranked by urgency",
+          "Questions for your lawyer"
+        ],
+        "keywords": [
+          "auto-renewal law",
+          "ROSCA",
+          "DMCC",
+          "dark patterns"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "churn-analysis",
+    "title": "Churn analysis",
+    "line": "Work out who leaves, when, and what to look at next.",
+    "skills": [
+      {
+        "name": "churn-analyst",
+        "title": "Churn analyst",
+        "line": "Turn a customer export into churn, GRR and NRR, with the formula behind each number.",
+        "try": "Use sample-saas-data.csv. What was churn in October 2026, by plan?",
+        "get": [
+          "A script that does the math",
+          "Churn by plan, tenure or segment",
+          "What to check next"
+        ],
+        "keywords": [
+          "churn rate",
+          "GRR",
+          "NRR"
+        ]
+      },
+      {
+        "name": "cancellation-reason-analysis",
+        "title": "Cancellation reason analysis",
+        "line": "Group cancellation answers by the real problem, with quotes you can check.",
+        "try": "Here are 80 answers from our cancel survey. What are people really telling us?",
+        "get": [
+          "Themes with exact quotes and counts",
+          "A script that checks every quote",
+          "Rare but serious issues, listed separately"
+        ],
+        "keywords": [
+          "customer feedback analysis",
+          "survey analysis"
+        ]
+      },
+      {
+        "name": "cohort-retention-analysis",
+        "title": "Cohort retention analysis",
+        "line": "See whether newer customers stay longer than older ones.",
+        "try": "Are customers who joined this summer staying longer than last year's?",
+        "get": [
+          "A cohort table from your customer list",
+          "A fair comparison between groups",
+          "Where people drop off"
+        ],
+        "keywords": [
+          "cohort analysis",
+          "retention curve"
+        ]
+      },
+      {
+        "name": "mrr-movement",
+        "title": "MRR movement",
+        "line": "Explain why MRR went up or down, in numbers that add up.",
+        "try": "MRR barely moved last month. What happened?",
+        "get": [
+          "New, expansion, contraction and churned revenue",
+          "GRR and NRR for each month",
+          "The customers behind the change"
+        ],
+        "keywords": [
+          "MRR waterfall",
+          "NRR",
+          "board report"
+        ]
+      },
+      {
+        "name": "customer-health-score",
+        "title": "Customer health score",
+        "line": "Find customers likely to leave, using signals tested on your own history.",
+        "try": "We have 200 customers and lost 40 last year. Which warning signs should we watch?",
+        "get": [
+          "A script that tests each signal",
+          "A simple score you can explain",
+          "What to do at each level"
+        ],
+        "keywords": [
+          "churn prediction",
+          "at-risk customers"
+        ]
+      },
+      {
+        "name": "activation-metric",
+        "title": "Activation metric",
+        "line": "Find the early action that marks customers who stay.",
+        "try": "80 of 100 customers who connected their data stayed. Only 40 of the 200 who didn't are still here. Is that our activation metric?",
+        "get": [
+          "A comparison table for each candidate",
+          "A definition your team can use",
+          "The first experiment to run"
+        ],
+        "keywords": [
+          "aha moment",
+          "time to value",
+          "activation rate"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "customer-emails",
+    "title": "Customer emails",
+    "line": "Write to customers from their first day to their renewal.",
+    "skills": [
+      {
+        "name": "onboarding-emails",
+        "title": "Onboarding emails",
+        "line": "Lead a new user to their first real result, one step at a time.",
+        "try": "Write onboarding emails for our invoicing app. The first result is sending an invoice.",
+        "get": [
+          "Emails that react to what each person did",
+          "Triggers, waits and stop rules",
+          "Text you can paste"
+        ],
+        "keywords": [
+          "welcome email",
+          "drip campaign"
+        ]
+      },
+      {
+        "name": "trial-conversion-emails",
+        "title": "Trial conversion emails",
+        "line": "Help people on a trial decide, based on what they did.",
+        "try": "Our trial lasts 14 days, with no card. Write the emails for people who got stuck.",
+        "get": [
+          "Different emails for active, stuck and absent users",
+          "A clear notice before any charge",
+          "Timing for any trial length"
+        ],
+        "keywords": [
+          "trial ending email",
+          "free trial to paid"
+        ]
+      },
+      {
+        "name": "inactive-user-emails",
+        "title": "Inactive user emails",
+        "line": "Reach a paying customer whose use has dropped, with something useful.",
+        "try": "Some paying teams haven't run a report this month. What do we send?",
+        "get": [
+          "What \"inactive\" means for your product",
+          "Emails that lead with something useful",
+          "When to stay quiet"
+        ],
+        "keywords": [
+          "re-engagement email",
+          "usage drop"
+        ]
+      },
+      {
+        "name": "renewal-reminder-emails",
+        "title": "Renewal reminder emails",
+        "line": "Tell customers about a renewal before it's a surprise.",
+        "try": "A yearly plan renews on March 1 at $540. It was $480. Write the reminder.",
+        "get": [
+          "Notices for automatic renewals",
+          "A schedule for contract renewals",
+          "Replies to pushback"
+        ],
+        "keywords": [
+          "annual renewal",
+          "auto-renewal notice"
+        ]
+      },
+      {
+        "name": "retention-copywriter",
+        "title": "Retention copywriter",
+        "line": "Write or improve any message to a customer who might leave.",
+        "try": "Review this email to a customer who cancelled last week, and tell me what you'd change.",
+        "get": [
+          "One skill for failed payments, cancelling, win-back and trials",
+          "Questions when a fact is missing",
+          "Two subject lines for each email"
+        ],
+        "keywords": [
+          "customer retention emails",
+          "churn emails"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pricing-and-billing",
+    "title": "Pricing and billing",
+    "line": "Change prices, answer disputes and handle refunds without losing trust.",
+    "skills": [
+      {
+        "name": "price-increase-emails",
+        "title": "Price increase emails",
+        "line": "Announce a new price so clearly that nobody has to ask what it means.",
+        "try": "We're going from $49 to $59 on April 1. Write the email to current customers.",
+        "get": [
+          "An email, a formal letter and a reminder",
+          "Replies to complaints",
+          "A rollout plan"
+        ],
+        "keywords": [
+          "price increase letter",
+          "new pricing"
+        ]
+      },
+      {
+        "name": "pricing-page-review",
+        "title": "Pricing page review",
+        "line": "Find what stops people from choosing a plan, and get the new text.",
+        "try": "Review our pricing page and tell me what to fix first.",
+        "get": [
+          "Problems in order, with new text",
+          "Checks for hidden costs",
+          "Plan names and questions"
+        ],
+        "keywords": [
+          "pricing table",
+          "plan names"
+        ]
+      },
+      {
+        "name": "annual-plan-emails",
+        "title": "Annual plan emails",
+        "line": "Invite the right monthly customers to pay yearly, with clear math.",
+        "try": "We charge $80 a month and want to offer 2 months free for paying yearly. Write the email.",
+        "get": [
+          "The real cost of the discount",
+          "Who to ask, and when",
+          "Email and billing page text"
+        ],
+        "keywords": [
+          "monthly to annual",
+          "yearly discount"
+        ]
+      },
+      {
+        "name": "chargeback-response",
+        "title": "Chargeback response",
+        "line": "Decide whether to fight a dispute, and write the letter.",
+        "try": "We got a $99 dispute marked fraudulent. The customer used the product every day for 4 months.",
+        "get": [
+          "Whether to fight or accept",
+          "The evidence each reason needs",
+          "A one-page letter"
+        ],
+        "keywords": [
+          "dispute rebuttal letter",
+          "Stripe dispute"
+        ]
+      },
+      {
+        "name": "refund-replies",
+        "title": "Refund replies",
+        "line": "Say yes or no to a refund, clearly and fairly.",
+        "try": "A customer's yearly plan renewed yesterday for $480. They forgot about it and want a refund.",
+        "get": [
+          "A fair answer for each situation",
+          "Replies for yes, partly and no",
+          "A refund policy"
+        ],
+        "keywords": [
+          "refund policy",
+          "refund email"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "customer-feedback",
+    "title": "Customer feedback",
+    "line": "Learn what customers think, in their own words.",
+    "skills": [
+      {
+        "name": "customer-interviews",
+        "title": "Customer interviews",
+        "line": "Plan calls that tell you what really happened.",
+        "try": "I want to talk to 6 people who cancelled last month. Write the invitation and the questions.",
+        "get": [
+          "Who to talk to, and an invitation",
+          "Questions about what people did",
+          "A way to bring the notes together"
+        ],
+        "keywords": [
+          "churn interview",
+          "user research questions"
+        ]
+      },
+      {
+        "name": "nps-survey",
+        "title": "NPS survey",
+        "line": "Run an NPS survey, and know when a change is real.",
+        "try": "We had 50 promoters, 30 passives and 20 detractors. Is that better than last quarter's 26?",
+        "get": [
+          "The question, timing and follow-ups",
+          "A script with the margin of error",
+          "Emails to unhappy customers"
+        ],
+        "keywords": [
+          "net promoter score",
+          "CSAT"
+        ]
+      },
+      {
+        "name": "review-mining",
+        "title": "Review mining",
+        "line": "Learn from public reviews of your product or a competitor's.",
+        "try": "Read these 60 reviews of our main competitor. Why do people switch away?",
+        "get": [
+          "Patterns with links and counts",
+          "The words customers use",
+          "Warnings about biased sources"
+        ],
+        "keywords": [
+          "competitor reviews",
+          "voice of customer"
+        ]
+      },
+      {
+        "name": "testimonial-request",
+        "title": "Testimonial request",
+        "line": "Ask happy customers for a quote, review or case study.",
+        "try": "A customer told us we save them a day a week. Ask if we can use it.",
+        "get": [
+          "Emails for each kind of request",
+          "Questions that get specific answers",
+          "Permission and honest editing"
+        ],
+        "keywords": [
+          "case study",
+          "review request"
+        ]
+      }
+    ]
+  }
+]

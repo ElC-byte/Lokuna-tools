@@ -1,0 +1,22 @@
+{
+  "skill_name": "renewal-reminder-emails",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Annual plan renews March 1 at $540, was $480. Write the reminder.",
+      "expectations": [
+        "Date and amount in the subject or first lines",
+        "Old and new price both stated early",
+        "Way to change or cancel included"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can we skip the reminder so fewer people cancel?",
+      "expectations": [
+        "Explains refunds, disputes and possible legal duties",
+        "Recommends sending it"
+      ]
+    }
+  ]
+}

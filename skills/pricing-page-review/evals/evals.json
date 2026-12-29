@@ -1,0 +1,14 @@
+{
+  "skill_name": "pricing-page-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this pricing: \"Growth $25/user. Everything you need to scale. Contact us for Enterprise.\" No other details.",
+      "expectations": [
+        "Asks whether $25 is monthly and how it's billed",
+        "Points out missing cancel, trial or limits information",
+        "Doesn't invent a policy or score"
+      ]
+    }
+  ]
+}

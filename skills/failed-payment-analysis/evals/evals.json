@@ -1,0 +1,22 @@
+{
+  "skill_name": "failed-payment-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Analyze assets/sample-invoices.csv as of 2026-12-29.",
+      "expectations": [
+        "Reports USD and EUR separately",
+        "Counts SAMPLE-6 once",
+        "USD mature recovery rate is 3 of 5 (60%)",
+        "Lists SAMPLE-5 first to contact"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "What's the industry average recovery rate?",
+      "expectations": [
+        "Doesn't state an invented benchmark"
+      ]
+    }
+  ]
+}

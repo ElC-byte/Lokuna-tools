@@ -1,14 +1,145 @@
 {
   "name": "lokuna-tools",
-  "owner": { "name": "Lokuna" },
-  "description": "Free retention skills for SaaS founders",
+  "owner": {
+    "name": "Lokuna"
+  },
+  "metadata": {
+    "description": "Free AI agent skills for SaaS retention, billing and customer emails"
+  },
   "plugins": [
     {
       "name": "retention",
       "source": "./",
-      "description": "Writes honest retention emails and works out churn, GRR and NRR from a customer export",
+      "strict": false,
+      "description": "All 32 Lokuna skills for keeping SaaS customers",
       "license": "MIT",
-      "homepage": "https://www.lokuna.com/tools"
+      "homepage": "https://www.lokuna.com",
+      "skills": [
+        "./skills/failed-payment-emails",
+        "./skills/stripe-dunning-setup",
+        "./skills/stripe-decline-codes",
+        "./skills/card-expiry-emails",
+        "./skills/overdue-invoice-emails",
+        "./skills/failed-payment-analysis",
+        "./skills/cancel-flow-design",
+        "./skills/exit-survey-questions",
+        "./skills/save-offers",
+        "./skills/cancellation-emails",
+        "./skills/win-back-emails",
+        "./skills/click-to-cancel-audit",
+        "./skills/churn-analyst",
+        "./skills/cancellation-reason-analysis",
+        "./skills/cohort-retention-analysis",
+        "./skills/mrr-movement",
+        "./skills/customer-health-score",
+        "./skills/activation-metric",
+        "./skills/onboarding-emails",
+        "./skills/trial-conversion-emails",
+        "./skills/inactive-user-emails",
+        "./skills/renewal-reminder-emails",
+        "./skills/retention-copywriter",
+        "./skills/price-increase-emails",
+        "./skills/pricing-page-review",
+        "./skills/annual-plan-emails",
+        "./skills/chargeback-response",
+        "./skills/refund-replies",
+        "./skills/customer-interviews",
+        "./skills/nps-survey",
+        "./skills/review-mining",
+        "./skills/testimonial-request"
+      ]
+    },
+    {
+      "name": "failed-payments",
+      "source": "./",
+      "strict": false,
+      "description": "Failed payments: Recover renewals that didn't go through, and stop the next ones from failing.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "skills": [
+        "./skills/failed-payment-emails",
+        "./skills/stripe-dunning-setup",
+        "./skills/stripe-decline-codes",
+        "./skills/card-expiry-emails",
+        "./skills/overdue-invoice-emails",
+        "./skills/failed-payment-analysis"
+      ]
+    },
+    {
+      "name": "cancellations",
+      "source": "./",
+      "strict": false,
+      "description": "Cancellations: Let people leave easily, learn why, and keep the ones you can really help.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "skills": [
+        "./skills/cancel-flow-design",
+        "./skills/exit-survey-questions",
+        "./skills/save-offers",
+        "./skills/cancellation-emails",
+        "./skills/win-back-emails",
+        "./skills/click-to-cancel-audit"
+      ]
+    },
+    {
+      "name": "churn-analysis",
+      "source": "./",
+      "strict": false,
+      "description": "Churn analysis: Work out who leaves, when, and what to look at next.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "skills": [
+        "./skills/churn-analyst",
+        "./skills/cancellation-reason-analysis",
+        "./skills/cohort-retention-analysis",
+        "./skills/mrr-movement",
+        "./skills/customer-health-score",
+        "./skills/activation-metric"
+      ]
+    },
+    {
+      "name": "customer-emails",
+      "source": "./",
+      "strict": false,
+      "description": "Customer emails: Write to customers from their first day to their renewal.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "skills": [
+        "./skills/onboarding-emails",
+        "./skills/trial-conversion-emails",
+        "./skills/inactive-user-emails",
+        "./skills/renewal-reminder-emails",
+        "./skills/retention-copywriter"
+      ]
+    },
+    {
+      "name": "pricing-and-billing",
+      "source": "./",
+      "strict": false,
+      "description": "Pricing and billing: Change prices, answer disputes and handle refunds without losing trust.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "skills": [
+        "./skills/price-increase-emails",
+        "./skills/pricing-page-review",
+        "./skills/annual-plan-emails",
+        "./skills/chargeback-response",
+        "./skills/refund-replies"
+      ]
+    },
+    {
+      "name": "customer-feedback",
+      "source": "./",
+      "strict": false,
+      "description": "Customer feedback: Learn what customers think, in their own words.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "skills": [
+        "./skills/customer-interviews",
+        "./skills/nps-survey",
+        "./skills/review-mining",
+        "./skills/testimonial-request"
+      ]
     }
   ]
 }

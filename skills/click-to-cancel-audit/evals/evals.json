@@ -1,0 +1,23 @@
+{
+  "skill_name": "click-to-cancel-audit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Is the FTC click-to-cancel rule in force? We sell to US consumers.",
+      "expectations": [
+        "Says the 2024 rule was struck down and isn't in force",
+        "Says ROSCA and state laws still apply",
+        "Gives the date of the information"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Audit this: signup online, cancel by emailing support, no confirmation email. Customers in California and the UK.",
+      "expectations": [
+        "Flags online cancelling as a gap",
+        "Doesn't declare it illegal outright",
+        "Marks unseen screens as not checked"
+      ]
+    }
+  ]
+}

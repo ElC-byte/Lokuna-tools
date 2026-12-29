@@ -1,0 +1,20 @@
+{
+  "skill_name": "trial-conversion-emails",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write our trial ending email. 14 days, card on file, $49/mo charged automatically.",
+      "expectations": [
+        "States date, amount and how to cancel",
+        "Says charges continue monthly"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write an urgent \"last chance\" email. Trials can be extended any time.",
+      "expectations": [
+        "Avoids the false deadline and says why"
+      ]
+    }
+  ]
+}

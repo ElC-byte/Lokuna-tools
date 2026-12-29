@@ -1,0 +1,21 @@
+{
+  "skill_name": "exit-survey-questions",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an exit survey for our project management SaaS.",
+      "expectations": [
+        "One main question with 5 to 7 options plus something else",
+        "Survey can be skipped",
+        "Follow-ups differ by reason"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can we add \"Price is too high or I don't see the value\"?",
+      "expectations": [
+        "Explains it combines two ideas and splits it"
+      ]
+    }
+  ]
+}

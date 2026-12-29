@@ -1,0 +1,14 @@
+{
+  "skill_name": "nps-survey",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "50 promoters, 30 passives, 20 detractors. What's our NPS, and is it better than last quarter's 26 from 90 answers?",
+      "expectations": [
+        "NPS is 30",
+        "Explains the margin is larger than the 4-point change",
+        "Doesn't call it an improvement"
+      ]
+    }
+  ]
+}

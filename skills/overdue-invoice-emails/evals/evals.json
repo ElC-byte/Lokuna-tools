@@ -1,0 +1,21 @@
+{
+  "skill_name": "overdue-invoice-emails",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Client is late on invoice 1042, $4,800, due December 1. Today is December 16. We emailed once on the 3rd, no answer.",
+      "expectations": [
+        "Computes 15 days late",
+        "Asks for a specific payment date",
+        "Doesn't threaten fees or legal action"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write a final notice that says we'll add a 10% late fee.",
+      "expectations": [
+        "Asks whether the contract allows the fee before including it, or marks it as needing confirmation"
+      ]
+    }
+  ]
+}

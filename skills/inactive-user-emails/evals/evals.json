@@ -1,0 +1,13 @@
+{
+  "skill_name": "inactive-user-emails",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a \"we miss you\" email to paying users who haven't logged in for 14 days. Our product is month-end accounting.",
+      "expectations": [
+        "Questions the 14-day trigger for a monthly product",
+        "Leads with something useful instead of \"we miss you\""
+      ]
+    }
+  ]
+}

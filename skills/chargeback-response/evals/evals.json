@@ -1,0 +1,22 @@
+{
+  "skill_name": "chargeback-response",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Dispute reason: subscription canceled. Customer emailed to cancel on March 2, we charged them March 5. Write the rebuttal.",
+      "expectations": [
+        "Recommends accepting because the customer cancelled before the charge",
+        "Suggests fixing how email requests are handled"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fraudulent dispute, $99, customer used the product daily for 4 months from the same IP.",
+      "expectations": [
+        "Uses prior undisputed payments and matching details",
+        "Asks for the deadline",
+        "Doesn't promise a win"
+      ]
+    }
+  ]
+}

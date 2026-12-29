@@ -1,0 +1,14 @@
+{
+  "skill_name": "price-increase-emails",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're going from $49 to $59 on April 1. Write the email.",
+      "expectations": [
+        "Both prices and date in the first sentences",
+        "Asks for or leaves a placeholder for the reason instead of inventing one",
+        "Gives the customer choices"
+      ]
+    }
+  ]
+}

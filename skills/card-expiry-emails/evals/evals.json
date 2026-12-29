@@ -1,0 +1,21 @@
+{
+  "skill_name": "card-expiry-emails",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an email to everyone whose card expires this month asking them to update it.",
+      "expectations": [
+        "Points out that many cards update automatically or that only cards expiring before the next charge matter",
+        "Includes last four digits and next charge date as placeholders"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Card expires March 31, subscription renews April 3. When do we email?",
+      "expectations": [
+        "Counts back from April 3",
+        "Suggests about 7 to 10 days before"
+      ]
+    }
+  ]
+}

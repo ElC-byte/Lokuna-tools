@@ -1,0 +1,31 @@
+{
+  "skill_name": "failed-payment-emails",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write our first failed payment email. Product: Tidewell, scheduling software for clinics. The renewal of $49 failed this morning and we don't know why. Link: https://billing.example.com/pay. Account works for 14 more days. Sign it from Ana.",
+      "expectations": [
+        "Doesn't state or guess a reason for the decline",
+        "Says the account still works and gives the 14-day limit",
+        "Contains the link once, on its own line"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Card failed with insufficient_funds, Stripe retries in 3 days. Write the email.",
+      "expectations": [
+        "Doesn't mention funds or balance",
+        "Says the payment will be tried again and roughly when"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We suspend accounts after 7 days. Give me the whole sequence.",
+      "expectations": [
+        "Fits inside 7 days",
+        "Gives stop rules",
+        "States the real consequence and date before suspension"
+      ]
+    }
+  ]
+}

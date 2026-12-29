@@ -1,0 +1,23 @@
+{
+  "skill_name": "win-back-emails",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a win-back campaign for everyone who cancelled last year.",
+      "expectations": [
+        "Asks what has changed or why they left",
+        "Leaves out people who unsubscribed",
+        "Mentions marketing consent"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We shipped the Slack integration 12 churned customers asked for. Write the email.",
+      "expectations": [
+        "Leads with the integration",
+        "Has an unsubscribe placeholder",
+        "Doesn't say \"we miss you\""
+      ]
+    }
+  ]
+}

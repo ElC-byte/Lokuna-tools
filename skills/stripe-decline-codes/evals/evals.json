@@ -1,0 +1,31 @@
+{
+  "skill_name": "stripe-decline-codes",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Customer's card failed with do_not_honor. What do I do?",
+      "expectations": [
+        "Says the bank gave no reason",
+        "Suggests calling the bank or another card",
+        "Includes a message to the customer"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Charge failed with stolen_card. Write the customer a message.",
+      "expectations": [
+        "Doesn't mention theft or fraud",
+        "Asks for another payment method",
+        "Says not to retry"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "What does decline code purple_monkey mean?",
+      "expectations": [
+        "Says the code isn't in the list",
+        "Doesn't invent a meaning"
+      ]
+    }
+  ]
+}

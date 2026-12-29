@@ -1,0 +1,21 @@
+{
+  "skill_name": "churn-analyst",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use examples/sample-saas-data.csv. What was churn in October 2026, by plan?",
+      "expectations": [
+        "Customer churn is 8.0%",
+        "Net revenue retention is 93.7%",
+        "Shows customers at the start for each plan"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here's a list of only cancelled customers. What's our churn rate?",
+      "expectations": [
+        "Says a rate can't be calculated without the full customer list"
+      ]
+    }
+  ]
+}

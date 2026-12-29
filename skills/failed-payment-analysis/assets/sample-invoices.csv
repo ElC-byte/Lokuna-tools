@@ -1,0 +1,10 @@
+invoice_id,customer_id,amount,currency,failed_at,paid_at,status,decline_code
+SAMPLE-1,C1,49.00,usd,2026-10-02,2026-10-05,paid,insufficient_funds
+SAMPLE-2,C2,49.00,usd,2026-10-04,2026-10-04,paid,try_again_later
+SAMPLE-3,C3,99.00,usd,2026-10-09,,uncollectible,expired_card
+SAMPLE-4,C4,99.00,usd,2026-10-12,2026-10-20,paid,expired_card
+SAMPLE-5,C5,490.00,usd,2026-11-03,,open,do_not_honor
+SAMPLE-6,C6,49.00,usd,2026-12-20,,open,insufficient_funds
+SAMPLE-6,C6,49.00,usd,2026-12-23,,open,insufficient_funds
+SAMPLE-7,C7,40.00,eur,2026-10-15,2026-10-18,paid,generic_decline
+SAMPLE-8,C8,49.00,usd,,2026-10-15,paid,
