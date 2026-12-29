@@ -1,40 +1,74 @@
 # Lokuna tools
 
-Free retention tools for SaaS founders, made by [Lokuna](https://www.lokuna.com).
+Free retention tools for SaaS founders, made by [Lokuna](https://www.lokuna.com). Use them, change them, and share them.
 
-| What | What it's for |
-| --- | --- |
-| [Churn analyst](skills/churn-analyst) | An AI skill that turns a customer export into churn, GRR and NRR, with the formula behind every number |
-| [Churn tracker](templates/churn-tracker.xlsx) | A spreadsheet for monthly churn, failed payments and retention experiments |
+| | What it does | Get it |
+| --- | --- | --- |
+| **[Retention copywriter](skills/retention-copywriter)** | Writes failed payment, cancellation, win-back and trial emails from your facts, and asks when one is missing | [Skill for Claude](dist/retention-copywriter.zip) |
+| **[Churn analyst](skills/churn-analyst)** | Turns a customer export into churn, GRR and NRR, with the formula behind every number | [Skill for Claude](dist/churn-analyst.zip) |
+| **[Churn tracker](templates/churn-tracker.xlsx)** | A spreadsheet for monthly churn, failed payments and retention experiments | [Excel file](templates/churn-tracker.xlsx) |
 
-You don't need a Lokuna account for any of it.
+You don't need a Lokuna account.
 
-## Install the churn analyst skill
+## Install the skills
 
-**Claude (web and desktop).** Download this repository, zip the `skills/churn-analyst` folder, then go to Customize > Skills, click +, choose Create skill and then Upload a skill. Code execution has to be turned on in your settings. ([Claude's guide](https://support.claude.com/en/articles/12512180-using-skills-in-claude))
+### Claude Code
 
-**Claude Code.** Copy the folder into your personal skills:
-
-```bash
-git clone https://github.com/ElC-byte/Lokuna-tools.git
-mkdir -p ~/.claude/skills
-cp -r Lokuna-tools/skills/churn-analyst ~/.claude/skills/
+```
+/plugin marketplace add ElC-byte/Lokuna-tools
+/plugin install retention@lokuna-tools
 ```
 
-**Other assistants.** The skill follows the open [Agent Skills format](https://agentskills.io/specification). We've only tested it in Claude Code. Anywhere else, you can paste `SKILL.md` and `references/definitions.md` into a chat as instructions.
+This installs both skills. They start by themselves when your request fits, or you can call them with `/retention:retention-copywriter` and `/retention:churn-analyst`.
 
-## Try it
+### Claude on the web or desktop
 
-Ask your assistant:
+1. Download [retention-copywriter.zip](https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/retention-copywriter.zip) or [churn-analyst.zip](https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/churn-analyst.zip).
+2. In Claude, open **Customize > Skills**.
+3. Select **+**, then **Create skill**, then **Upload a skill**, and choose the file.
 
-> What was churn in October 2026, by plan? Use examples/sample-saas-data.csv
+Code execution has to be on in your settings. See [Claude's guide](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
+
+### Other assistants
+
+The skills follow the open [Agent Skills format](https://agentskills.io/specification). We've only tested them in Claude Code. Elsewhere, you can paste a skill's `SKILL.md` and the reference file you need into a chat.
+
+## Try them
+
+**Retention copywriter**
+
+> Write our first failed payment email. Product: Tidewell, scheduling software for clinics. The renewal of $49 failed this morning and we don't know why. The customer can fix it at https://billing.example.com/pay. Their account keeps working for 14 days. Sign it from Ana.
+
+The answer shouldn't guess why the payment failed.
+
+**Churn analyst**
+
+> What was churn in October 2026, by plan? Use the sample-saas-data.csv file that comes with the skill.
 
 You should get 8.0% customer churn and 93.7% net revenue retention.
 
+## What's in here
+
+```
+skills/
+  retention-copywriter/   SKILL.md, plus a reference file for each situation
+  churn-analyst/          SKILL.md, definitions, a Python script and sample data
+templates/
+  churn-tracker.xlsx
+dist/                     the same skills, zipped for upload to Claude
+.claude-plugin/           lets Claude Code install the skills from this repository
+```
+
+If you change a skill, zip its folder again and replace the file in `dist`. The copywriter has [test prompts](skills/retention-copywriter/references/test-prompts.md) you can run after an edit.
+
 ## Your data
 
-The skill and its script send nothing to Lokuna. The script needs only Python's standard library and reads the one file you give it. Your AI assistant does process whatever you share with it, so remove names, emails and payment details first.
+The skills send nothing to Lokuna. The churn script uses only Python's standard library and reads the one file you give it. Your AI assistant does process whatever you share with it, so remove names, emails and payment details first.
 
-## Checked on
+## More tools
 
-December 29, 2026, against the Agent Skills specification and Anthropic's documentation.
+[lokuna.com/tools](https://www.lokuna.com/tools) has tools that run in your browser, including a retention analyst and a failed payment analyzer.
+
+## License
+
+[MIT](LICENSE). Checked on December 29, 2026.

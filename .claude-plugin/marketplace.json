@@ -1,0 +1,14 @@
+{
+  "name": "lokuna-tools",
+  "owner": { "name": "Lokuna" },
+  "description": "Free retention skills for SaaS founders",
+  "plugins": [
+    {
+      "name": "retention",
+      "source": "./",
+      "description": "Writes honest retention emails and works out churn, GRR and NRR from a customer export",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com/tools"
+    }
+  ]
+}
