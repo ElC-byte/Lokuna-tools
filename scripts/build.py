@@ -78,7 +78,7 @@ def read_skill(name):
     if not evals.exists() or not json.loads(evals.read_text(encoding="utf-8"))["evals"]:
         errors.append(f"{name}: no test prompts in evals/evals.json")
     files = sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
-    return {"description": description, "words": len(re.findall(r"\w+", body)), "outline": re.findall(r"^## (.+)$", body, re.M), "excerpt": excerpt(body),
+    return {"description": description, "words": len(re.findall(r"\w+", body)), "outline": re.findall(r"^## (.+)$", re.sub(r"```.*?```", "", body, flags=re.S), re.M), "excerpt": excerpt(body),
             "files": [f for f in files if not f.startswith("evals/")]}
 
 
