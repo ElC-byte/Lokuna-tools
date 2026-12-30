@@ -4,17 +4,16 @@ Change prices, answer disputes and handle refunds without losing trust. 5 free s
 
 ## Install all 5
 
-In Claude Code:
+For Claude Code, run this in your terminal:
 
 ```
-/plugin marketplace add ElC-byte/Lokuna-tools
-/plugin install pricing-and-billing@lokuna-tools
+claude plugin install pricing-and-billing --marketplace ElC-byte/Lokuna-tools
 ```
 
-In other agents, choose the ones you want from the list:
+For Cursor, Codex and other agents:
 
 ```
-npx skills add ElC-byte/Lokuna-tools
+npx skills add ElC-byte/Lokuna-tools --skill price-increase-emails --skill pricing-page-review --skill annual-plan-emails --skill chargeback-response --skill refund-replies
 ```
 
 ## [Price increase emails](../../skills/price-increase-emails/SKILL.md)
@@ -24,6 +23,12 @@ Announce a new price so clearly that nobody has to ask what it means.
 - An email, a formal letter and a reminder
 - Replies to complaints
 - A rollout plan
+
+**Install only this one:**
+
+```
+claude plugin install price-increase-emails --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 
@@ -39,6 +44,12 @@ Find what stops people from choosing a plan, and get the new text.
 - Checks for hidden costs
 - Plan names and questions
 
+**Install only this one:**
+
+```
+claude plugin install pricing-page-review --marketplace ElC-byte/Lokuna-tools
+```
+
 **Try it:**
 
 > Review our pricing page and tell me what to fix first.
@@ -52,6 +63,12 @@ Invite the right monthly customers to pay yearly, with clear math.
 - The real cost of the discount
 - Who to ask, and when
 - Email and billing page text
+
+**Install only this one:**
+
+```
+claude plugin install annual-plan-emails --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 
@@ -67,6 +84,12 @@ Decide whether to fight a dispute, and write the letter.
 - The evidence each reason needs
 - A one-page letter
 
+**Install only this one:**
+
+```
+claude plugin install chargeback-response --marketplace ElC-byte/Lokuna-tools
+```
+
 **Try it:**
 
 > We got a $99 dispute marked fraudulent. The customer used the product every day for 4 months.
@@ -80,6 +103,12 @@ Say yes or no to a refund, clearly and fairly.
 - A fair answer for each situation
 - Replies for yes, partly and no
 - A refund policy
+
+**Install only this one:**
+
+```
+claude plugin install refund-replies --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 

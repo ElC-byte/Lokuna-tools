@@ -4,17 +4,16 @@ Recover renewals that didn't go through, and stop the next ones from failing. 6 
 
 ## Install all 6
 
-In Claude Code:
+For Claude Code, run this in your terminal:
 
 ```
-/plugin marketplace add ElC-byte/Lokuna-tools
-/plugin install failed-payments@lokuna-tools
+claude plugin install failed-payments --marketplace ElC-byte/Lokuna-tools
 ```
 
-In other agents, choose the ones you want from the list:
+For Cursor, Codex and other agents:
 
 ```
-npx skills add ElC-byte/Lokuna-tools
+npx skills add ElC-byte/Lokuna-tools --skill failed-payment-emails --skill stripe-dunning-setup --skill stripe-decline-codes --skill card-expiry-emails --skill overdue-invoice-emails --skill failed-payment-analysis
 ```
 
 ## [Failed payment emails](../../skills/failed-payment-emails/SKILL.md)
@@ -24,6 +23,12 @@ Write the emails that get a failed renewal paid, from the first notice to the la
 - A sequence tied to your retries and grace period
 - Wording for each decline reason
 - Stop rules, so nobody who paid gets chased
+
+**Install only this one:**
+
+```
+claude plugin install failed-payment-emails --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 
@@ -39,6 +44,12 @@ Check your Stripe retries, emails and final status, and get a list of what to ch
 - The webhook and access mistakes to look for
 - A test plan for a Stripe sandbox
 
+**Install only this one:**
+
+```
+claude plugin install stripe-dunning-setup --marketplace ElC-byte/Lokuna-tools
+```
+
 **Try it:**
 
 > Audit our Stripe dunning. Smart Retries is on the default setting, and we cancel after the last try.
@@ -52,6 +63,12 @@ Turn a decline code into what it means, whether to retry, and what to tell the c
 - 63 Stripe and bank codes
 - Which ones are worth retrying
 - A message for the customer that doesn't embarrass anyone
+
+**Install only this one:**
+
+```
+claude plugin install stripe-decline-codes --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 
@@ -67,6 +84,12 @@ Get a card updated before the renewal, so there's nothing to recover.
 - Messages for email, the app and yearly plans
 - A schedule counted back from the charge
 
+**Install only this one:**
+
+```
+claude plugin install card-expiry-emails --marketplace ElC-byte/Lokuna-tools
+```
+
 **Try it:**
 
 > A customer's card expires on March 31 and their plan renews on April 3. When do we email, and what do we say?
@@ -81,6 +104,12 @@ Follow up on an unpaid invoice, from a friendly reminder to a final notice.
 - Replies to the usual delays
 - No threats you can't back up
 
+**Install only this one:**
+
+```
+claude plugin install overdue-invoice-emails --marketplace ElC-byte/Lokuna-tools
+```
+
 **Try it:**
 
 > Invoice 1042 for $4,800 was due on December 1. We wrote once and got no answer. Write the next email.
@@ -94,6 +123,12 @@ See what you recovered, what's still open, and which customers to contact first.
 - A script that does the math from your export
 - Recovery rate and time to recover, by decline reason
 - A ranked list of who to contact
+
+**Install only this one:**
+
+```
+claude plugin install failed-payment-analysis --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 

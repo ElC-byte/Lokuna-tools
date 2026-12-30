@@ -113,28 +113,27 @@ def main():
     tables = []
     for p in packs:
         rows = "\n".join(f"| [**{s['name']}**](skills/{s['name']}/SKILL.md) | {s['line']} | [zip](dist/{s['name']}.zip) |" for s in p["skills"])
-        tables.append(f"### {p['title']}\n\n{p['line']} Install the pack with `/plugin install {p['id']}@lokuna-tools`, or [see what's in it](packs/{p['id']}/README.md).\n\n| Skill | What it does | Download |\n| --- | --- | --- |\n{rows}")
+        tables.append(f"### {p['title']}\n\n{p['line']} [See what's in it](packs/{p['id']}/README.md), or install all {len(p['skills'])}:\n\n```\nclaude plugin install {p['id']} --marketplace {REPO}\n```\n\n| Skill | What it does | Download |\n| --- | --- | --- |\n{rows}")
         parts = []
         for s in p["skills"]:
             gets = "\n".join(f"- {g}" for g in s["get"])
-            parts.append(f"## [{s['title']}](../../skills/{s['name']}/SKILL.md)\n\n{s['line']}\n\n{gets}\n\n**Try it:**\n\n> {s['try']}\n\n[Open the skill](../../skills/{s['name']}/SKILL.md) · [Download the zip](../../dist/{s['name']}.zip)")
+            parts.append(f"## [{s['title']}](../../skills/{s['name']}/SKILL.md)\n\n{s['line']}\n\n{gets}\n\n**Install only this one:**\n\n```\nclaude plugin install {s['name']} --marketplace {REPO}\n```\n\n**Try it:**\n\n> {s['try']}\n\n[Open the skill](../../skills/{s['name']}/SKILL.md) · [Download the zip](../../dist/{s['name']}.zip)")
         write(f"packs/{p['id']}/README.md", f"""# {p['title']} skills
 
 {p['line']} {len(p['skills'])} free skills for Claude Code, Claude and other AI agents, made by [Lokuna](https://www.lokuna.com).
 
 ## Install all {len(p['skills'])}
 
-In Claude Code:
+For Claude Code, run this in your terminal:
 
 ```
-/plugin marketplace add {REPO}
-/plugin install {p['id']}@lokuna-tools
+claude plugin install {p['id']} --marketplace {REPO}
 ```
 
-In other agents, choose the ones you want from the list:
+For Cursor, Codex and other agents:
 
 ```
-npx skills add {REPO}
+npx skills add {REPO} {' '.join('--skill ' + s['name'] for s in p['skills'])}
 ```
 
 """ + "\n\n".join(parts) + "\n\n---\n\n[All skills](../../README.md)\n")
@@ -146,6 +145,10 @@ npx skills add {REPO}
     write("README.md", re.sub(r"<!-- skills:start -->.*<!-- skills:end -->", lambda _: block, readme, flags=re.S))
     plugins = [{"name": "retention", "source": "./", "strict": False, "description": f"All {len(listed)} Lokuna skills for keeping SaaS customers", "license": "MIT", "homepage": "https://www.lokuna.com", "skills": [f"./skills/{n}" for n in listed]}]
     plugins += [{"name": p["id"], "source": "./", "strict": False, "description": f"{p['title']}: {p['line']}", "license": "MIT", "homepage": "https://www.lokuna.com", "skills": [f"./skills/{s['name']}" for s in p["skills"]]} for p in packs]
+    plugins += [{"name": s["name"], "source": "./", "strict": False, "description": s["line"], "license": "MIT", "homepage": "https://www.lokuna.com", "keywords": s["keywords"], "skills": [f"./skills/{s['name']}"]} for p in packs for s in p["skills"]]
+    names = [x["name"] for x in plugins]
+    if len(names) != len(set(names)):
+        sys.exit("A pack and a skill can't have the same name")
     write(".claude-plugin/marketplace.json", json.dumps({"name": "lokuna-tools", "owner": {"name": "Lokuna"}, "metadata": {"description": "Free AI agent skills for SaaS retention, billing and customer emails"}, "plugins": plugins}, indent=2, ensure_ascii=False) + "\n")
     write("catalog.json", json.dumps([{**p, "url": f"https://github.com/{REPO}/tree/main/packs/{p['id']}#readme", "skills": [{**s, "url": f"{BLOB}/skills/{s['name']}/SKILL.md", "zip": f"https://github.com/{REPO}/raw/main/dist/{s['name']}.zip"} for s in p["skills"]]} for p in packs], indent=1, ensure_ascii=False) + "\n")
     if stale:

@@ -10,39 +10,53 @@ A skill is a folder of instructions your AI agent reads when a task calls for it
 
 ## Install
 
-### Claude Code
+One line adds one skill. These use `failed-payment-emails`: put in the name of the skill you want.
+
+**Claude Code** (in your terminal)
 
 ```
-/plugin marketplace add ElC-byte/Lokuna-tools
-/plugin install retention@lokuna-tools
+claude plugin install failed-payment-emails --marketplace ElC-byte/Lokuna-tools
 ```
 
-`retention` has all 32 skills. To install only one pack, use its name instead, for example `failed-payments@lokuna-tools`. Choose all or packs, not both, or you'll have the same skill twice.
-
-### Claude on the web or desktop
-
-1. Download a skill's zip from the tables below.
-2. In Claude, open **Customize > Skills**.
-3. Select **+**, then **Create skill**, then **Upload a skill**, and choose the file.
-
-Code execution has to be on in your settings. See [Claude's guide](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
-
-### Other agents
-
-The skills follow the open [Agent Skills format](https://agentskills.io/specification). With the [skills CLI](https://github.com/vercel-labs/skills):
+**Cursor, Codex and other agents**, with the [skills CLI](https://github.com/vercel-labs/skills)
 
 ```
 npx skills add ElC-byte/Lokuna-tools --skill failed-payment-emails
 ```
 
-Or copy a folder from `skills/` to where your agent keeps its skills. You can also paste a `SKILL.md` into any chat.
+**A whole pack, or everything**
+
+```
+claude plugin install failed-payments --marketplace ElC-byte/Lokuna-tools
+claude plugin install retention --marketplace ElC-byte/Lokuna-tools
+```
+
+`retention` has all 32 skills. Choose single skills, packs or everything, but don't mix them, or you'll have the same skill twice.
+
+The one-line install needs Claude Code 2.1.292 or later. Run `claude update` if yours is older. Inside a Claude Code session, type `/plugin install` instead of `claude plugin install`.
+
+### Claude app, without a download
+
+1. Open **Customize > Plugins**, select **+** next to your personal plugins, then **Add marketplace**.
+2. Enter `ElC-byte/Lokuna-tools`.
+3. Install the skill or pack you want from the list.
+
+You can also download a skill's zip from the tables below and upload it under **Customize > Skills**. See [Claude's guide](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
+
+### By hand
+
+The skills follow the open [Agent Skills format](https://agentskills.io/specification). Copy a folder from `skills/` to where your agent keeps its skills, or paste a `SKILL.md` into any chat.
 
 ## The skills
 
 <!-- skills:start -->
 ### Failed payments
 
-Recover renewals that didn't go through, and stop the next ones from failing. Install the pack with `/plugin install failed-payments@lokuna-tools`, or [see what's in it](packs/failed-payments/README.md).
+Recover renewals that didn't go through, and stop the next ones from failing. [See what's in it](packs/failed-payments/README.md), or install all 6:
+
+```
+claude plugin install failed-payments --marketplace ElC-byte/Lokuna-tools
+```
 
 | Skill | What it does | Download |
 | --- | --- | --- |
@@ -55,7 +69,11 @@ Recover renewals that didn't go through, and stop the next ones from failing. In
 
 ### Cancellations
 
-Let people leave easily, learn why, and keep the ones you can really help. Install the pack with `/plugin install cancellations@lokuna-tools`, or [see what's in it](packs/cancellations/README.md).
+Let people leave easily, learn why, and keep the ones you can really help. [See what's in it](packs/cancellations/README.md), or install all 6:
+
+```
+claude plugin install cancellations --marketplace ElC-byte/Lokuna-tools
+```
 
 | Skill | What it does | Download |
 | --- | --- | --- |
@@ -68,7 +86,11 @@ Let people leave easily, learn why, and keep the ones you can really help. Insta
 
 ### Churn analysis
 
-Work out who leaves, when, and what to look at next. Install the pack with `/plugin install churn-analysis@lokuna-tools`, or [see what's in it](packs/churn-analysis/README.md).
+Work out who leaves, when, and what to look at next. [See what's in it](packs/churn-analysis/README.md), or install all 6:
+
+```
+claude plugin install churn-analysis --marketplace ElC-byte/Lokuna-tools
+```
 
 | Skill | What it does | Download |
 | --- | --- | --- |
@@ -81,7 +103,11 @@ Work out who leaves, when, and what to look at next. Install the pack with `/plu
 
 ### Customer emails
 
-Write to customers from their first day to their renewal. Install the pack with `/plugin install customer-emails@lokuna-tools`, or [see what's in it](packs/customer-emails/README.md).
+Write to customers from their first day to their renewal. [See what's in it](packs/customer-emails/README.md), or install all 5:
+
+```
+claude plugin install customer-emails --marketplace ElC-byte/Lokuna-tools
+```
 
 | Skill | What it does | Download |
 | --- | --- | --- |
@@ -93,7 +119,11 @@ Write to customers from their first day to their renewal. Install the pack with 
 
 ### Pricing and billing
 
-Change prices, answer disputes and handle refunds without losing trust. Install the pack with `/plugin install pricing-and-billing@lokuna-tools`, or [see what's in it](packs/pricing-and-billing/README.md).
+Change prices, answer disputes and handle refunds without losing trust. [See what's in it](packs/pricing-and-billing/README.md), or install all 5:
+
+```
+claude plugin install pricing-and-billing --marketplace ElC-byte/Lokuna-tools
+```
 
 | Skill | What it does | Download |
 | --- | --- | --- |
@@ -105,7 +135,11 @@ Change prices, answer disputes and handle refunds without losing trust. Install 
 
 ### Customer feedback
 
-Learn what customers think, in their own words. Install the pack with `/plugin install customer-feedback@lokuna-tools`, or [see what's in it](packs/customer-feedback/README.md).
+Learn what customers think, in their own words. [See what's in it](packs/customer-feedback/README.md), or install all 4:
+
+```
+claude plugin install customer-feedback --marketplace ElC-byte/Lokuna-tools
+```
 
 | Skill | What it does | Download |
 | --- | --- | --- |

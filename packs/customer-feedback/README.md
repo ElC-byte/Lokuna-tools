@@ -4,17 +4,16 @@ Learn what customers think, in their own words. 4 free skills for Claude Code, C
 
 ## Install all 4
 
-In Claude Code:
+For Claude Code, run this in your terminal:
 
 ```
-/plugin marketplace add ElC-byte/Lokuna-tools
-/plugin install customer-feedback@lokuna-tools
+claude plugin install customer-feedback --marketplace ElC-byte/Lokuna-tools
 ```
 
-In other agents, choose the ones you want from the list:
+For Cursor, Codex and other agents:
 
 ```
-npx skills add ElC-byte/Lokuna-tools
+npx skills add ElC-byte/Lokuna-tools --skill customer-interviews --skill nps-survey --skill review-mining --skill testimonial-request
 ```
 
 ## [Customer interviews](../../skills/customer-interviews/SKILL.md)
@@ -24,6 +23,12 @@ Plan calls that tell you what really happened.
 - Who to talk to, and an invitation
 - Questions about what people did
 - A way to bring the notes together
+
+**Install only this one:**
+
+```
+claude plugin install customer-interviews --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 
@@ -39,6 +44,12 @@ Run an NPS survey, and know when a change is real.
 - A script with the margin of error
 - Emails to unhappy customers
 
+**Install only this one:**
+
+```
+claude plugin install nps-survey --marketplace ElC-byte/Lokuna-tools
+```
+
 **Try it:**
 
 > We had 50 promoters, 30 passives and 20 detractors. Is that better than last quarter's 26?
@@ -53,6 +64,12 @@ Learn from public reviews of your product or a competitor's.
 - The words customers use
 - Warnings about biased sources
 
+**Install only this one:**
+
+```
+claude plugin install review-mining --marketplace ElC-byte/Lokuna-tools
+```
+
 **Try it:**
 
 > Read these 60 reviews of our main competitor. Why do people switch away?
@@ -66,6 +83,12 @@ Ask happy customers for a quote, review or case study.
 - Emails for each kind of request
 - Questions that get specific answers
 - Permission and honest editing
+
+**Install only this one:**
+
+```
+claude plugin install testimonial-request --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 

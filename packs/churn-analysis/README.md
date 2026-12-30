@@ -4,17 +4,16 @@ Work out who leaves, when, and what to look at next. 6 free skills for Claude Co
 
 ## Install all 6
 
-In Claude Code:
+For Claude Code, run this in your terminal:
 
 ```
-/plugin marketplace add ElC-byte/Lokuna-tools
-/plugin install churn-analysis@lokuna-tools
+claude plugin install churn-analysis --marketplace ElC-byte/Lokuna-tools
 ```
 
-In other agents, choose the ones you want from the list:
+For Cursor, Codex and other agents:
 
 ```
-npx skills add ElC-byte/Lokuna-tools
+npx skills add ElC-byte/Lokuna-tools --skill churn-analyst --skill cancellation-reason-analysis --skill cohort-retention-analysis --skill mrr-movement --skill customer-health-score --skill activation-metric
 ```
 
 ## [Churn analyst](../../skills/churn-analyst/SKILL.md)
@@ -24,6 +23,12 @@ Turn a customer export into churn, GRR and NRR, with the formula behind each num
 - A script that does the math
 - Churn by plan, tenure or segment
 - What to check next
+
+**Install only this one:**
+
+```
+claude plugin install churn-analyst --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 
@@ -39,6 +44,12 @@ Group cancellation answers by the real problem, with quotes you can check.
 - A script that checks every quote
 - Rare but serious issues, listed separately
 
+**Install only this one:**
+
+```
+claude plugin install cancellation-reason-analysis --marketplace ElC-byte/Lokuna-tools
+```
+
 **Try it:**
 
 > Here are 80 answers from our cancel survey. What are people really telling us?
@@ -52,6 +63,12 @@ See whether newer customers stay longer than older ones.
 - A cohort table from your customer list
 - A fair comparison between groups
 - Where people drop off
+
+**Install only this one:**
+
+```
+claude plugin install cohort-retention-analysis --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 
@@ -67,6 +84,12 @@ Explain why MRR went up or down, in numbers that add up.
 - GRR and NRR for each month
 - The customers behind the change
 
+**Install only this one:**
+
+```
+claude plugin install mrr-movement --marketplace ElC-byte/Lokuna-tools
+```
+
 **Try it:**
 
 > MRR barely moved last month. What happened?
@@ -81,6 +104,12 @@ Find customers likely to leave, using signals tested on your own history.
 - A simple score you can explain
 - What to do at each level
 
+**Install only this one:**
+
+```
+claude plugin install customer-health-score --marketplace ElC-byte/Lokuna-tools
+```
+
 **Try it:**
 
 > We have 200 customers and lost 40 last year. Which warning signs should we watch?
@@ -94,6 +123,12 @@ Find the early action that marks customers who stay.
 - A comparison table for each candidate
 - A definition your team can use
 - The first experiment to run
+
+**Install only this one:**
+
+```
+claude plugin install activation-metric --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 

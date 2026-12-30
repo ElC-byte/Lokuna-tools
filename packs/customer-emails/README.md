@@ -4,17 +4,16 @@ Write to customers from their first day to their renewal. 5 free skills for Clau
 
 ## Install all 5
 
-In Claude Code:
+For Claude Code, run this in your terminal:
 
 ```
-/plugin marketplace add ElC-byte/Lokuna-tools
-/plugin install customer-emails@lokuna-tools
+claude plugin install customer-emails --marketplace ElC-byte/Lokuna-tools
 ```
 
-In other agents, choose the ones you want from the list:
+For Cursor, Codex and other agents:
 
 ```
-npx skills add ElC-byte/Lokuna-tools
+npx skills add ElC-byte/Lokuna-tools --skill onboarding-emails --skill trial-conversion-emails --skill inactive-user-emails --skill renewal-reminder-emails --skill retention-copywriter
 ```
 
 ## [Onboarding emails](../../skills/onboarding-emails/SKILL.md)
@@ -24,6 +23,12 @@ Lead a new user to their first real result, one step at a time.
 - Emails that react to what each person did
 - Triggers, waits and stop rules
 - Text you can paste
+
+**Install only this one:**
+
+```
+claude plugin install onboarding-emails --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 
@@ -39,6 +44,12 @@ Help people on a trial decide, based on what they did.
 - A clear notice before any charge
 - Timing for any trial length
 
+**Install only this one:**
+
+```
+claude plugin install trial-conversion-emails --marketplace ElC-byte/Lokuna-tools
+```
+
 **Try it:**
 
 > Our trial lasts 14 days, with no card. Write the emails for people who got stuck.
@@ -52,6 +63,12 @@ Reach a paying customer whose use has dropped, with something useful.
 - What "inactive" means for your product
 - Emails that lead with something useful
 - When to stay quiet
+
+**Install only this one:**
+
+```
+claude plugin install inactive-user-emails --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 
@@ -67,6 +84,12 @@ Tell customers about a renewal before it's a surprise.
 - A schedule for contract renewals
 - Replies to pushback
 
+**Install only this one:**
+
+```
+claude plugin install renewal-reminder-emails --marketplace ElC-byte/Lokuna-tools
+```
+
 **Try it:**
 
 > A yearly plan renews on March 1 at $540. It was $480. Write the reminder.
@@ -80,6 +103,12 @@ Write or improve any message to a customer who might leave.
 - One skill for failed payments, cancelling, win-back and trials
 - Questions when a fact is missing
 - Two subject lines for each email
+
+**Install only this one:**
+
+```
+claude plugin install retention-copywriter --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 

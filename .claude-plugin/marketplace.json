@@ -140,6 +140,498 @@
         "./skills/review-mining",
         "./skills/testimonial-request"
       ]
+    },
+    {
+      "name": "failed-payment-emails",
+      "source": "./",
+      "strict": false,
+      "description": "Write the emails that get a failed renewal paid, from the first notice to the last.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "dunning email",
+        "payment declined email"
+      ],
+      "skills": [
+        "./skills/failed-payment-emails"
+      ]
+    },
+    {
+      "name": "stripe-dunning-setup",
+      "source": "./",
+      "strict": false,
+      "description": "Check your Stripe retries, emails and final status, and get a list of what to change.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "smart retries",
+        "past due",
+        "involuntary churn"
+      ],
+      "skills": [
+        "./skills/stripe-dunning-setup"
+      ]
+    },
+    {
+      "name": "stripe-decline-codes",
+      "source": "./",
+      "strict": false,
+      "description": "Turn a decline code into what it means, whether to retry, and what to tell the customer.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "card declined",
+        "do not honor",
+        "code 51"
+      ],
+      "skills": [
+        "./skills/stripe-decline-codes"
+      ]
+    },
+    {
+      "name": "card-expiry-emails",
+      "source": "./",
+      "strict": false,
+      "description": "Get a card updated before the renewal, so there's nothing to recover.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "card expiring",
+        "update payment method",
+        "pre-dunning"
+      ],
+      "skills": [
+        "./skills/card-expiry-emails"
+      ]
+    },
+    {
+      "name": "overdue-invoice-emails",
+      "source": "./",
+      "strict": false,
+      "description": "Follow up on an unpaid invoice, from a friendly reminder to a final notice.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "payment reminder email",
+        "past due invoice",
+        "collections"
+      ],
+      "skills": [
+        "./skills/overdue-invoice-emails"
+      ]
+    },
+    {
+      "name": "failed-payment-analysis",
+      "source": "./",
+      "strict": false,
+      "description": "See what you recovered, what's still open, and which customers to contact first.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "recovery rate",
+        "involuntary churn",
+        "dunning report"
+      ],
+      "skills": [
+        "./skills/failed-payment-analysis"
+      ]
+    },
+    {
+      "name": "cancel-flow-design",
+      "source": "./",
+      "strict": false,
+      "description": "Design or review your cancel flow, with the text for every screen.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "cancellation flow",
+        "offboarding",
+        "voluntary churn"
+      ],
+      "skills": [
+        "./skills/cancel-flow-design"
+      ]
+    },
+    {
+      "name": "exit-survey-questions",
+      "source": "./",
+      "strict": false,
+      "description": "Ask one question people will answer when they cancel, and get answers you can use.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "cancellation survey",
+        "churn survey"
+      ],
+      "skills": [
+        "./skills/exit-survey-questions"
+      ]
+    },
+    {
+      "name": "save-offers",
+      "source": "./",
+      "strict": false,
+      "description": "Choose the right offer for someone who's leaving, and check that it's worth it.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "retention offer",
+        "pause subscription",
+        "cancellation discount"
+      ],
+      "skills": [
+        "./skills/save-offers"
+      ]
+    },
+    {
+      "name": "cancellation-emails",
+      "source": "./",
+      "strict": false,
+      "description": "Confirm a cancellation, answer a request, and ask why without begging.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "cancellation confirmation",
+        "offboarding email"
+      ],
+      "skills": [
+        "./skills/cancellation-emails"
+      ]
+    },
+    {
+      "name": "win-back-emails",
+      "source": "./",
+      "strict": false,
+      "description": "Write to former customers when you have a true reason to.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "we miss you email",
+        "reactivation"
+      ],
+      "skills": [
+        "./skills/win-back-emails"
+      ]
+    },
+    {
+      "name": "click-to-cancel-audit",
+      "source": "./",
+      "strict": false,
+      "description": "Check your sign-up and cancel steps against current subscription rules.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "auto-renewal law",
+        "ROSCA",
+        "DMCC",
+        "dark patterns"
+      ],
+      "skills": [
+        "./skills/click-to-cancel-audit"
+      ]
+    },
+    {
+      "name": "churn-analyst",
+      "source": "./",
+      "strict": false,
+      "description": "Turn a customer export into churn, GRR and NRR, with the formula behind each number.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "churn rate",
+        "GRR",
+        "NRR"
+      ],
+      "skills": [
+        "./skills/churn-analyst"
+      ]
+    },
+    {
+      "name": "cancellation-reason-analysis",
+      "source": "./",
+      "strict": false,
+      "description": "Group cancellation answers by the real problem, with quotes you can check.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "customer feedback analysis",
+        "survey analysis"
+      ],
+      "skills": [
+        "./skills/cancellation-reason-analysis"
+      ]
+    },
+    {
+      "name": "cohort-retention-analysis",
+      "source": "./",
+      "strict": false,
+      "description": "See whether newer customers stay longer than older ones.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "cohort analysis",
+        "retention curve"
+      ],
+      "skills": [
+        "./skills/cohort-retention-analysis"
+      ]
+    },
+    {
+      "name": "mrr-movement",
+      "source": "./",
+      "strict": false,
+      "description": "Explain why MRR went up or down, in numbers that add up.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "MRR waterfall",
+        "NRR",
+        "board report"
+      ],
+      "skills": [
+        "./skills/mrr-movement"
+      ]
+    },
+    {
+      "name": "customer-health-score",
+      "source": "./",
+      "strict": false,
+      "description": "Find customers likely to leave, using signals tested on your own history.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "churn prediction",
+        "at-risk customers"
+      ],
+      "skills": [
+        "./skills/customer-health-score"
+      ]
+    },
+    {
+      "name": "activation-metric",
+      "source": "./",
+      "strict": false,
+      "description": "Find the early action that marks customers who stay.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "aha moment",
+        "time to value",
+        "activation rate"
+      ],
+      "skills": [
+        "./skills/activation-metric"
+      ]
+    },
+    {
+      "name": "onboarding-emails",
+      "source": "./",
+      "strict": false,
+      "description": "Lead a new user to their first real result, one step at a time.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "welcome email",
+        "drip campaign"
+      ],
+      "skills": [
+        "./skills/onboarding-emails"
+      ]
+    },
+    {
+      "name": "trial-conversion-emails",
+      "source": "./",
+      "strict": false,
+      "description": "Help people on a trial decide, based on what they did.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "trial ending email",
+        "free trial to paid"
+      ],
+      "skills": [
+        "./skills/trial-conversion-emails"
+      ]
+    },
+    {
+      "name": "inactive-user-emails",
+      "source": "./",
+      "strict": false,
+      "description": "Reach a paying customer whose use has dropped, with something useful.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "re-engagement email",
+        "usage drop"
+      ],
+      "skills": [
+        "./skills/inactive-user-emails"
+      ]
+    },
+    {
+      "name": "renewal-reminder-emails",
+      "source": "./",
+      "strict": false,
+      "description": "Tell customers about a renewal before it's a surprise.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "annual renewal",
+        "auto-renewal notice"
+      ],
+      "skills": [
+        "./skills/renewal-reminder-emails"
+      ]
+    },
+    {
+      "name": "retention-copywriter",
+      "source": "./",
+      "strict": false,
+      "description": "Write or improve any message to a customer who might leave.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "customer retention emails",
+        "churn emails"
+      ],
+      "skills": [
+        "./skills/retention-copywriter"
+      ]
+    },
+    {
+      "name": "price-increase-emails",
+      "source": "./",
+      "strict": false,
+      "description": "Announce a new price so clearly that nobody has to ask what it means.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "price increase letter",
+        "new pricing"
+      ],
+      "skills": [
+        "./skills/price-increase-emails"
+      ]
+    },
+    {
+      "name": "pricing-page-review",
+      "source": "./",
+      "strict": false,
+      "description": "Find what stops people from choosing a plan, and get the new text.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "pricing table",
+        "plan names"
+      ],
+      "skills": [
+        "./skills/pricing-page-review"
+      ]
+    },
+    {
+      "name": "annual-plan-emails",
+      "source": "./",
+      "strict": false,
+      "description": "Invite the right monthly customers to pay yearly, with clear math.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "monthly to annual",
+        "yearly discount"
+      ],
+      "skills": [
+        "./skills/annual-plan-emails"
+      ]
+    },
+    {
+      "name": "chargeback-response",
+      "source": "./",
+      "strict": false,
+      "description": "Decide whether to fight a dispute, and write the letter.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "dispute rebuttal letter",
+        "Stripe dispute"
+      ],
+      "skills": [
+        "./skills/chargeback-response"
+      ]
+    },
+    {
+      "name": "refund-replies",
+      "source": "./",
+      "strict": false,
+      "description": "Say yes or no to a refund, clearly and fairly.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "refund policy",
+        "refund email"
+      ],
+      "skills": [
+        "./skills/refund-replies"
+      ]
+    },
+    {
+      "name": "customer-interviews",
+      "source": "./",
+      "strict": false,
+      "description": "Plan calls that tell you what really happened.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "churn interview",
+        "user research questions"
+      ],
+      "skills": [
+        "./skills/customer-interviews"
+      ]
+    },
+    {
+      "name": "nps-survey",
+      "source": "./",
+      "strict": false,
+      "description": "Run an NPS survey, and know when a change is real.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "net promoter score",
+        "CSAT"
+      ],
+      "skills": [
+        "./skills/nps-survey"
+      ]
+    },
+    {
+      "name": "review-mining",
+      "source": "./",
+      "strict": false,
+      "description": "Learn from public reviews of your product or a competitor's.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "competitor reviews",
+        "voice of customer"
+      ],
+      "skills": [
+        "./skills/review-mining"
+      ]
+    },
+    {
+      "name": "testimonial-request",
+      "source": "./",
+      "strict": false,
+      "description": "Ask happy customers for a quote, review or case study.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "case study",
+        "review request"
+      ],
+      "skills": [
+        "./skills/testimonial-request"
+      ]
     }
   ]
 }

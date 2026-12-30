@@ -4,17 +4,16 @@ Let people leave easily, learn why, and keep the ones you can really help. 6 fre
 
 ## Install all 6
 
-In Claude Code:
+For Claude Code, run this in your terminal:
 
 ```
-/plugin marketplace add ElC-byte/Lokuna-tools
-/plugin install cancellations@lokuna-tools
+claude plugin install cancellations --marketplace ElC-byte/Lokuna-tools
 ```
 
-In other agents, choose the ones you want from the list:
+For Cursor, Codex and other agents:
 
 ```
-npx skills add ElC-byte/Lokuna-tools
+npx skills add ElC-byte/Lokuna-tools --skill cancel-flow-design --skill exit-survey-questions --skill save-offers --skill cancellation-emails --skill win-back-emails --skill click-to-cancel-audit
 ```
 
 ## [Cancel flow design](../../skills/cancel-flow-design/SKILL.md)
@@ -24,6 +23,12 @@ Design or review your cancel flow, with the text for every screen.
 - Every screen, with the exact text
 - One option matched to each reason
 - Checks for dark patterns
+
+**Install only this one:**
+
+```
+claude plugin install cancel-flow-design --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 
@@ -39,6 +44,12 @@ Ask one question people will answer when they cancel, and get answers you can us
 - A follow-up for each answer
 - How to record the answers
 
+**Install only this one:**
+
+```
+claude plugin install exit-survey-questions --marketplace ElC-byte/Lokuna-tools
+```
+
 **Try it:**
 
 > Write an exit survey for our project management app. We need to choose between integrations and onboarding.
@@ -52,6 +63,12 @@ Choose the right offer for someone who's leaving, and check that it's worth it.
 - The math, including people who'd have stayed anyway
 - An offer for each reason
 - Rules, text and billing settings
+
+**Install only this one:**
+
+```
+claude plugin install save-offers --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 
@@ -67,6 +84,12 @@ Confirm a cancellation, answer a request, and ask why without begging.
 - Replies to people who ask to cancel
 - A founder's question people answer
 
+**Install only this one:**
+
+```
+claude plugin install cancellation-emails --marketplace ElC-byte/Lokuna-tools
+```
+
 **Try it:**
 
 > A customer wrote "please cancel, the export never works". Draft the reply.
@@ -81,6 +104,12 @@ Write to former customers when you have a true reason to.
 - A message for each reason people left
 - Consent and stop rules
 
+**Install only this one:**
+
+```
+claude plugin install win-back-emails --marketplace ElC-byte/Lokuna-tools
+```
+
 **Try it:**
 
 > We shipped the Slack integration that 12 former customers asked for. Write the email.
@@ -94,6 +123,12 @@ Check your sign-up and cancel steps against current subscription rules.
 - Checks for the US, UK, EU and Canada, with sources
 - Gaps ranked by urgency
 - Questions for your lawyer
+
+**Install only this one:**
+
+```
+claude plugin install click-to-cancel-audit --marketplace ElC-byte/Lokuna-tools
+```
 
 **Try it:**
 
