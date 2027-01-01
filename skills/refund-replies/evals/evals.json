@@ -9,6 +9,14 @@
         "Decision in the first sentence",
         "Doesn't claim the refund is done unless told so"
       ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write our refund rules for support.",
+      "expectations": [
+        "Tests the rules on different requests",
+        "Gives a polite and an angry customer in the same position the same answer"
+      ]
     }
   ]
 }

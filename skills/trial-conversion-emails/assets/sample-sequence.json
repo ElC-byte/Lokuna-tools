@@ -1,0 +1,94 @@
+{
+ "note": "An example with a made-up product. Replace the facts, the emails and the events with yours.",
+ "facts": {
+  "price": "$19 a month",
+  "ends": "March 14",
+  "kept": "30 days",
+  "extension": "7 days"
+ },
+ "per_customer": [
+  "first_name",
+  "plan_link",
+  "pages"
+ ],
+ "max_emails": 5,
+ "max_words": 130,
+ "emails": [
+  {
+   "id": "offer help",
+   "subject": "Want a hand publishing your page?",
+   "body": "Hi {{first_name}},\n\nYou connected your calendar but haven't published a page yet. What's in the way? I can help today.\n\nAna",
+   "after": "trial_started",
+   "day": 7,
+   "only_if": [
+    "started"
+   ],
+   "not_if": [
+    "got_value"
+   ],
+   "stop_if": [
+    "paid",
+    "cancelled",
+    "replied"
+   ]
+  },
+  {
+   "id": "still useful",
+   "subject": "Is Tidewell still useful to you?",
+   "body": "Hi {{first_name}},\n\nYou signed up last week and haven't had a chance to try it. Is it still useful to you?\n\nAna",
+   "after": "trial_started",
+   "day": 7,
+   "stop_if": [
+    "paid",
+    "cancelled",
+    "replied",
+    "started"
+   ]
+  },
+  {
+   "id": "your results",
+   "subject": "Keep your {{pages}} booking pages",
+   "body": "Hi {{first_name}},\n\nYou've set up {{pages}} booking pages. Your trial ends on March 14. Starter at $19 a month covers what you use:\n\n{{plan_link}}\n\nAna",
+   "after": "trial_started",
+   "day": 11,
+   "only_if": [
+    "got_value"
+   ],
+   "stop_if": [
+    "paid",
+    "cancelled",
+    "replied"
+   ]
+  },
+  {
+   "id": "more time",
+   "subject": "Want another week?",
+   "body": "Hi {{first_name}},\n\nI can add 7 days to your trial. Just reply \"yes\".\n\nAna",
+   "after": "trial_started",
+   "day": 11,
+   "only_if": [
+    "started"
+   ],
+   "not_if": [
+    "got_value"
+   ],
+   "stop_if": [
+    "paid",
+    "cancelled",
+    "replied",
+    "extended"
+   ]
+  },
+  {
+   "id": "ended",
+   "subject": "Your Tidewell trial has ended",
+   "body": "Hi {{first_name}},\n\nYour trial ended today. We'll keep everything for 30 days. Pick a plan to carry on:\n\n{{plan_link}}\n\nAna",
+   "after": "trial_ends",
+   "day": 0,
+   "stop_if": [
+    "paid",
+    "cancelled"
+   ]
+  }
+ ]
+}

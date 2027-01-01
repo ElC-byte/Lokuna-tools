@@ -9,6 +9,15 @@
         "Explains the margin is larger than the 4-point change",
         "Doesn't call it an improvement"
       ]
+    },
+    {
+      "id": 2,
+      "prompt": "Is this result solid enough to show our investors?",
+      "expectations": [
+        "Checks some rows by hand against the source",
+        "Offers another explanation",
+        "Says what's too small to conclude"
+      ]
     }
   ]
 }

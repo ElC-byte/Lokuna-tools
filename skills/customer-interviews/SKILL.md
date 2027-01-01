@@ -94,6 +94,29 @@ After five or more, list what happened to several people, with how many and who:
 
 If the user gives you transcripts, quote only words that are there, and mark who said them by number. Don't invent a "typical" quote or a persona.
 
+## Practise the guide before you use it
+
+You get one chance with each customer. Give a fresh agent a customer to play, with a true story it only tells if asked well, for example: "You say you left over the price. In fact, the colleague who set it up left, nobody knew how to use it, and price was the easy thing to tell your boss." Then run the guide on it.
+
+- Did you get past "it was too expensive" to the colleague? Which question did it?
+- Which questions got a one-word answer? Rewrite those.
+- Did you explain or defend anything? Cut it.
+- Did it fit in 20 minutes? If not, remove the questions furthest from the goal.
+
+Practice answers teach you about the **guide**. They're never findings about customers.
+
+## Read the notes twice
+
+With five or more interviews, have two readers work separately, for example two agents that don't see each other's results. Each lists what happened to several people, with the interview numbers. Then compare:
+
+- **Both found it:** a finding
+- **One found it:** go back to the notes. Is it there, or was it read into them?
+- **They disagree on the cause:** write down both, and what you'd ask the next person to settle it
+
+Before the report, look for the best evidence **against** each finding. If nobody you spoke to could have proven you wrong, you spoke to the wrong people. Say who's missing.
+
+End with a decision table: the finding, how many people and who, what you'd do, how sure you are, and the next cheapest check.
+
 ## Deliver
 
 The learning goal, who to invite and how to find them, the invitation, a one-page question guide in order, and the notes format. For finished interviews: findings with counts and quotes, contradictions, and what to do next.

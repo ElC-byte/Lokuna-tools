@@ -3,6 +3,7 @@
 
 Example:
   python check_themes.py answers.csv themes.json --id id --text text
+  python check_themes.py answers.csv themes.json --compare second-reader.json
 """
 import argparse
 import csv
@@ -24,6 +25,7 @@ def main():
     p.add_argument("themes")
     p.add_argument("--id", default="id")
     p.add_argument("--text", default="text")
+    p.add_argument("--compare", help="the same themes, filled in by a second reader who didn't see the first")
     a = p.parse_args()
 
     with open(a.answers, newline="", encoding="utf-8-sig") as handle:
@@ -63,7 +65,21 @@ def main():
                 problems.append(f"{theme['name']}: quote from {quote['id']}, which isn't in the theme")
         real = len(ids & answers.keys() - aside)
         counts.append({"theme": theme["name"], "customers": real, "share_of_usable": round(real / usable, 4) if usable else None})
-    print(json.dumps({"answers": len(answers), "usable": usable, "themes": sorted(counts, key=lambda c: -c["customers"]),
+    second = {}
+    if a.compare:
+        with open(a.compare, encoding="utf-8") as handle:
+            other = json.load(handle)
+        names = {t["name"] for t in data["themes"]}
+        problems += [f"Second reader used a theme that isn't in the list: {t['name']}" for t in other["themes"] if t["name"] not in names]
+        shared = sorted(answers.keys() - aside - set(other.get("set_aside", [])))
+
+        def themes_of(d):
+            return {i: {t["name"] for t in d["themes"] if i in t["ids"]} for i in shared}
+        one, two = themes_of(data), themes_of(other)
+        differ = [{"id": i, "first": sorted(one[i]), "second": sorted(two[i])} for i in shared if one[i] != two[i]]
+        by_theme = {n: {"both": sum(n in one[i] and n in two[i] for i in shared), "only_one": sum((n in one[i]) != (n in two[i]) for i in shared)} for n in sorted(names)}
+        second = {"second_reader": {"answers_read_by_both": len(shared), "same_themes": round(1 - len(differ) / len(shared), 3) if shared else None, "unclear_themes": [n for n, c in by_theme.items() if c["only_one"] > c["both"]], "by_theme": by_theme, "differences": differ}}
+    print(json.dumps({**second, "answers": len(answers), "usable": usable, "themes": sorted(counts, key=lambda c: -c["customers"]),
                       "not_in_any_theme": sorted(answers.keys() - aside - used), "problems": problems}, indent=2, ensure_ascii=False))
     sys.exit(1 if problems else 0)
 

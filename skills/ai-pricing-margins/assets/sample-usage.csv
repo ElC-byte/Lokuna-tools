@@ -1,0 +1,8 @@
+customer_id,model,input_tokens,output_tokens,cached_input_tokens,actions,status
+SAMPLE-1,example-model,400000,60000,0,12,
+SAMPLE-2,example-model,900000,120000,0,25,
+SAMPLE-3,example-model,9000000,1500000,1000000,260,
+SAMPLE-4,example-model,2500000,300000,500000,70,
+SAMPLE-4,example-model,300000,20000,0,6,retry
+SAMPLE-5,example-model,30000000,5200000,4000000,900,
+SAMPLE-6,example-model,1200000,150000,0,30,

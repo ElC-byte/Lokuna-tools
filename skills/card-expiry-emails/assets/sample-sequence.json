@@ -1,0 +1,40 @@
+{
+ "note": "An example with a made-up product. Replace the facts, the emails and the events with yours.",
+ "facts": {
+  "amount": "$49",
+  "renewal": "April 3"
+ },
+ "per_customer": [
+  "first_name",
+  "last4",
+  "update_link"
+ ],
+ "max_emails": 5,
+ "max_words": 130,
+ "emails": [
+  {
+   "id": "card expires",
+   "subject": "Your card expires before your next payment",
+   "body": "Hi {{first_name}},\n\nThe card ending in {{last4}} expires before your next Tidewell payment of $49 on April 3. Add the new one here:\n\n{{update_link}}\n\nAna",
+   "after": "renewal",
+   "day": -8,
+   "stop_if": [
+    "card_updated",
+    "cancelled",
+    "backup_card"
+   ]
+  },
+  {
+   "id": "last note",
+   "subject": "Your April 3 payment needs a new card",
+   "body": "Hi {{first_name}},\n\nThe card ending in {{last4}} will have expired by April 3. You can change it here:\n\n{{update_link}}\n\nAna",
+   "after": "renewal",
+   "day": -2,
+   "stop_if": [
+    "card_updated",
+    "cancelled",
+    "backup_card"
+   ]
+  }
+ ]
+}

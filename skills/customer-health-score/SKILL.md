@@ -66,6 +66,28 @@ Then check the whole score on the second date. Ask two questions. Of those flagg
 
 Never tell a customer they have a score. "We noticed your weekly report stopped sending. Want help fixing it?" is useful. "Your health score dropped" is unsettling.
 
+## Try it on the sample first
+
+[assets/sample-snapshot.csv](assets/sample-snapshot.csv) has a signal that works (`core_actions_30d`), one that many teams would pick and that says little (`logins_30d`), and one that points the other way from what most people expect (`tickets_90d`, where the quiet customers leave). Run the script on it, so you know what each looks like before you judge your own.
+
+## Look for the ways it can fool you
+
+| Check | How | If it fails |
+| --- | --- | --- |
+| It knows the future | For each signal, ask "could I have looked this up on that day?" | Remove it, however good it looks |
+| It only works for one group | Run it for small and large customers, monthly and yearly | Use separate rules |
+| It's one signal twice | Two signals flag almost the same customers | Keep the simpler one |
+| It's too late | How many days before leaving did it turn red? | Look for an earlier sign. A warning two days ahead helps nobody. |
+| Nobody can act on it | Give ten flagged names to the person who would call them | If they can't say what they'd do, change the signal |
+
+**Go through ten customers by name:** five the score flagged who stayed, and five who left without a flag. Read their history. This teaches you more than another weight, and usually shows the signal that's missing.
+
+## Run it quietly first
+
+For four weeks, produce the list, and don't act on it except in serious cases. Then count: how many of those flagged left, stayed or got in touch? Compare with a random list of the same length. If your list isn't clearly better, don't launch it.
+
+Write a short card for each signal with what it means, what to say, what to offer, who does it and when to stop. The score is only as good as the card.
+
 ## Keep it honest
 
 - It shows who is likely to leave, not why. Talk to people to learn why.

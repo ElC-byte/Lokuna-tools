@@ -1,0 +1,60 @@
+[
+ {
+  "name": "Stays and pays",
+  "events": {
+   "new_price": 60
+  },
+  "must_get": [
+   "announcement",
+   "reminder"
+  ]
+ },
+ {
+  "name": "Was promised the old price",
+  "events": {
+   "promised_old_price": -400,
+   "new_price": 60
+  },
+  "must_not_get": [
+   "announcement",
+   "reminder"
+  ]
+ },
+ {
+  "name": "Switches to yearly",
+  "events": {
+   "new_price": 60,
+   "yearly": 25
+  },
+  "must_get": [
+   "announcement"
+  ],
+  "must_not_get": [
+   "reminder"
+  ]
+ },
+ {
+  "name": "Moves to a smaller plan",
+  "events": {
+   "new_price": 60,
+   "changed_plan": 30
+  },
+  "must_get": [
+   "announcement"
+  ],
+  "must_not_get": [
+   "reminder"
+  ]
+ },
+ {
+  "name": "Had already cancelled",
+  "events": {
+   "cancelled": 5,
+   "new_price": 60
+  },
+  "must_not_get": [
+   "announcement",
+   "reminder"
+  ]
+ }
+]

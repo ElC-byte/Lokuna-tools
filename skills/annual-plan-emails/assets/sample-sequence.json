@@ -1,0 +1,55 @@
+{
+ "note": "An example with a made-up product. Replace the facts, the emails and the events with yours.",
+ "facts": {
+  "yearly": "$500 once",
+  "monthly": "$50 a month",
+  "saves": "$100",
+  "notice": "30 days"
+ },
+ "per_customer": [
+  "first_name",
+  "link",
+  "unsubscribe"
+ ],
+ "max_emails": 5,
+ "max_words": 130,
+ "emails": [
+  {
+   "id": "invitation",
+   "subject": "Pay yearly and save $100 on Tidewell",
+   "body": "Hi {{first_name}},\n\nIf you switch to yearly billing, you pay $500 once instead of $50 a month. That saves you $100 over the year.\n\n{{link}}\n\nWe'll remind you 30 days before it renews. If you'd rather stay monthly, nothing changes.\n\nAna\n\nUnsubscribe: {{unsubscribe}}",
+   "after": "paid_4_months",
+   "day": 0,
+   "not_if": [
+    "payment_failed",
+    "open_ticket",
+    "usage_falling"
+   ],
+   "stop_if": [
+    "yearly",
+    "cancelled",
+    "unsubscribed"
+   ],
+   "marketing": true
+  },
+  {
+   "id": "follow-up",
+   "subject": "The yearly price, once more",
+   "body": "Hi {{first_name}},\n\nYearly billing is $500 once instead of $50 a month. It's on your billing page whenever you want it:\n\n{{link}}\n\nAna\n\nUnsubscribe: {{unsubscribe}}",
+   "after": "paid_4_months",
+   "day": 10,
+   "not_if": [
+    "payment_failed",
+    "open_ticket",
+    "usage_falling"
+   ],
+   "stop_if": [
+    "yearly",
+    "cancelled",
+    "replied",
+    "unsubscribed"
+   ],
+   "marketing": true
+  }
+ ]
+}

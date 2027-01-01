@@ -1,0 +1,11 @@
+customer_id,plan,months,logins_last_30_days,reason
+SAMPLE-1,Basic,2,14,price
+SAMPLE-2,Basic,5,3,not using it
+SAMPLE-3,Basic,14,22,price
+SAMPLE-4,Basic,8,1,not using it
+SAMPLE-5,Basic,19,9,missing feature
+SAMPLE-6,Basic,1,18,price
+SAMPLE-7,Pro,26,41,missing feature
+SAMPLE-8,Pro,11,35,price
+SAMPLE-9,Pro,4,12,missing feature
+SAMPLE-10,Team,31,120,support

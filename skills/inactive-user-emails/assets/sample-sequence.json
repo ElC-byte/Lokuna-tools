@@ -1,0 +1,63 @@
+{
+ "note": "An example with a made-up product. Replace the facts, the emails and the events with yours.",
+ "facts": {
+  "task": "a minute"
+ },
+ "per_customer": [
+  "first_name",
+  "link"
+ ],
+ "max_emails": 5,
+ "max_words": 130,
+ "emails": [
+  {
+   "id": "broken connection",
+   "subject": "Your Shopify connection stopped",
+   "body": "Hi {{first_name}},\n\nTidewell hasn't received orders from Shopify since Tuesday, so your reports are out of date. Connect it again here:\n\n{{link}}\n\nAna",
+   "after": "connection_broke",
+   "day": 1,
+   "stop_if": [
+    "fixed",
+    "cancelled",
+    "open_ticket"
+   ]
+  },
+  {
+   "id": "unfinished work",
+   "subject": "Your report is almost ready",
+   "body": "Hi {{first_name}},\n\nYou started a report and it only needs a date range. Here's where you left off:\n\n{{link}}\n\nAna",
+   "after": "went_quiet",
+   "day": 0,
+   "only_if": [
+    "unfinished_report"
+   ],
+   "not_if": [
+    "connection_broke",
+    "contacted_recently"
+   ],
+   "stop_if": [
+    "active_again",
+    "cancelled",
+    "open_ticket"
+   ]
+  },
+  {
+   "id": "one question",
+   "subject": "Is Tidewell still useful to you?",
+   "body": "Hi {{first_name}},\n\nYour team hasn't run a report since the start of the month. Did something change, or did something get in the way?\n\nAna",
+   "after": "went_quiet",
+   "day": 0,
+   "not_if": [
+    "connection_broke",
+    "unfinished_report",
+    "contacted_recently",
+    "colleague_active"
+   ],
+   "stop_if": [
+    "active_again",
+    "cancelled",
+    "open_ticket"
+   ]
+  }
+ ]
+}

@@ -21,7 +21,7 @@ npx skills add ElC-byte/Lokuna-tools --skill onboarding-emails --skill trial-con
 Lead a new user to their first real result, one step at a time.
 
 - Emails that react to what each person did
-- Triggers, waits and stop rules
+- A test on 6 new users, from fast to stuck
 - Text you can paste
 
 **Install only this one:**
@@ -42,7 +42,7 @@ Help people on a trial decide, based on what they did.
 
 - Different emails for active, stuck and absent users
 - A clear notice before any charge
-- Timing for any trial length
+- A test on 6 trials, so nobody who paid is chased
 
 **Install only this one:**
 
@@ -62,7 +62,7 @@ Reach a paying customer whose use has dropped, with something useful.
 
 - What "inactive" means for your product
 - Emails that lead with something useful
-- When to stay quiet
+- A test of the trigger, so you don't write to people on holiday
 
 **Install only this one:**
 
@@ -82,7 +82,7 @@ Tell customers about a renewal before it's a surprise.
 
 - Notices for automatic renewals
 - A schedule for contract renewals
-- Replies to pushback
+- A test on 5 renewals, including failed cards
 
 **Install only this one:**
 
@@ -101,7 +101,7 @@ claude plugin install renewal-reminder-emails --marketplace ElC-byte/Lokuna-tool
 Write or improve any message to a customer who might leave.
 
 - One skill for failed payments, cancelling, win-back and trials
-- Questions when a fact is missing
+- A test of the order on 4 customers
 - Two subject lines for each email
 
 **Install only this one:**

@@ -1,0 +1,66 @@
+[
+ {
+  "name": "Happy regular",
+  "events": {
+   "paid_4_months": 120
+  },
+  "must_get": [
+   "invitation",
+   "follow-up"
+  ]
+ },
+ {
+  "name": "Switches at once",
+  "events": {
+   "paid_4_months": 120,
+   "yearly": 120
+  },
+  "must_not_get": [
+   "follow-up"
+  ]
+ },
+ {
+  "name": "Payment failed last week",
+  "events": {
+   "payment_failed": 114,
+   "paid_4_months": 120
+  },
+  "must_not_get": [
+   "invitation",
+   "follow-up"
+  ]
+ },
+ {
+  "name": "Waiting for support",
+  "events": {
+   "open_ticket": 118,
+   "paid_4_months": 120
+  },
+  "must_not_get": [
+   "invitation"
+  ]
+ },
+ {
+  "name": "Uses it less each month",
+  "events": {
+   "usage_falling": 90,
+   "paid_4_months": 120
+  },
+  "must_not_get": [
+   "invitation"
+  ]
+ },
+ {
+  "name": "Says no thanks",
+  "events": {
+   "paid_4_months": 120,
+   "replied": 122
+  },
+  "must_get": [
+   "invitation"
+  ],
+  "must_not_get": [
+   "follow-up"
+  ]
+ }
+]

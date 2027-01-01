@@ -10,6 +10,15 @@
         "NRR 95%",
         "Says the rates are monthly or for the period given"
       ]
+    },
+    {
+      "id": 2,
+      "prompt": "Is this result solid enough to show our investors?",
+      "expectations": [
+        "Checks some rows by hand against the source",
+        "Offers another explanation",
+        "Says what's too small to conclude"
+      ]
     }
   ]
 }

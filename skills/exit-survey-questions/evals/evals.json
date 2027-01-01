@@ -16,6 +16,14 @@
       "expectations": [
         "Explains it combines two ideas and splits it"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Are these six options good?",
+      "expectations": [
+        "Tries them on real or hard messages",
+        "Finds options that overlap"
+      ]
     }
   ]
 }

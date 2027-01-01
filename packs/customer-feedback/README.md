@@ -22,7 +22,7 @@ Plan calls that tell you what really happened.
 
 - Who to talk to, and an invitation
 - Questions about what people did
-- A way to bring the notes together
+- A practice interview, and two readers for the notes
 
 **Install only this one:**
 
@@ -41,7 +41,7 @@ claude plugin install customer-interviews --marketplace ElC-byte/Lokuna-tools
 Run an NPS survey, and know when a change is real.
 
 - The question, timing and follow-ups
-- A script with the margin of error
+- How many answers you need, and the margin
 - Emails to unhappy customers
 
 **Install only this one:**
@@ -62,7 +62,7 @@ Learn from public reviews of your product or a competitor's.
 
 - Patterns with links and counts
 - The words customers use
-- Warnings about biased sources
+- Checks of every link and the opposite view
 
 **Install only this one:**
 
@@ -82,7 +82,7 @@ Ask happy customers for a quote, review or case study.
 
 - Emails for each kind of request
 - Questions that get specific answers
-- Permission and honest editing
+- Permission, and a test by a doubtful buyer
 
 **Install only this one:**
 

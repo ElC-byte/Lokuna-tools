@@ -1,0 +1,45 @@
+{
+ "note": "An example with a made-up product. Replace the facts, the emails and the events with yours.",
+ "facts": {
+  "price": "$480 a year",
+  "date": "May 2"
+ },
+ "per_customer": [
+  "first_name",
+  "last4",
+  "manage_link"
+ ],
+ "max_emails": 5,
+ "max_words": 130,
+ "emails": [
+  {
+   "id": "30 days",
+   "subject": "Your Tidewell plan renews on May 2 for $480",
+   "body": "Hi {{first_name}},\n\nYour yearly plan renews on May 2. We'll charge $480 to the card ending in {{last4}}. To keep it, there's nothing to do. To change or cancel it:\n\n{{manage_link}}\n\nAna",
+   "after": "renews",
+   "day": -30,
+   "stop_if": [
+    "cancelled",
+    "moved_to_monthly"
+   ]
+  },
+  {
+   "id": "7 days",
+   "subject": "A reminder: $480 on May 2",
+   "body": "Hi {{first_name}},\n\nYour yearly plan renews on May 2 for $480. Change or cancel it here:\n\n{{manage_link}}\n\nAna",
+   "after": "renews",
+   "day": -7,
+   "stop_if": [
+    "cancelled",
+    "moved_to_monthly"
+   ]
+  },
+  {
+   "id": "receipt",
+   "subject": "Your Tidewell plan has renewed",
+   "body": "Hi {{first_name}},\n\nWe charged $480 to the card ending in {{last4}}. Didn't mean to renew? Reply and I'll sort it out.\n\nAna",
+   "after": "renewed",
+   "day": 0
+  }
+ ]
+}

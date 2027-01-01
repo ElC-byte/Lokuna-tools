@@ -1,0 +1,53 @@
+{
+ "note": "An example with a made-up product. Replace the facts, the emails and the events with yours.",
+ "facts": {
+  "trial": "14 days free",
+  "price": "$19 a month"
+ },
+ "per_customer": [
+  "first_name",
+  "link",
+  "unsubscribe"
+ ],
+ "max_emails": 5,
+ "max_words": 130,
+ "emails": [
+  {
+   "id": "feature shipped",
+   "subject": "Tidewell now does shared calendars",
+   "body": "Hi {{first_name}},\n\nWhen you left, you told us you needed shared calendars. They're live now. You can look around for 14 days before paying:\n\n{{link}}\n\nAna\n\nUnsubscribe: {{unsubscribe}}",
+   "after": "feature_shipped",
+   "day": 0,
+   "only_if": [
+    "left",
+    "wanted_feature"
+   ],
+   "stop_if": [
+    "returned",
+    "unsubscribed",
+    "disputed",
+    "asked_to_delete"
+   ],
+   "marketing": true
+  },
+  {
+   "id": "show it",
+   "subject": "How shared calendars look",
+   "body": "Hi {{first_name}},\n\nHere's a short example of a shared calendar for a team of four:\n\n{{link}}\n\nAna\n\nUnsubscribe: {{unsubscribe}}",
+   "after": "feature_shipped",
+   "day": 10,
+   "only_if": [
+    "left",
+    "wanted_feature",
+    "clicked"
+   ],
+   "stop_if": [
+    "returned",
+    "unsubscribed",
+    "disputed",
+    "asked_to_delete"
+   ],
+   "marketing": true
+  }
+ ]
+}

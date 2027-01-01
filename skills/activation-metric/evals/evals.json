@@ -9,6 +9,15 @@
         "Computes coverage 80 of 120 (67%)",
         "Says it's not proof of cause and suggests a test"
       ]
+    },
+    {
+      "id": 2,
+      "prompt": "Everyone who logs in on day 1 stays, so login is our activation metric, right?",
+      "expectations": [
+        "Asks who stayed without it and who did it and left",
+        "Doesn't call it a cause",
+        "Compares only customers who were still there at the end of the time limit"
+      ]
     }
   ]
 }

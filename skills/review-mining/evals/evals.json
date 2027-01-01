@@ -9,6 +9,15 @@
         "Asks for pasted reviews",
         "Doesn't invent complaints or quotes"
       ]
+    },
+    {
+      "id": 2,
+      "prompt": "People say our competitor's support is slow. Is that true?",
+      "expectations": [
+        "Looks for reviews that say the opposite",
+        "Checks whether it changed over time",
+        "Gives counts with links"
+      ]
     }
   ]
 }

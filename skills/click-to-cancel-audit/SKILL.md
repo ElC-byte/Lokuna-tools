@@ -67,6 +67,24 @@ Hidden or grey cancel links, buttons that shame ("No, I hate saving"), "Cancel" 
 
 Don't write "you're compliant" or "this is illegal". Write what's missing, the rule it relates to, and how sure you are.
 
+## Work so that someone else can check it
+
+**Collect the evidence first, judge later.** Go through sign-up, renewal and cancelling once, and log each screen before you compare it with any rule:
+
+```
+# | Step | Seen on (date, device) | Exact words | Clicks so far | Screenshot
+```
+
+Copy the words, including the small print. "Mentions renewal" isn't evidence, but "Renews automatically at $49/month" is.
+
+**Take one place at a time.** If you can start subagents, give each one a single country or state, the log and the rules for that place. One reader covering five sets of rules blends them, and reports the strictest as if it applied everywhere.
+
+**Then have the gaps challenged.** Give a new agent your findings and the log, and ask it to argue the other side of each: is it really missing, or on a screen we didn't open? Does this rule cover this kind of customer? Is the source current? Move anything that doesn't survive to "Ask a lawyer" or "Not checked".
+
+**Test it, don't only read it.** On a test account, time how long cancelling takes against signing up, count the steps in both, and try it on a phone. If cancelling takes more steps, show the two lists side by side. It's the clearest finding you can hand over.
+
+After the fixes, check the same steps again and update the log. An audit that nobody rechecks is only a list.
+
 ## Report
 
 ```

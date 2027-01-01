@@ -1,6 +1,7 @@
 ---
 name: activation-metric
 description: Finds a SaaS product's activation metric, the early action that separates customers who stay from those who leave, and defines how to measure and improve it. Use when someone asks about activation rate, the aha moment, time to value, onboarding metrics, why trials don't convert, or which early behavior predicts retention.
+compatibility: The script needs Python 3.9 or later. No packages to install.
 ---
 
 # Activation metric
@@ -81,6 +82,28 @@ Lay out each step from signup to the action, with the number of people who reach
 | Finished setup, no result | Show the next action. See `onboarding-emails`. |
 
 Watch five new customers do it. It explains the numbers faster than another chart.
+
+## Let the script compare
+
+With more than a few candidates, tables made by hand go wrong. Use a customer file and an event file, like the samples in `assets/`:
+
+```
+python scripts/activation.py customers.csv events.csv --as-of 2026-12-30 --keep 90
+```
+
+It tries each action, count and time limit. It leaves out people who signed up too recently, compares only customers who were still there at the end of the time limit, and marks small groups. `holds_in_older_and_newer` splits signups into two halves and checks that the difference points the same way in both.
+
+**The more combinations you try, the more likely one looks good by luck.** Trust an action that works at several counts and time limits over one that shines at a single setting. If nothing passes, say so. "We don't know yet" beats a wrong goal for a year.
+
+## Try to prove it wrong
+
+Take your favourite and answer these before you present it:
+
+1. **Is it only a sign of a certain kind of customer?** Repeat the comparison inside one plan or channel. If the difference disappears, you found the plan, not the action.
+2. **Does staying cause it?** "Paid the second invoice" marks customers who stayed because they stayed.
+3. **Can people game it?** If you push everyone to do it, will it still mean something? An invitation sent to a fake address counts, and it isn't value.
+4. **Who stays without it?** Look at five of them. They may show you a second way to get value.
+5. **Who did it and left?** Talk to three. What did they expect next?
 
 ## Deliver
 

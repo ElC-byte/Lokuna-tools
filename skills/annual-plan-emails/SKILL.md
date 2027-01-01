@@ -1,6 +1,7 @@
 ---
 name: annual-plan-emails
 description: Writes emails and in-app messages that invite monthly customers to switch to yearly billing, works out the discount and cash effect, and picks who to ask and when. Use when someone asks about an annual plan upgrade email, monthly to annual conversion, a yearly discount, prepay offers, or improving cash flow with annual billing.
+compatibility: The script needs Python 3.9 or later. No packages to install.
 ---
 
 # Annual plan emails
@@ -85,6 +86,7 @@ The billing page is the best place for this. People there are already thinking a
 - The full amount charged today, before the click
 - When it renews and at what price
 - What happens if they cancel early
+- How to cancel, in one line, such as "You can cancel in Settings > Billing"
 - One email and one follow-up. Then leave it on the billing page.
 
 ## Billing details to confirm
@@ -94,6 +96,39 @@ How the unused part of the current month is credited, whether the next charge da
 ## Measure
 
 Compare with a random group that wasn't asked. Look at how many switched, refunds within 60 days, and total cash collected from both groups after 12 months. Many who switch would have stayed anyway.
+
+## Do the maths and test the list
+
+Let the script do the sums, including payment fees and refunds:
+
+```
+python scripts/annual_plan.py --monthly 50 --yearly 500 --churn 0.03 --fee-percent 2.9 --fee-fixed 0.30 --refunds 0.02
+```
+
+Use the churn of the group you'd ask. Look at `break_even_monthly_churn`: if this group leaves more slowly than that, the discount costs you money over the year. Run it for two or three discounts, and let the user choose.
+
+Then check who gets the email.
+
+| Customer | What should happen |
+| --- | --- |
+| Happy regular | Invitation and one follow-up |
+| Switches at once | No follow-up |
+| Payment failed last week | Nothing |
+| Waiting for support | Nothing |
+| Uses it less each month | Nothing. They need help, not a longer commitment. |
+| Says no thanks | No follow-up |
+
+If you can run code, put your emails, triggers and confirmed facts in a file like [assets/sample-sequence.json](assets/sample-sequence.json), adapt [assets/test-customers.json](assets/test-customers.json), and run:
+
+```
+python scripts/test_emails.py sequence.json customers.json
+```
+
+It shows who gets what on which day. It also flags placeholders nobody fills in, amounts and dates that aren't in your confirmed facts, pushy phrases and competing links. Fix the cause, not the test. Without code, walk through the table by hand.
+
+**Then have someone read it cold.** Give a fresh agent only the email, not your notes, and ask it to answer as the customer: *What do I pay today? What if I leave in month four? Will it renew by itself?* A wrong or missing answer means the email isn't clear yet. Rewrite that sentence, and ask a new reader.
+
+**Switch one test account in the billing sandbox** before you send. Compare the charge, the credit for the unused month and the next renewal date with what the email says.
 
 ## Deliver
 

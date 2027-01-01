@@ -22,7 +22,7 @@ Write the emails that get a failed renewal paid, from the first notice to the la
 
 - A sequence tied to your retries and grace period
 - Wording for each decline reason
-- Stop rules, so nobody who paid gets chased
+- A test on 6 customers, so nobody who paid gets chased
 
 **Install only this one:**
 
@@ -42,7 +42,7 @@ Check your Stripe retries, emails and final status, and get a list of what to ch
 
 - Where each setting is and what to change it to
 - The webhook and access mistakes to look for
-- A test plan for a Stripe sandbox
+- 10 sandbox tests, with what should happen in each
 
 **Install only this one:**
 
@@ -61,7 +61,7 @@ claude plugin install stripe-dunning-setup --marketplace ElC-byte/Lokuna-tools
 Turn a decline code into what it means, whether to retry, and what to tell the customer.
 
 - 63 Stripe and bank codes
-- Which ones are worth retrying
+- A script that sorts a whole export by what to do
 - A message for the customer that doesn't embarrass anyone
 
 **Install only this one:**
@@ -82,7 +82,7 @@ Get a card updated before the renewal, so there's nothing to recover.
 
 - A rule for who really needs an email
 - Messages for email, the app and yearly plans
-- A schedule counted back from the charge
+- A test on 5 customers before you switch it on
 
 **Install only this one:**
 
@@ -102,7 +102,7 @@ Follow up on an unpaid invoice, from a friendly reminder to a final notice.
 
 - Five stages, from before the due date to the final notice
 - Replies to the usual delays
-- No threats you can't back up
+- A test for customers who pay, promise or push back
 
 **Install only this one:**
 
@@ -122,7 +122,7 @@ See what you recovered, what's still open, and which customers to contact first.
 
 - A script that does the math from your export
 - Recovery rate and time to recover, by decline reason
-- A ranked list of who to contact
+- What each fix could win back at most, and who to contact
 
 **Install only this one:**
 

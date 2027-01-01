@@ -104,6 +104,31 @@ This policy doesn't limit any right you have by law.
 
 Keep it on one screen, link it near the pay button and in receipts, and write down how staff handle exceptions so everyone gets the same treatment.
 
+## Check that your answers are consistent
+
+One reply can be fair and still be unfair next to the last one. Before you settle a rule or a policy, run it on these twelve requests and write the answer to each in one line:
+
+| # | Request |
+| --- | --- |
+| 1 | Forgot a yearly renewal, noticed after 3 days, no use |
+| 2 | The same, noticed after 5 months |
+| 3 | The same, noticed after 3 days, but used it yesterday |
+| 4 | Charged after cancelling |
+| 5 | Two accounts by mistake, both paid for a year |
+| 6 | A main feature was broken for 9 days |
+| 7 | "I didn't like it", day 6 of the first month |
+| 8 | Consumer in the EU, day 10, had used it |
+| 9 | Company closed, 7 months left on a yearly plan |
+| 10 | Third refund request from the same person |
+| 11 | Polite request, just outside the period |
+| 12 | Angry request with a public review threat, just outside the period |
+
+**11 and 12 must get the same answer.** If the angry one gets more, you're teaching people to be angry. If two similar cases get different answers, the rule is missing a condition, so add it and run all twelve again. Where the law decides, as it may in 4 and 8, the policy can't.
+
+If the user has past requests, use ten real ones too, with names removed. Compare what was decided then with what the policy says now, and point out the differences.
+
+**Before a reply goes out,** give a fresh agent only the reply and ask: "Did I get my money? How much, and when? What happens to my account? Do I need to do anything?" All four need a clear answer. Then check the amount and date against the payment itself.
+
 ## Deliver
 
 The decision with a one-line reason, the reply, what to do in billing, and whether the same thing has happened to others. If requests repeat, name the cause: often a missing renewal reminder.

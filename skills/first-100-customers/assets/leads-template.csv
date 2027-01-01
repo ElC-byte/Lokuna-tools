@@ -1,0 +1,3 @@
+person,url,channel,need,timing,fit,evidence,posted_on
+SAMPLE person 1,https://example.com/post/1,forum,3,3,2,"I match these by hand every month and it takes two days",2026-12-27
+SAMPLE person 2,https://example.com/post/2,reviews,2,1,3,"The export still drops the tax column",2026-11-02

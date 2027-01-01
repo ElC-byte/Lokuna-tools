@@ -72,6 +72,26 @@ Use their words for the problem. Claims about your product must still be true.
 
 **For comparison pages.** Say only what can be checked, with the date. Don't write "customers hate X". Write "in 14 of the 62 reviews we read, people mentioned slow exports". Tell the user that comparison claims have legal rules in some countries.
 
+## Split the reading, then check it
+
+With more than about 50 reviews, start one subagent per source, all with the same six groups and the same question. Each returns rows, not a summary:
+
+```
+source, product, link, date, rating, role, group (before/hope/worry/good/problem/leaving), exact words
+```
+
+Keep the raw rows, so any count can be traced back to a link.
+
+**Check it in three ways before you write the report:**
+
+1. **Links and quotes.** Someone who didn't collect them opens every quoted link and confirms the words, date and product. Reviews get edited and deleted. Drop what can't be found.
+2. **A second reader.** Give 20 rows without their group to a fresh agent. If it sorts more than about 4 differently, your groups aren't clear. Fix the descriptions and sort again.
+3. **The opposite.** For each pattern, search for reviews that say the reverse. "Slow support, 14 of 62" means something else if 20 of the 62 praise the support. Report both.
+
+**Look at time.** Split the reviews at any big release, price change or sale of the company. A complaint that stopped a year ago isn't an opening any more.
+
+To research a competitor's prices, features and plans as well as reviews, use `competitor-war-room`.
+
 ## Report
 
 ```

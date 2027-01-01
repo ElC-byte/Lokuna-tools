@@ -1,6 +1,7 @@
 ---
 name: trial-conversion-emails
 description: Writes free trial emails that help people decide to pay, including the trial ending reminder, the trial expired email, an extension offer and upgrade emails based on what each person used. Use when someone asks for trial ending emails, trial expiration reminders, free trial to paid conversion, an upgrade email, or a trial nurture sequence.
+compatibility: The script needs Python 3.9 or later. No packages to install.
 ---
 
 # Trial conversion emails
@@ -108,6 +109,33 @@ Recommend the plan that fits, even if it's the cheaper one. Use only numbers the
 ## Measure
 
 Trial-to-paid by group, and paid customers still there after 90 days. A pushy sequence can raise the first and lower the second. Count trials by the week they started, once all of them have ended.
+
+## Walk six trials through it
+
+The two worst mistakes are "your trial is ending" to someone who paid, and a charge that nobody was warned about.
+
+| Customer | What should happen |
+| --- | --- |
+| Got value, pays on day 12 | Sees their results and the price. Nothing after paying. |
+| Got value, doesn't decide | Results, then the ended email |
+| Stuck halfway | Help, then more time |
+| Got an extension | Dates move with it. Isn't offered another. |
+| Never signed in again | One question and one last note |
+| Paid on the first day | Gets no trial emails at all |
+
+If you can run code, put your emails, triggers and confirmed facts in a file like [assets/sample-sequence.json](assets/sample-sequence.json), adapt [assets/test-customers.json](assets/test-customers.json), and run:
+
+```
+python scripts/test_emails.py sequence.json customers.json
+```
+
+It shows who gets what on which day. It also flags placeholders nobody fills in, amounts and dates that aren't in your confirmed facts, pushy phrases and competing links. Fix the cause, not the test. Without code, walk through the table by hand.
+
+**Then have someone read it cold.** Give a fresh agent only the email, not your notes, and ask it to answer as the customer: *When does it end? What will I pay, and does it happen by itself? What happens to my work?* A wrong or missing answer means the email isn't clear yet. Rewrite that sentence, and ask a new reader.
+
+**If a card is on file, add a seventh customer** who ignores everything. They must still get a notice with the date, the amount and a way to cancel, early enough to use it.
+
+**Check the numbers you quote.** Pull "3 booking pages" for five real accounts, including one with zero and one with a single item. "Keep your 0 booking pages" and "1 pages" both happen.
 
 ## Deliver
 

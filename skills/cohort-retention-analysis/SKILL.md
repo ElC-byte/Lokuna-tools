@@ -73,6 +73,28 @@ One or two things, each with how to check it.
 
 If you make a chart, use lines for retention by month of life with at most five cohorts, labelled directly, and start the axis at 0%.
 
+## Check it before you share it
+
+Try the script on [assets/sample-customers.csv](assets/sample-customers.csv) first if you want to see what a good result looks like. Then, with the real file:
+
+1. **Follow three customers by hand:** one who started on the 31st, one who left on the last day of a month, and one who came back. Are they in the cells you'd expect?
+2. **Add up a column.** The customers in month 0 must equal everyone who started.
+3. **Check the edge.** The last cell in each row should be a month that everyone in the cohort has finished.
+4. **Move the end date** back by a month. Older cells shouldn't change. If they do, something is being counted that hadn't happened yet.
+
+## Say whether the change is real
+
+"Month 3 went from 71% to 78%" needs one more line. With 60 customers in each group, that's about 4 people. Before you call it better:
+
+- Give the difference in **customers**, not only points
+- Look for the same change in the neighbouring cohorts. One good month is luck more often than not.
+- Check the mix: did the newer group have more yearly plans, larger teams or a different country? Compare within one plan.
+- Write down what else changed at that time, and which of it could explain this
+
+Then ask a fresh agent to explain the table without your summary. If it reads a different story from the same numbers, both go in the report.
+
+**End with one thing to do.** Early drop: `activation-metric`. Drop at a renewal: `renewal-reminder-emails`. A steady loss at every age: `customer-interviews`, since it's about the value and not a moment.
+
 ## Don't
 
 - Predict lifetime from a few months of data, or extend the curve

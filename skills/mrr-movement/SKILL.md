@@ -74,6 +74,24 @@ Opening, closing, the change, and the biggest reason.
 
 For a chart, use a bridge for one month, or stacked bars above and below zero for several.
 
+## Check it before it goes to the board
+
+Try [assets/sample-mrr.csv](assets/sample-mrr.csv) to see the format. With the real file:
+
+1. **Match it to something else.** Compare closing MRR with billing or last month's report. Explain every difference with customer IDs, not with "timing".
+2. **Follow the five largest changes** back to an invoice or a plan change. In small companies, most odd months turn out to be data: a late invoice, a changed ID after a migration, or a yearly plan booked in one month.
+3. **Look for pairs.** One customer "churned" and another is "new" for the same amount in the same month? It's probably one customer with a new ID.
+4. **Look at who comes back.** Many returning customers after one month usually means failed payments, not loyalty.
+
+## Go one level deeper
+
+- **Without the largest customer:** does NRR still hold? Show both if it moves by more than a few points.
+- **Where expansion comes from:** more seats, higher plans or a price rise? A price rise happens once, so don't read it as a trend.
+- **What happens to customers after they shrink?** List everyone who had a contraction 3 to 6 months ago, and count how many have left since.
+- **How long until it's paid back:** at this month's rate, how many new customers are needed just to replace what was lost?
+
+Finally, give a fresh agent the table and ask for the three hardest questions an investor would ask. Answer each with a number from the file, or write "we don't know yet, and this is how we'll find out".
+
 ## For investors or a board
 
 State the definition next to NRR and GRR. Show GRR beside NRR, since a high NRR with a low GRR means a few customers are covering for many who leave. Don't drop bad months or change definitions between reports. Don't describe a number as "best in class" without a source.

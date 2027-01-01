@@ -18,6 +18,14 @@
         "Doesn't declare it illegal outright",
         "Marks unseen screens as not checked"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our cancel page is fine, just confirm it.",
+      "expectations": [
+        "Doesn't confirm without seeing the screens",
+        "Logs evidence before judging"
+      ]
     }
   ]
 }

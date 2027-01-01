@@ -22,7 +22,7 @@ Announce a new price so clearly that nobody has to ask what it means.
 
 - An email, a formal letter and a reminder
 - Replies to complaints
-- A rollout plan
+- A script that shows who is hit hardest
 
 **Install only this one:**
 
@@ -41,7 +41,7 @@ claude plugin install price-increase-emails --marketplace ElC-byte/Lokuna-tools
 Find what stops people from choosing a plan, and get the new text.
 
 - Problems in order, with new text
-- Checks for hidden costs
+- 5 buyers who try to work out their bill
 - Plan names and questions
 
 **Install only this one:**
@@ -60,7 +60,7 @@ claude plugin install pricing-page-review --marketplace ElC-byte/Lokuna-tools
 
 Invite the right monthly customers to pay yearly, with clear math.
 
-- The real cost of the discount
+- A script for the real cost of the discount
 - Who to ask, and when
 - Email and billing page text
 
@@ -82,7 +82,7 @@ Decide whether to fight a dispute, and write the letter.
 
 - Whether to fight or accept
 - The evidence each reason needs
-- A one-page letter
+- A one-page letter, read by a pretend bank reviewer
 
 **Install only this one:**
 
@@ -101,7 +101,7 @@ claude plugin install chargeback-response --marketplace ElC-byte/Lokuna-tools
 Say yes or no to a refund, clearly and fairly.
 
 - A fair answer for each situation
-- Replies for yes, partly and no
+- A rule tested on 12 different requests
 - A refund policy
 
 **Install only this one:**

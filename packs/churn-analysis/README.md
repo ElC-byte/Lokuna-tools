@@ -22,7 +22,7 @@ Turn a customer export into churn, GRR and NRR, with the formula behind each num
 
 - A script that does the math
 - Churn by plan, tenure or segment
-- What to check next
+- 5 checks before you trust the number
 
 **Install only this one:**
 
@@ -41,7 +41,7 @@ claude plugin install churn-analyst --marketplace ElC-byte/Lokuna-tools
 Group cancellation answers by the real problem, with quotes you can check.
 
 - Themes with exact quotes and counts
-- A script that checks every quote
+- A second reader, and a script that compares both
 - Rare but serious issues, listed separately
 
 **Install only this one:**
@@ -61,7 +61,7 @@ claude plugin install cancellation-reason-analysis --marketplace ElC-byte/Lokuna
 See whether newer customers stay longer than older ones.
 
 - A cohort table from your customer list
-- A fair comparison between groups
+- Checks that a change is real and not luck
 - Where people drop off
 
 **Install only this one:**
@@ -82,7 +82,7 @@ Explain why MRR went up or down, in numbers that add up.
 
 - New, expansion, contraction and churned revenue
 - GRR and NRR for each month
-- The customers behind the change
+- The hard questions an investor would ask
 
 **Install only this one:**
 
@@ -102,7 +102,7 @@ Find customers likely to leave, using signals tested on your own history.
 
 - A script that tests each signal
 - A simple score you can explain
-- What to do at each level
+- A quiet 4-week trial before you rely on it
 
 **Install only this one:**
 
@@ -120,7 +120,7 @@ claude plugin install customer-health-score --marketplace ElC-byte/Lokuna-tools
 
 Find the early action that marks customers who stay.
 
-- A comparison table for each candidate
+- A script that compares every early action
 - A definition your team can use
 - The first experiment to run
 

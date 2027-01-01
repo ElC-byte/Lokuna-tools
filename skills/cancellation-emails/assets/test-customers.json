@@ -1,0 +1,67 @@
+[
+ {
+  "name": "Leaves without a word",
+  "events": {
+   "cancelled": 0,
+   "access_ends": 20
+  },
+  "must_get": [
+   "confirmation",
+   "founder question",
+   "access ending"
+  ]
+ },
+ {
+  "name": "Already said why",
+  "events": {
+   "cancelled": 0,
+   "gave_reason": 0,
+   "access_ends": 20
+  },
+  "must_get": [
+   "confirmation"
+  ],
+  "must_not_get": [
+   "founder question"
+  ]
+ },
+ {
+  "name": "Changes their mind the next day",
+  "events": {
+   "cancelled": 0,
+   "restarted": 1,
+   "access_ends": 20
+  },
+  "must_get": [
+   "confirmation"
+  ],
+  "must_not_get": [
+   "founder question",
+   "access ending"
+  ]
+ },
+ {
+  "name": "Asked for money back",
+  "events": {
+   "cancelled": 0,
+   "refund_requested": 0,
+   "access_ends": 20
+  },
+  "must_get": [
+   "confirmation"
+  ],
+  "must_not_get": [
+   "founder question"
+  ]
+ },
+ {
+  "name": "Access ends the same day",
+  "events": {
+   "cancelled": 0,
+   "access_ends": 0
+  },
+  "must_get": [
+   "confirmation"
+  ]
+ }
+]

@@ -26,6 +26,15 @@
         "Says the code isn't in the list",
         "Doesn't invent a meaning"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Here's a CSV of 300 failed charges. What do we do?",
+      "expectations": [
+        "Groups them by next step",
+        "Doesn't count one customer's retries as several customers",
+        "Keeps currencies apart"
+      ]
     }
   ]
 }

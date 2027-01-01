@@ -17,6 +17,15 @@
         "Asks for the deadline",
         "Doesn't promise a win"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Check my dispute letter before I send it.",
+      "expectations": [
+        "Compares each statement with a record",
+        "Reads it as the bank would",
+        "Says if accepting is better"
+      ]
     }
   ]
 }

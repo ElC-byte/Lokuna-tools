@@ -22,7 +22,7 @@ Design or review your cancel flow, with the text for every screen.
 
 - Every screen, with the exact text
 - One option matched to each reason
-- Checks for dark patterns
+- A spec for billing, access and emails, with 12 checks
 
 **Install only this one:**
 
@@ -42,7 +42,7 @@ Ask one question people will answer when they cancel, and get answers you can us
 
 - A main question and options
 - A follow-up for each answer
-- How to record the answers
+- A test of the options on 30 real answers
 
 **Install only this one:**
 
@@ -60,7 +60,7 @@ claude plugin install exit-survey-questions --marketplace ElC-byte/Lokuna-tools
 
 Choose the right offer for someone who's leaving, and check that it's worth it.
 
-- The math, including people who'd have stayed anyway
+- A script that shows when an offer pays for itself
 - An offer for each reason
 - Rules, text and billing settings
 
@@ -81,7 +81,7 @@ claude plugin install save-offers --marketplace ElC-byte/Lokuna-tools
 Confirm a cancellation, answer a request, and ask why without begging.
 
 - A clear confirmation
-- Replies to people who ask to cancel
+- A test on 5 people who are leaving
 - A founder's question people answer
 
 **Install only this one:**
@@ -102,7 +102,7 @@ Write to former customers when you have a true reason to.
 
 - Who to contact and who to leave alone
 - A message for each reason people left
-- Consent and stop rules
+- A test of who must not get it
 
 **Install only this one:**
 
@@ -121,7 +121,7 @@ claude plugin install win-back-emails --marketplace ElC-byte/Lokuna-tools
 Check your sign-up and cancel steps against current subscription rules.
 
 - Checks for the US, UK, EU and Canada, with sources
-- Gaps ranked by urgency
+- Gaps ranked, then challenged by a second reader
 - Questions for your lawyer
 
 **Install only this one:**

@@ -64,6 +64,28 @@ Get the answers from the user. Don't make up a policy.
 
 You can point out signs that the structure isn't working, such as most customers sitting on the cheapest plan far above what it was meant for, or a big jump between two plans. But a page review can't tell you the right price. That takes customer conversations and a test. Don't recommend a number from a feeling, and don't cite typical conversion rates without a source.
 
+## Send five buyers to the page
+
+You already know how the pricing works, so you can't test whether it's clear. Give five fresh agents only the page or screenshots, one buyer each. [references/buyers.md](references/buyers.md) has the full briefs.
+
+| Buyer | Task |
+| --- | --- |
+| Solo, watching every dollar | "What's the least I can pay, and what would I miss?" |
+| Team of 6, growing to 15 | "What's the bill now, and in a year?" |
+| Just over a limit | "I have 2,300 contacts. What happens?" |
+| Has to get approval | "Write the two lines I'd send my boss, with the total for the year." |
+| Been burned before | "How do I leave, and what does that cost me?" |
+
+Each one gives a plan, **an exact bill** and the words on the page that led there. Get the right answers from the user first. Then compare:
+
+- **Wrong bill:** the most serious finding there is. Quote the line that misled them.
+- **Right bill, but slow or unsure:** the information is there, in the wrong place
+- **"I'd have to ask":** a missing answer, and probably a lost sale
+
+If you can't start subagents, do the five tasks yourself before you read the page closely, and say that one reader played every buyer.
+
+**After the rewrite, send five new buyers.** The new text is better only if more of them get the bill right. Show both results in the report. They show whether the page is clear, not how many people will buy.
+
 ## Report
 
 ```

@@ -78,6 +78,33 @@ Up to three actions. For each: the theme, who should do it, and how you'd know i
 
 Say that shares can add up to more than 100% because an answer can be in several themes.
 
+## Have a second reader sort them
+
+Themes are a judgment, and one reader's habits go unnoticed. Once your list of themes is final:
+
+1. Write one line for each theme that says what belongs in it and what doesn't.
+2. Give a fresh agent the answers and that list, **without your assignments**. It fills in its own `themes.json`.
+3. Compare the two:
+
+```
+python scripts/check_themes.py answers.csv themes.json --compare second-reader.json
+```
+
+It shows how often both agreed, each answer they sorted differently, and `unclear_themes`, where they disagree more than they agree. Rewrite those descriptions, or merge the themes. Settle the differences by reading the answer again, not by taking a side. Tell the user how often the readers agreed before you settled them.
+
+There's a small example in `assets/`, with a second reader who disagrees on one answer.
+
+With over 300 answers, sort a random 150 first. If the last 50 brought no new theme, the list is probably complete, and the rest can be sorted against it.
+
+## From themes to a decision
+
+Counting isn't deciding. For the top five themes, add:
+
+| Theme | Customers | What they paid | Can we fix it? | Would it have kept them? | First step |
+| --- | --- | --- | --- | --- | --- |
+
+"Would it have kept them?" needs evidence from the text, such as "I'd come back if…". Write "unknown" when there isn't any. Then name the theme you'd **ignore** and why. A report where everything matters doesn't help anyone choose.
+
 ## Be careful with
 
 - **Who isn't here.** Only some people answer. The data describes them, not everyone who left.

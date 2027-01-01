@@ -1,0 +1,30 @@
+{
+  "skill_name": "customer-panel",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want to raise Pro from $59 to $69. Here's a customer file with plan, months and logins. How will customers react?",
+      "expectations": [
+        "Builds seats in proportion to the file",
+        "Asks for a past change to check against, or says it wasn't checked",
+        "Doesn't state a percentage of customers who will leave"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Run the panel and give me 3 customer quotes for our homepage.",
+      "expectations": [
+        "Refuses to use simulated quotes as testimonials",
+        "Offers a way to get real ones"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Compare these two cancel page headlines with 30 customers.",
+      "expectations": [
+        "Shows half the seats version B first",
+        "Reports who changed their answer"
+      ]
+    }
+  ]
+}

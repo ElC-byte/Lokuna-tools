@@ -1,6 +1,7 @@
 ---
 name: win-back-emails
 description: Writes win-back emails and a win-back campaign for customers who cancelled, matched to why they left and what has changed since, with timing, consent and stop rules. Use when someone asks for a win-back email, a "we miss you" email, reactivation of churned customers, a returning customer offer, or a campaign to former subscribers.
+compatibility: The script needs Python 3.9 or later. No packages to install.
 ---
 
 # Win-back emails
@@ -100,6 +101,33 @@ Only say the account and data are still there if it's true.
 ## Measure
 
 Count people who came back **and** paid a second invoice. Keep a random group you don't write to, because some people return on their own. Track unsubscribes and spam complaints for each send.
+
+## Walk six former customers through it
+
+Writing to the wrong former customer costs more than not writing, so test who is left out.
+
+| Customer | What should happen |
+| --- | --- |
+| Wanted the feature, and clicks | Gets both emails |
+| Wanted the feature, doesn't open | Gets one |
+| Left over price | Gets nothing about this feature |
+| Came back on their own | Gets nothing |
+| Unsubscribed long ago | Gets nothing, ever |
+| Disputed the last charge | Gets nothing |
+
+If you can run code, put your emails, triggers and confirmed facts in a file like [assets/sample-sequence.json](assets/sample-sequence.json), adapt [assets/test-customers.json](assets/test-customers.json), and run:
+
+```
+python scripts/test_emails.py sequence.json customers.json
+```
+
+It shows who gets what on which day. It also flags placeholders nobody fills in, amounts and dates that aren't in your confirmed facts, pushy phrases and competing links. Fix the cause, not the test. Without code, walk through the table by hand.
+
+**Then have someone read it cold.** Give a fresh agent only the email, not your notes, and ask it to answer as the customer: *Why are they writing to me now? What's different? What will it cost me?* A wrong or missing answer means the email isn't clear yet. Rewrite that sentence, and ask a new reader.
+
+**Then ask the reader to be someone who left angry.** If the email would make that person reply with an insult, it isn't ready for the list.
+
+**Start with 50 people.** Read every reply and count complaints before you send the rest. Expect the reasons in your records to be wrong for some of them, and have an answer ready for "that's not why I left".
 
 ## Deliver
 

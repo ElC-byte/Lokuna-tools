@@ -90,6 +90,31 @@ Rows left out and why, assumptions, missing columns.
 Up to three actions, each tied to a number above.
 ```
 
+## Check it before you act on it
+
+Try the script on [assets/sample-invoices.csv](assets/sample-invoices.csv) to see the format. Then, with the real file:
+
+1. **Match the total.** Do failed invoices and amounts roughly agree with what billing shows for the same dates?
+2. **Follow four invoices** from the raw export: one recovered, one lost, one open, one with several tries. Is each counted once, in the right place?
+3. **Change the window** from 30 days to 21 and to 45. If the recovery rate moves a lot, tell the user. The rule is deciding the number.
+4. **Look for one customer** or one bad day behind the result. A processor outage can look like a trend.
+
+## Find what each part is worth
+
+Split the money that was lost by what could have saved it, and give each part an amount:
+
+| Lost because | Fix | How to tell |
+| --- | --- | --- |
+| The card had expired | A message before the renewal | `expired_card` on the first try |
+| Tried again when it couldn't work | Ask for another card at once | A hard decline with several tries |
+| Never told, or told late | An earlier email | First email long after the failure |
+| Told, and did nothing | A better email, a person, or another channel | Emails sent, nobody clicked |
+| Had already stopped using it | Not a payment problem | No use in the 30 days before |
+
+The last row matters. These customers left before the card failed, and better dunning won't bring them back. Leaving it out makes every fix look more valuable than it is.
+
+Finish with a list that adds up: total lost, the part each fix could reach **at most**, and the one to do first. Never promise that it will all come back.
+
 ## Did a change work?
 
 Compare the same length of time before and after, with only mature invoices in both. Say how many invoices are in each. A different mix of decline codes can move the rate on its own, so compare the largest codes one by one. Don't claim the change caused the difference unless customers were split into groups at random.

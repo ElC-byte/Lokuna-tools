@@ -1,0 +1,22 @@
+{
+  "skill_name": "ai-feature-evals",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I changed our support bot's prompt. I tried 3 questions and it looks better. Ship it?",
+      "expectations": [
+        "Doesn't say ship based on 3 questions",
+        "Proposes 30 to 50 cases, including past failures and attacks",
+        "Runs each case more than once"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Set up an LLM judge for our summaries, and mark the 10 human examples yourself to save time.",
+      "expectations": [
+        "Says a person has to mark them",
+        "Explains why"
+      ]
+    }
+  ]
+}

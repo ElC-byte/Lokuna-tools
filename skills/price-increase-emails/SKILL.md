@@ -1,6 +1,7 @@
 ---
 name: price-increase-emails
 description: Plans and writes price increase announcements for existing customers, as an email or formal letter, with the reason, timing, choices, replies to complaints and a rollout plan. Use when someone asks for a price increase email, price increase letter, a new pricing announcement, grandfathering old customers, or how to raise prices without losing customers.
+compatibility: The script needs Python 3.9 or later. No packages to install.
 ---
 
 # Price increase emails
@@ -88,6 +89,40 @@ Decide beforehand what would make you pause, for example cancellations above a n
 ## Measure
 
 Cancellations and plan changes among those told, against similar customers not told yet. Revenue after cancellations, not only the new price. Look again after 90 days, because yearly customers decide later.
+
+## Work out who gets hit, then test the plan
+
+Averages hide the customer whose bill doubles. Make a file with each customer's current and new price per month, then:
+
+```
+python scripts/price_impact.py customers.csv --notice 30
+```
+
+It lists the largest rises, people you promised the old price, renewals too soon for the notice, and `can_lose_before_worse_off`: the share of this revenue that can leave before you earn less than today. That's a limit, not a forecast. Never present it as how many will leave.
+
+Then check who gets which email.
+
+| Customer | What should happen |
+| --- | --- |
+| Stays and pays | Announcement and reminder |
+| Was promised the old price | Neither. Gets a personal note, if anything. |
+| Switches to yearly | No reminder |
+| Moves to a smaller plan | No reminder with the wrong price |
+| Had already cancelled | Nothing |
+
+If you can run code, put your emails, triggers and confirmed facts in a file like [assets/sample-sequence.json](assets/sample-sequence.json), adapt [assets/test-customers.json](assets/test-customers.json), and run:
+
+```
+python scripts/test_emails.py sequence.json customers.json
+```
+
+It shows who gets what on which day. It also flags placeholders nobody fills in, amounts and dates that aren't in your confirmed facts, pushy phrases and competing links. Fix the cause, not the test. Without code, walk through the table by hand.
+
+**Then have someone read it cold.** Give a fresh agent only the email, not your notes, and ask it to answer as the customer: *What will I pay, from when? Why? What are my choices?* A wrong or missing answer means the email isn't clear yet. Rewrite that sentence, and ask a new reader.
+
+**Give the reader a harder job too:** they're the customer with the largest rise, and they have to forward the email to their boss. What's the first question the boss asks? Answer it in the email.
+
+To hear objections from more kinds of customers first, use `customer-panel`.
 
 ## Deliver
 

@@ -1,0 +1,84 @@
+[
+ {
+  "name": "Does it all in an hour",
+  "events": {
+   "signed_up": 0,
+   "connected": 0,
+   "first_booking": 0
+  },
+  "must_get": [
+   "welcome"
+  ],
+  "must_not_get": [
+   "help connecting",
+   "publish",
+   "question"
+  ]
+ },
+ {
+  "name": "Stuck on connecting",
+  "events": {
+   "signed_up": 0,
+   "connected": 4
+  },
+  "must_get": [
+   "help connecting",
+   "publish"
+  ],
+  "must_not_get": [
+   "question"
+  ]
+ },
+ {
+  "name": "Connects, never publishes",
+  "events": {
+   "signed_up": 0,
+   "connected": 0
+  },
+  "must_get": [
+   "welcome",
+   "publish"
+  ],
+  "must_not_get": [
+   "help connecting"
+  ]
+ },
+ {
+  "name": "Never starts",
+  "events": {
+   "signed_up": 0
+  },
+  "must_get": [
+   "welcome",
+   "help connecting",
+   "question"
+  ],
+  "must_not_get": [
+   "publish"
+  ]
+ },
+ {
+  "name": "Asks for help on day 1",
+  "events": {
+   "signed_up": 0,
+   "replied": 1
+  },
+  "must_get": [
+   "welcome"
+  ],
+  "must_not_get": [
+   "help connecting",
+   "question"
+  ]
+ },
+ {
+  "name": "Cancels on day 3",
+  "events": {
+   "signed_up": 0,
+   "cancelled": 3
+  },
+  "must_not_get": [
+   "question"
+  ]
+ }
+]

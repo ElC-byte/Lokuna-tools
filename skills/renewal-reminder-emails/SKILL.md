@@ -1,6 +1,7 @@
 ---
 name: renewal-reminder-emails
 description: Writes subscription and contract renewal reminder emails, from an automatic yearly renewal notice to a business renewal conversation, with dates, price changes, value recap and an easy way to change or cancel. Use when someone asks for a renewal reminder, annual renewal email, auto-renewal notice, contract renewal email, or how to prevent surprise renewals and refund requests.
+compatibility: The script needs Python 3.9 or later. No packages to install.
 ---
 
 # Renewal reminder emails
@@ -106,6 +107,32 @@ Use facts from the customer's own account. If you don't have any, leave the sent
 ## Measure
 
 Renewal rate by term and plan, refund requests and disputes in the 30 days after renewal, and how many contracts were settled before the notice date.
+
+## Walk five renewals through it
+
+A renewal notice is a promise about a date and an amount. Test the cases where one of them changes.
+
+| Customer | What should happen |
+| --- | --- |
+| Wants to stay | 30 days, 7 days, receipt |
+| Cancels from the first notice | Nothing more, and no charge |
+| Cancelled months ago | Nothing at all |
+| Moved to monthly | No yearly reminder |
+| The card fails on the day | No receipt. The failed payment emails start. |
+
+If you can run code, put your emails, triggers and confirmed facts in a file like [assets/sample-sequence.json](assets/sample-sequence.json), adapt [assets/test-customers.json](assets/test-customers.json), and run:
+
+```
+python scripts/test_emails.py sequence.json customers.json
+```
+
+It shows who gets what on which day. It also flags placeholders nobody fills in, amounts and dates that aren't in your confirmed facts, pushy phrases and competing links. Fix the cause, not the test. Without code, walk through the table by hand.
+
+**Then have someone read it cold.** Give a fresh agent only the email, not your notes, and ask it to answer as the customer: *How much, on which day, from which card? How do I stop it? By when?* A wrong or missing answer means the email isn't clear yet. Rewrite that sentence, and ask a new reader.
+
+**For contracts, count back from the notice deadline,** not from the renewal date. If the contract says 60 days, a reminder at 30 days is too late for the customer to act on, and they'll notice.
+
+**Check five real renewals** in billing against the email: price, tax, seats added during the year, a discount that ends, and the currency.
 
 ## Deliver
 

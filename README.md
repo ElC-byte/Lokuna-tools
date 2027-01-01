@@ -1,8 +1,8 @@
-# Lokuna tools: AI agent skills for SaaS retention
+# Lokuna tools: AI agent skills for SaaS founders
 
-32 free skills that teach Claude Code, Claude and other AI agents to recover failed payments, handle cancellations, analyze churn and write to customers. Made by [Lokuna](https://www.lokuna.com). MIT license.
+39 free skills that teach Claude Code, Claude and other AI agents to recover failed payments, handle cancellations, analyze churn, write to customers and test decisions with teams of agents. Made by [Lokuna](https://www.lokuna.com). MIT license.
 
-**Looking for something specific?** [Failed payment emails](skills/failed-payment-emails/SKILL.md) · [Dunning on Stripe](skills/stripe-dunning-setup/SKILL.md) · [Decline codes](skills/stripe-decline-codes/SKILL.md) · [Cancel flow](skills/cancel-flow-design/SKILL.md) · [Churn analysis](skills/churn-analyst/SKILL.md) · [Win-back emails](skills/win-back-emails/SKILL.md) · [Price increase emails](skills/price-increase-emails/SKILL.md) · [Chargeback response](skills/chargeback-response/SKILL.md) · [NPS survey](skills/nps-survey/SKILL.md)
+**Looking for something specific?** [Failed payment emails](skills/failed-payment-emails/SKILL.md) · [Dunning on Stripe](skills/stripe-dunning-setup/SKILL.md) · [Decline codes](skills/stripe-decline-codes/SKILL.md) · [Cancel flow](skills/cancel-flow-design/SKILL.md) · [Churn analysis](skills/churn-analyst/SKILL.md) · [Win-back emails](skills/win-back-emails/SKILL.md) · [Price increase emails](skills/price-increase-emails/SKILL.md) · [Chargeback response](skills/chargeback-response/SKILL.md) · [NPS survey](skills/nps-survey/SKILL.md) · [Cancel flow stress test](skills/cancel-flow-stress-test/SKILL.md) · [Customer panel](skills/customer-panel/SKILL.md) · [Competitor analysis](skills/competitor-war-room/SKILL.md) · [AI pricing](skills/ai-pricing-margins/SKILL.md) · [AI evals](skills/ai-feature-evals/SKILL.md)
 
 ## What a skill is
 
@@ -31,7 +31,7 @@ claude plugin install failed-payments --marketplace ElC-byte/Lokuna-tools
 claude plugin install retention --marketplace ElC-byte/Lokuna-tools
 ```
 
-`retention` has all 32 skills. Choose single skills, packs or everything, but don't mix them, or you'll have the same skill twice.
+`retention` has all 39 skills. Choose single skills, packs or everything, but don't mix them, or you'll have the same skill twice.
 
 The one-line install needs Claude Code 2.1.292 or later. Run `claude update` if yours is older. Inside a Claude Code session, type `/plugin install` instead of `claude plugin install`.
 
@@ -147,6 +147,35 @@ claude plugin install customer-feedback --marketplace ElC-byte/Lokuna-tools
 | [**nps-survey**](skills/nps-survey/SKILL.md) | Run an NPS survey, and know when a change is real. | [zip](dist/nps-survey.zip) |
 | [**review-mining**](skills/review-mining/SKILL.md) | Learn from public reviews of your product or a competitor's. | [zip](dist/review-mining.zip) |
 | [**testimonial-request**](skills/testimonial-request/SKILL.md) | Ask happy customers for a quote, review or case study. | [zip](dist/testimonial-request.zip) |
+
+### Agent teams
+
+Send several AI agents to test, react or research, then get one answer. [See what's in it](packs/agent-teams/README.md), or install all 3:
+
+```
+claude plugin install agent-teams --marketplace ElC-byte/Lokuna-tools
+```
+
+| Skill | What it does | Download |
+| --- | --- | --- |
+| [**cancel-flow-stress-test**](skills/cancel-flow-stress-test/SKILL.md) | Send 8 different customers through your real cancel flow, and see where it breaks. | [zip](dist/cancel-flow-stress-test.zip) |
+| [**customer-panel**](skills/customer-panel/SKILL.md) | Test a price, email or page on 20 to 50 simulated customers before real ones see it. | [zip](dist/customer-panel.zip) |
+| [**competitor-war-room**](skills/competitor-war-room/SKILL.md) | Put one agent on each competitor, and have another check every claim. | [zip](dist/competitor-war-room.zip) |
+
+### Founders and AI
+
+Test your plan, find your first customers, and price and check an AI product. [See what's in it](packs/founders-and-ai/README.md), or install all 4:
+
+```
+claude plugin install founders-and-ai --marketplace ElC-byte/Lokuna-tools
+```
+
+| Skill | What it does | Download |
+| --- | --- | --- |
+| [**grill-my-startup**](skills/grill-my-startup/SKILL.md) | Answer hard questions one at a time, and find the guess that could sink the plan. | [zip](dist/grill-my-startup.zip) |
+| [**first-100-customers**](skills/first-100-customers/SKILL.md) | Find people who have the problem now, and get from customer 1 to 100. | [zip](dist/first-100-customers.zip) |
+| [**ai-pricing-margins**](skills/ai-pricing-margins/SKILL.md) | See which customers cost you more in AI than they pay, and test better prices. | [zip](dist/ai-pricing-margins.zip) |
+| [**ai-feature-evals**](skills/ai-feature-evals/SKILL.md) | Know if a new prompt or model made your AI feature better or worse. | [zip](dist/ai-feature-evals.zip) |
 <!-- skills:end -->
 
 ## Set it up once
@@ -160,7 +189,8 @@ There's also a [churn tracker](templates/churn-tracker.xlsx), a spreadsheet for 
 - **Facts first.** A skill asks for what it needs or leaves a placeholder. It doesn't make up a reason, a policy or a quote.
 - **No invented benchmarks.** You won't find "the average SaaS recovers X%" without a source.
 - **Fair to customers.** No false deadlines, guilt or hidden cancel buttons.
-- **Checked math.** Seven of the skills include a small Python script with [tests](tests/test_scripts.py). They need no packages.
+- **Tested before it's trusted.** Skills try the work on different customers, or have a second reader challenge it, before you use it.
+- **Checked math.** 29 of the skills include a small Python script with [tests](tests/test_scripts.py). They need no packages.
 - **Dated rules.** Stripe details and legal notes were checked in December 2026 and link to their sources. The legal notes aren't legal advice.
 
 Every skill has test prompts in its `evals` folder, with what a good answer should do.
@@ -172,8 +202,9 @@ The skills send nothing to Lokuna. The scripts only read the files you give them
 ## Change or add a skill
 
 1. Edit `skills/<name>/SKILL.md`, or add a folder and list it in `packs.json`.
-2. Run `python scripts/build.py`. It checks the skills and rebuilds the tables, pack pages, zips and plugin list.
-3. Run `python -m unittest discover tests`.
+2. The email tester is the same file in every email skill. Change `shared/test_emails.py`, then copy it to them.
+3. Run `python scripts/build.py`. It checks the skills and rebuilds the tables, pack pages, zips and plugin list.
+4. Run `python -m unittest discover tests`.
 
 Found a mistake? [Open an issue](https://github.com/ElC-byte/Lokuna-tools/issues).
 

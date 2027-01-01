@@ -1,0 +1,48 @@
+[
+ {
+  "name": "Pays the same day",
+  "events": {
+   "failed": 0,
+   "paid": 0
+  },
+  "must_not_get": [
+   "last notice"
+  ]
+ },
+ {
+  "name": "Pays before the last notice",
+  "events": {
+   "failed": 0,
+   "paid": 6
+  },
+  "must_get": [
+   "first notice"
+  ],
+  "must_not_get": [
+   "last notice"
+  ]
+ },
+ {
+  "name": "Leaves in between",
+  "events": {
+   "failed": 0,
+   "cancelled": 4
+  },
+  "must_get": [
+   "first notice"
+  ],
+  "must_not_get": [
+   "last notice"
+  ]
+ },
+ {
+  "name": "Ignores everything",
+  "events": {
+   "failed": 0
+  },
+  "must_get": [
+   "first notice",
+   "last notice"
+  ]
+ }
+]

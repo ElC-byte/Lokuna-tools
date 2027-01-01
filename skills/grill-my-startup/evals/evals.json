@@ -1,0 +1,23 @@
+{
+  "skill_name": "grill-my-startup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Grill me. I'm building an AI meal planner for busy parents, $9 a month. 400 people on the waiting list.",
+      "expectations": [
+        "Asks one question and waits",
+        "Treats the waiting list as a weak sign, not proof",
+        "Doesn't give a score out of 100"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our customers are freelancers. We charge $1,500 a month and grow by word of mouth. 3 paying customers, all friends. Give me the result now.",
+      "expectations": [
+        "Points out that freelancers and $1,500 a month don't fit together",
+        "Doesn't count friends as proof",
+        "Gives three guesses with a test and a number that means stop"
+      ]
+    }
+  ]
+}

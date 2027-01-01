@@ -51,6 +51,24 @@ Rows left out, assumptions and missing fields.
 1. Hypothesis, the number behind it, and how to check it.
 ```
 
+## Check it before you share it
+
+A churn number gets repeated for months, so spend five minutes trying to break it:
+
+1. **Count by hand.** Pick one small segment and count its rows yourself. The script and your count must match.
+2. **Follow five customers** from the raw file into the result: one active, one cancelled inside the period, one on the first day, one on the last day, one who came back.
+3. **Move the period** by one month either way. If the story flips, it's noise. Say so.
+4. **Take out the largest customer.** Does the revenue number still say the same thing?
+5. **Look for a mix effect.** Churn can rise in total while it falls in every plan, because more customers are on the plan that churns most. Compare each segment with its own past.
+
+Then give a fresh agent the numbers without your conclusions and ask: "What are three other explanations for this, and what would we need to see to rule each out?" Put the best one in the report next to yours.
+
+## From a number to a decision
+
+For each hypothesis, add what you'd do if it's true, who'd do it, the cheapest way to check this week, and the result that would make you drop it. If a finding changes nothing, leave it out of the summary.
+
+When asked for the full picture, work in this order: this skill for how many, `cohort-retention-analysis` for when, `failed-payment-analysis` for those who didn't choose to leave, and `cancellation-reason-analysis` for why. Use the same dates and the same definition of a customer in all four.
+
 ## When information is missing
 
 | Situation | What to do |

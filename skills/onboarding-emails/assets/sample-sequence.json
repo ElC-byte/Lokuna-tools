@@ -1,0 +1,73 @@
+{
+ "note": "An example with a made-up product. Replace the facts, the emails and the events with yours.",
+ "facts": {
+  "time": "two minutes"
+ },
+ "per_customer": [
+  "first_name",
+  "connect_link",
+  "publish_link",
+  "remind_link"
+ ],
+ "max_emails": 5,
+ "max_words": 130,
+ "emails": [
+  {
+   "id": "welcome",
+   "subject": "Start here: connect your calendar",
+   "body": "Hi {{first_name}},\n\nThe first thing to do is connect your calendar. You'll see your open slots right away.\n\n{{connect_link}}\n\nAna",
+   "after": "signed_up",
+   "day": 0,
+   "stop_if": [
+    "replied"
+   ]
+  },
+  {
+   "id": "help connecting",
+   "subject": "Connecting an Outlook calendar",
+   "body": "Hi {{first_name}},\n\nYour calendar isn't connected yet. If you use Outlook, an admin may need to approve it. Here's a message to forward:\n\n{{connect_link}}\n\nAna",
+   "after": "signed_up",
+   "day": 1,
+   "stop_if": [
+    "connected",
+    "replied",
+    "cancelled"
+   ]
+  },
+  {
+   "id": "publish",
+   "subject": "Your page is ready to share",
+   "body": "Hi {{first_name}},\n\nYour calendar is connected. The last step is to publish your page:\n\n{{publish_link}}\n\nAna",
+   "after": "connected",
+   "day": 2,
+   "stop_if": [
+    "first_booking",
+    "replied",
+    "cancelled"
+   ]
+  },
+  {
+   "id": "next step",
+   "subject": "Your first booking is in",
+   "body": "Hi {{first_name}},\n\nSomeone just booked through your page. Turn on reminders so people show up:\n\n{{remind_link}}\n\nAna",
+   "after": "first_booking",
+   "day": 1,
+   "stop_if": [
+    "replied",
+    "cancelled"
+   ]
+  },
+  {
+   "id": "question",
+   "subject": "What were you hoping to do?",
+   "body": "Hi {{first_name}},\n\nYou signed up last week and haven't set it up yet. What were you hoping it would do for you?\n\nAna",
+   "after": "signed_up",
+   "day": 8,
+   "stop_if": [
+    "connected",
+    "replied",
+    "cancelled"
+   ]
+  }
+ ]
+}

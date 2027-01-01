@@ -119,6 +119,27 @@ If you only have screenshots, say that you haven't tested the live flow.
 
 To test an offer properly, show it to a random half and compare how many are still paying after 90 days.
 
+## Write down what the system does, not only what the screen says
+
+A flow fails when the text promises one thing and billing does another. Fill in the table in [references/spec.md](references/spec.md) for every path: what the customer reads, what changes in billing, what the app allows, which email goes out, and which event is recorded. The same file has twelve checks a developer can use to accept the work.
+
+## Try the design before anyone builds it
+
+Give each of these people to a fresh agent with only the screens, or play them one at a time:
+
+| Person | The design passes if |
+| --- | --- |
+| Wants out in 30 seconds | They reach "cancelled" without reading an offer closely |
+| Would stay on a cheaper plan | They see what they'd lose and when the price changes |
+| Lost work to a bug yesterday | Nothing tries to sell to them before it says sorry |
+| Didn't mean to press cancel | They can go back, and nothing has changed |
+| Paid for a year | They know what happens to the rest of their money |
+| Isn't the account owner | They're told who can do it |
+
+Ask each one: "Where did you hesitate? What did you think would happen when you pressed that?" Change the screens where the answer is wrong, then ask someone new.
+
+Once it's built, run `cancel-flow-stress-test` on a test copy. A design review can't tell you whether billing really stopped.
+
 ## Deliver
 
 For a new flow: each screen with its text, the reason-to-offer table with only approved offers, the rules for billing and access, the events to record, and open decisions. For a review: problems in order of importance, with replacement text.

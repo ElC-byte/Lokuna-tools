@@ -1,0 +1,55 @@
+[
+ {
+  "name": "Says yes",
+  "events": {
+   "said_something_good": 0,
+   "said_yes": 4
+  },
+  "must_get": [
+   "can we quote you"
+  ],
+  "must_not_get": [
+   "follow-up"
+  ]
+ },
+ {
+  "name": "Doesn't answer",
+  "events": {
+   "said_something_good": 0
+  },
+  "must_get": [
+   "can we quote you",
+   "follow-up"
+  ]
+ },
+ {
+  "name": "Has a problem open",
+  "events": {
+   "open_ticket": -1,
+   "said_something_good": 0
+  },
+  "must_not_get": [
+   "can we quote you"
+  ]
+ },
+ {
+  "name": "Was asked last month",
+  "events": {
+   "asked_before": -30,
+   "said_something_good": 0
+  },
+  "must_not_get": [
+   "can we quote you"
+  ]
+ },
+ {
+  "name": "Works for you",
+  "events": {
+   "employee": -300,
+   "said_something_good": 0
+  },
+  "must_not_get": [
+   "can we quote you"
+  ]
+ }
+]

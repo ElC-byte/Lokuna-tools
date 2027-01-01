@@ -1,0 +1,7 @@
+charge,amount,currency,decline_code,network_decline_code,advice_code
+SAMPLE-1,49,usd,insufficient_funds,51,try_again_later
+SAMPLE-2,49,usd,expired_card,,
+SAMPLE-3,99,usd,do_not_honor,05,do_not_try_again
+SAMPLE-4,49,eur,insufficient_funds,,
+SAMPLE-5,49,usd,card_declined,51,
+SAMPLE-6,19,usd,,,

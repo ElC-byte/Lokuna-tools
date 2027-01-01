@@ -1,0 +1,45 @@
+{
+ "note": "An example with a made-up product. Replace the facts, the emails and the events with yours.",
+ "facts": {
+  "access_ends": "March 14",
+  "data": "30 days"
+ },
+ "per_customer": [
+  "first_name",
+  "export_link",
+  "restart_link"
+ ],
+ "max_emails": 5,
+ "max_words": 130,
+ "emails": [
+  {
+   "id": "confirmation",
+   "subject": "Your Tidewell plan is cancelled",
+   "body": "Hi {{first_name}},\n\nYour plan is cancelled, and you won't be charged again. You can use Tidewell until March 14. We keep your data for 30 days after that.\n\n{{export_link}}\n\nAna",
+   "after": "cancelled",
+   "day": 0
+  },
+  {
+   "id": "founder question",
+   "subject": "One question about Tidewell",
+   "body": "Hi {{first_name}},\n\nI'm not writing to change your mind. What was Tidewell missing for you? One line is plenty.\n\nAna",
+   "after": "cancelled",
+   "day": 2,
+   "stop_if": [
+    "restarted",
+    "gave_reason",
+    "refund_requested"
+   ]
+  },
+  {
+   "id": "access ending",
+   "subject": "Your Tidewell access ends on March 14",
+   "body": "Hi {{first_name}},\n\nYour access ends on March 14. Export what you need here:\n\n{{export_link}}\n\nAna",
+   "after": "access_ends",
+   "day": -3,
+   "stop_if": [
+    "restarted"
+   ]
+  }
+ ]
+}

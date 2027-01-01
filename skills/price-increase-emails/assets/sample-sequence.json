@@ -1,0 +1,42 @@
+{
+ "note": "An example with a made-up product. Replace the facts, the emails and the events with yours.",
+ "facts": {
+  "old": "$49",
+  "new": "$59",
+  "start": "April 1",
+  "yearly_by": "March 31"
+ },
+ "per_customer": [
+  "first_name",
+  "options_link"
+ ],
+ "max_emails": 5,
+ "max_words": 130,
+ "emails": [
+  {
+   "id": "announcement",
+   "subject": "Your Tidewell price changes on April 1",
+   "body": "Hi {{first_name}},\n\nFrom April 1, your Pro plan will cost $59 a month instead of $49. You can stay, pay yearly by March 31 to keep today's price, change plans or cancel:\n\n{{options_link}}\n\nAna",
+   "after": "new_price",
+   "day": -45,
+   "stop_if": [
+    "cancelled",
+    "promised_old_price",
+    "yearly"
+   ]
+  },
+  {
+   "id": "reminder",
+   "subject": "Your price changes on April 1",
+   "body": "Hi {{first_name}},\n\nOn April 1, your payment will be $59 instead of $49. Change your plan here:\n\n{{options_link}}\n\nAna",
+   "after": "new_price",
+   "day": -7,
+   "stop_if": [
+    "cancelled",
+    "promised_old_price",
+    "yearly",
+    "changed_plan"
+   ]
+  }
+ ]
+}

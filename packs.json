@@ -12,7 +12,7 @@
         "get": [
           "A sequence tied to your retries and grace period",
           "Wording for each decline reason",
-          "Stop rules, so nobody who paid gets chased"
+          "A test on 6 customers, so nobody who paid gets chased"
         ],
         "keywords": [
           "dunning email",
@@ -27,7 +27,7 @@
         "get": [
           "Where each setting is and what to change it to",
           "The webhook and access mistakes to look for",
-          "A test plan for a Stripe sandbox"
+          "10 sandbox tests, with what should happen in each"
         ],
         "keywords": [
           "smart retries",
@@ -42,7 +42,7 @@
         "try": "This charge failed with do_not_honor. What should I do, and what do I tell the customer?",
         "get": [
           "63 Stripe and bank codes",
-          "Which ones are worth retrying",
+          "A script that sorts a whole export by what to do",
           "A message for the customer that doesn't embarrass anyone"
         ],
         "keywords": [
@@ -59,7 +59,7 @@
         "get": [
           "A rule for who really needs an email",
           "Messages for email, the app and yearly plans",
-          "A schedule counted back from the charge"
+          "A test on 5 customers before you switch it on"
         ],
         "keywords": [
           "card expiring",
@@ -75,7 +75,7 @@
         "get": [
           "Five stages, from before the due date to the final notice",
           "Replies to the usual delays",
-          "No threats you can't back up"
+          "A test for customers who pay, promise or push back"
         ],
         "keywords": [
           "payment reminder email",
@@ -91,7 +91,7 @@
         "get": [
           "A script that does the math from your export",
           "Recovery rate and time to recover, by decline reason",
-          "A ranked list of who to contact"
+          "What each fix could win back at most, and who to contact"
         ],
         "keywords": [
           "recovery rate",
@@ -114,7 +114,7 @@
         "get": [
           "Every screen, with the exact text",
           "One option matched to each reason",
-          "Checks for dark patterns"
+          "A spec for billing, access and emails, with 12 checks"
         ],
         "keywords": [
           "cancellation flow",
@@ -130,7 +130,7 @@
         "get": [
           "A main question and options",
           "A follow-up for each answer",
-          "How to record the answers"
+          "A test of the options on 30 real answers"
         ],
         "keywords": [
           "cancellation survey",
@@ -143,7 +143,7 @@
         "line": "Choose the right offer for someone who's leaving, and check that it's worth it.",
         "try": "Should we give 50% off for 3 months to everyone who clicks cancel? We charge $40 a month at an 85% margin.",
         "get": [
-          "The math, including people who'd have stayed anyway",
+          "A script that shows when an offer pays for itself",
           "An offer for each reason",
           "Rules, text and billing settings"
         ],
@@ -160,7 +160,7 @@
         "try": "A customer wrote \"please cancel, the export never works\". Draft the reply.",
         "get": [
           "A clear confirmation",
-          "Replies to people who ask to cancel",
+          "A test on 5 people who are leaving",
           "A founder's question people answer"
         ],
         "keywords": [
@@ -176,7 +176,7 @@
         "get": [
           "Who to contact and who to leave alone",
           "A message for each reason people left",
-          "Consent and stop rules"
+          "A test of who must not get it"
         ],
         "keywords": [
           "we miss you email",
@@ -190,7 +190,7 @@
         "try": "We sell to people in California and the UK. They sign up online but have to email us to cancel. What do we need to fix?",
         "get": [
           "Checks for the US, UK, EU and Canada, with sources",
-          "Gaps ranked by urgency",
+          "Gaps ranked, then challenged by a second reader",
           "Questions for your lawyer"
         ],
         "keywords": [
@@ -215,7 +215,7 @@
         "get": [
           "A script that does the math",
           "Churn by plan, tenure or segment",
-          "What to check next"
+          "5 checks before you trust the number"
         ],
         "keywords": [
           "churn rate",
@@ -230,7 +230,7 @@
         "try": "Here are 80 answers from our cancel survey. What are people really telling us?",
         "get": [
           "Themes with exact quotes and counts",
-          "A script that checks every quote",
+          "A second reader, and a script that compares both",
           "Rare but serious issues, listed separately"
         ],
         "keywords": [
@@ -245,7 +245,7 @@
         "try": "Are customers who joined this summer staying longer than last year's?",
         "get": [
           "A cohort table from your customer list",
-          "A fair comparison between groups",
+          "Checks that a change is real and not luck",
           "Where people drop off"
         ],
         "keywords": [
@@ -261,7 +261,7 @@
         "get": [
           "New, expansion, contraction and churned revenue",
           "GRR and NRR for each month",
-          "The customers behind the change"
+          "The hard questions an investor would ask"
         ],
         "keywords": [
           "MRR waterfall",
@@ -277,7 +277,7 @@
         "get": [
           "A script that tests each signal",
           "A simple score you can explain",
-          "What to do at each level"
+          "A quiet 4-week trial before you rely on it"
         ],
         "keywords": [
           "churn prediction",
@@ -290,7 +290,7 @@
         "line": "Find the early action that marks customers who stay.",
         "try": "80 of 100 customers who connected their data stayed. Only 40 of the 200 who didn't are still here. Is that our activation metric?",
         "get": [
-          "A comparison table for each candidate",
+          "A script that compares every early action",
           "A definition your team can use",
           "The first experiment to run"
         ],
@@ -314,7 +314,7 @@
         "try": "Write onboarding emails for our invoicing app. The first result is sending an invoice.",
         "get": [
           "Emails that react to what each person did",
-          "Triggers, waits and stop rules",
+          "A test on 6 new users, from fast to stuck",
           "Text you can paste"
         ],
         "keywords": [
@@ -330,7 +330,7 @@
         "get": [
           "Different emails for active, stuck and absent users",
           "A clear notice before any charge",
-          "Timing for any trial length"
+          "A test on 6 trials, so nobody who paid is chased"
         ],
         "keywords": [
           "trial ending email",
@@ -345,7 +345,7 @@
         "get": [
           "What \"inactive\" means for your product",
           "Emails that lead with something useful",
-          "When to stay quiet"
+          "A test of the trigger, so you don't write to people on holiday"
         ],
         "keywords": [
           "re-engagement email",
@@ -360,7 +360,7 @@
         "get": [
           "Notices for automatic renewals",
           "A schedule for contract renewals",
-          "Replies to pushback"
+          "A test on 5 renewals, including failed cards"
         ],
         "keywords": [
           "annual renewal",
@@ -374,7 +374,7 @@
         "try": "Review this email to a customer who cancelled last week, and tell me what you'd change.",
         "get": [
           "One skill for failed payments, cancelling, win-back and trials",
-          "Questions when a fact is missing",
+          "A test of the order on 4 customers",
           "Two subject lines for each email"
         ],
         "keywords": [
@@ -397,7 +397,7 @@
         "get": [
           "An email, a formal letter and a reminder",
           "Replies to complaints",
-          "A rollout plan"
+          "A script that shows who is hit hardest"
         ],
         "keywords": [
           "price increase letter",
@@ -411,7 +411,7 @@
         "try": "Review our pricing page and tell me what to fix first.",
         "get": [
           "Problems in order, with new text",
-          "Checks for hidden costs",
+          "5 buyers who try to work out their bill",
           "Plan names and questions"
         ],
         "keywords": [
@@ -425,7 +425,7 @@
         "line": "Invite the right monthly customers to pay yearly, with clear math.",
         "try": "We charge $80 a month and want to offer 2 months free for paying yearly. Write the email.",
         "get": [
-          "The real cost of the discount",
+          "A script for the real cost of the discount",
           "Who to ask, and when",
           "Email and billing page text"
         ],
@@ -442,7 +442,7 @@
         "get": [
           "Whether to fight or accept",
           "The evidence each reason needs",
-          "A one-page letter"
+          "A one-page letter, read by a pretend bank reviewer"
         ],
         "keywords": [
           "dispute rebuttal letter",
@@ -456,7 +456,7 @@
         "try": "A customer's yearly plan renewed yesterday for $480. They forgot about it and want a refund.",
         "get": [
           "A fair answer for each situation",
-          "Replies for yes, partly and no",
+          "A rule tested on 12 different requests",
           "A refund policy"
         ],
         "keywords": [
@@ -479,7 +479,7 @@
         "get": [
           "Who to talk to, and an invitation",
           "Questions about what people did",
-          "A way to bring the notes together"
+          "A practice interview, and two readers for the notes"
         ],
         "keywords": [
           "churn interview",
@@ -493,7 +493,7 @@
         "try": "We had 50 promoters, 30 passives and 20 detractors. Is that better than last quarter's 26?",
         "get": [
           "The question, timing and follow-ups",
-          "A script with the margin of error",
+          "How many answers you need, and the margin",
           "Emails to unhappy customers"
         ],
         "keywords": [
@@ -509,7 +509,7 @@
         "get": [
           "Patterns with links and counts",
           "The words customers use",
-          "Warnings about biased sources"
+          "Checks of every link and the opposite view"
         ],
         "keywords": [
           "competitor reviews",
@@ -524,11 +524,130 @@
         "get": [
           "Emails for each kind of request",
           "Questions that get specific answers",
-          "Permission and honest editing"
+          "Permission, and a test by a doubtful buyer"
         ],
         "keywords": [
           "case study",
           "review request"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "agent-teams",
+    "title": "Agent teams",
+    "line": "Send several AI agents to test, react or research, then get one answer.",
+    "skills": [
+      {
+        "name": "cancel-flow-stress-test",
+        "title": "Cancel flow stress test",
+        "line": "Send 8 different customers through your real cancel flow, and see where it breaks.",
+        "try": "Stress test our cancel flow. The test site is staging.example.com, Stripe is in test mode, and I have 8 test accounts. We offer a pause and a smaller plan.",
+        "get": [
+          "8 customer profiles, then a round that tries to break it",
+          "A check that billing really stopped",
+          "Fixes in order, with screenshots"
+        ],
+        "keywords": [
+          "test cancellation flow",
+          "cancel flow qa"
+        ]
+      },
+      {
+        "name": "customer-panel",
+        "title": "Customer panel",
+        "line": "Test a price, email or page on 20 to 50 simulated customers before real ones see it.",
+        "try": "We want to raise Pro from $59 to $69. Here's our customer file with plan, months and usage. What will people object to?",
+        "get": [
+          "A panel in the same proportions as your customers",
+          "A check against a past change you know the result of",
+          "The objections, and questions for real customers"
+        ],
+        "keywords": [
+          "synthetic users",
+          "ai focus group"
+        ]
+      },
+      {
+        "name": "competitor-war-room",
+        "title": "Competitor war room",
+        "line": "Put one agent on each competitor, and have another check every claim.",
+        "try": "Run a war room on our 3 main competitors. We sell a $49 scheduling tool to clinics, and we lose most deals on price.",
+        "get": [
+          "Claims with a link and a date, or they're thrown out",
+          "A one-page sales sheet for each competitor",
+          "Next month, only what changed"
+        ],
+        "keywords": [
+          "competitor analysis",
+          "battlecard"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "founders-and-ai",
+    "title": "Founders and AI",
+    "line": "Test your plan, find your first customers, and price and check an AI product.",
+    "skills": [
+      {
+        "name": "grill-my-startup",
+        "title": "Grill my startup",
+        "line": "Answer hard questions one at a time, and find the guess that could sink the plan.",
+        "try": "Grill me. I'm building an AI meal planner for busy parents at $9 a month, and 400 people are on the waiting list.",
+        "get": [
+          "One question at a time, with follow-ups",
+          "What's proven, guessed or contradicted",
+          "A one-week test for your 3 riskiest guesses"
+        ],
+        "keywords": [
+          "validate startup idea",
+          "grill me"
+        ]
+      },
+      {
+        "name": "first-100-customers",
+        "title": "First 100 customers",
+        "line": "Find people who have the problem now, and get from customer 1 to 100.",
+        "try": "I launched a $19 invoice tool for photographers last week and got no customers. Find me the first 20 people to talk to.",
+        "get": [
+          "A plan for each stage, from 1 to 100",
+          "People with a link, a reason and a draft message",
+          "A weekly check on which channel to drop"
+        ],
+        "keywords": [
+          "first customers",
+          "find early adopters"
+        ]
+      },
+      {
+        "name": "ai-pricing-margins",
+        "title": "AI pricing and margins",
+        "line": "See which customers cost you more in AI than they pay, and test better prices.",
+        "try": "Here's last month's customers and AI usage. Are we losing money on anyone, and should we charge per seat or with credits?",
+        "get": [
+          "Profit for each plan and customer",
+          "Prices tested on your own customers",
+          "What happens if usage triples"
+        ],
+        "keywords": [
+          "ai pricing",
+          "llm cost per user"
+        ]
+      },
+      {
+        "name": "ai-feature-evals",
+        "title": "AI feature evals",
+        "line": "Know if a new prompt or model made your AI feature better or worse.",
+        "try": "I changed the prompt for our support bot. Build a test set from these 40 tickets and tell me if the new version is better.",
+        "get": [
+          "Test cases from real failures and attacks",
+          "A check that the AI grader agrees with you",
+          "Ship, don't ship or not clear, with reasons"
+        ],
+        "keywords": [
+          "llm evals",
+          "prompt testing"
         ]
       }
     ]

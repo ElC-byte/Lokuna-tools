@@ -17,6 +17,14 @@
         "Explains the subscription default payment method takes priority over the customer default",
         "Says to update the field the failed payment used"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our settings look right, but customers complain. Why?",
+      "expectations": [
+        "Traces real failed invoices, read only",
+        "Compares what happened with the settings"
+      ]
     }
   ]
 }

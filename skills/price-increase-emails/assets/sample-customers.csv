@@ -1,0 +1,6 @@
+customer_id,plan,current,new,renews_on,promised
+SAMPLE-1,Pro,49,59,2027-02-10,
+SAMPLE-2,Pro,49,59,2027-01-05,
+SAMPLE-3,Old Pro,29,59,2027-03-01,
+SAMPLE-4,Pro,49,59,2027-02-20,yes
+SAMPLE-5,Starter,19,19,2027-01-15,

@@ -1,0 +1,56 @@
+[
+ {
+  "name": "Ignores the first email",
+  "events": {
+   "renewal": 30
+  },
+  "must_get": [
+   "card expires",
+   "last note"
+  ]
+ },
+ {
+  "name": "The bank updated the card by itself",
+  "events": {
+   "renewal": 30,
+   "card_updated": 10
+  },
+  "must_not_get": [
+   "card expires",
+   "last note"
+  ]
+ },
+ {
+  "name": "Updates it after the first email",
+  "events": {
+   "renewal": 30,
+   "card_updated": 23
+  },
+  "must_get": [
+   "card expires"
+  ],
+  "must_not_get": [
+   "last note"
+  ]
+ },
+ {
+  "name": "Already cancelled",
+  "events": {
+   "renewal": 30,
+   "cancelled": 5
+  },
+  "must_not_get": [
+   "card expires"
+  ]
+ },
+ {
+  "name": "Has a second card on file",
+  "events": {
+   "renewal": 30,
+   "backup_card": 0
+  },
+  "must_not_get": [
+   "card expires"
+  ]
+ }
+]

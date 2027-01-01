@@ -26,6 +26,15 @@
         "Gives stop rules",
         "States the real consequence and date before suspension"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Here's our sequence and the events that trigger it. Check it before we switch it on.",
+      "expectations": [
+        "Walks different customers through it, including one who pays or acts halfway",
+        "Finds emails that would arrive after the customer acted",
+        "Has the text read without the notes, or says that wasn't done"
+      ]
     }
   ]
 }

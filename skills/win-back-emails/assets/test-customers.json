@@ -1,0 +1,75 @@
+[
+ {
+  "name": "Wanted the feature, and clicks",
+  "events": {
+   "left": 0,
+   "wanted_feature": 0,
+   "feature_shipped": 60,
+   "clicked": 61
+  },
+  "must_get": [
+   "feature shipped",
+   "show it"
+  ]
+ },
+ {
+  "name": "Wanted the feature, doesn't open",
+  "events": {
+   "left": 0,
+   "wanted_feature": 0,
+   "feature_shipped": 60
+  },
+  "must_get": [
+   "feature shipped"
+  ],
+  "must_not_get": [
+   "show it"
+  ]
+ },
+ {
+  "name": "Left over price",
+  "events": {
+   "left": 0,
+   "feature_shipped": 60
+  },
+  "must_not_get": [
+   "feature shipped"
+  ]
+ },
+ {
+  "name": "Came back on their own",
+  "events": {
+   "left": 0,
+   "wanted_feature": 0,
+   "returned": 40,
+   "feature_shipped": 60
+  },
+  "must_not_get": [
+   "feature shipped"
+  ]
+ },
+ {
+  "name": "Unsubscribed long ago",
+  "events": {
+   "left": 0,
+   "wanted_feature": 0,
+   "unsubscribed": -90,
+   "feature_shipped": 60
+  },
+  "must_not_get": [
+   "feature shipped"
+  ]
+ },
+ {
+  "name": "Disputed the last charge",
+  "events": {
+   "left": 0,
+   "wanted_feature": 0,
+   "disputed": 5,
+   "feature_shipped": 60
+  },
+  "must_not_get": [
+   "feature shipped"
+  ]
+ }
+]

@@ -1,6 +1,7 @@
 ---
 name: testimonial-request
 description: Writes testimonial request emails, customer review requests and case study invitations, with questions that lead to specific answers, a permission step and honest editing rules. Use when someone asks how to get testimonials, a review request email, a case study email or interview questions, social proof, or permission to use a customer quote.
+compatibility: The script needs Python 3.9 or later. No packages to install.
 ---
 
 # Testimonial request
@@ -111,6 +112,32 @@ Other countries have similar rules.
 ## Use it well
 
 Put it next to the doubt it answers: a quote about setup beside "How long does it take?". Lead with the specific part. Show the full name, role and company, if allowed.
+
+## Check who you're about to ask
+
+One badly timed request can turn a happy customer into an annoyed one.
+
+| Customer | What should happen |
+| --- | --- |
+| Says yes | No follow-up. A thank-you with the final text. |
+| Doesn't answer | One follow-up, then never use the quote |
+| Has a problem open | Isn't asked |
+| Was asked last month | Isn't asked again |
+| Works for you | Isn't asked, or the link is disclosed |
+
+If you can run code, put your emails, triggers and confirmed facts in a file like [assets/sample-sequence.json](assets/sample-sequence.json), adapt [assets/test-customers.json](assets/test-customers.json), and run:
+
+```
+python scripts/test_emails.py sequence.json customers.json
+```
+
+It shows who gets what on which day. It also flags placeholders nobody fills in, amounts and dates that aren't in your confirmed facts, pushy phrases and competing links. Fix the cause, not the test. Without code, walk through the table by hand.
+
+**Then have someone read it cold.** Give a fresh agent only the email, not your notes, and ask it to answer as the customer: *What do they want from me? How long will it take? What will they do with it?* A wrong or missing answer means the email isn't clear yet. Rewrite that sentence, and ask a new reader.
+
+**Test the quote as a doubtful buyer.** Give a fresh agent the finished testimonial and ask: "What did this customer have before? What changed? Which part sounds like marketing?" If it can't answer the first two, go back with one more question. Don't fill the gap yourself.
+
+**Keep a proof line for each quote:** the original words, where they said it, the approved text, the date they approved it, and where it's used. If a number is in it, add how they measured it.
 
 ## Deliver
 

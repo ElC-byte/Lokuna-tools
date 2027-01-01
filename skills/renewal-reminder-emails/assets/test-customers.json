@@ -1,0 +1,67 @@
+[
+ {
+  "name": "Wants to stay",
+  "events": {
+   "renews": 365,
+   "renewed": 365
+  },
+  "must_get": [
+   "30 days",
+   "7 days",
+   "receipt"
+  ]
+ },
+ {
+  "name": "Cancels from the first notice",
+  "events": {
+   "renews": 365,
+   "cancelled": 340
+  },
+  "must_get": [
+   "30 days"
+  ],
+  "must_not_get": [
+   "7 days",
+   "receipt"
+  ]
+ },
+ {
+  "name": "Cancelled months ago",
+  "events": {
+   "renews": 365,
+   "cancelled": 200
+  },
+  "must_not_get": [
+   "30 days",
+   "7 days",
+   "receipt"
+  ]
+ },
+ {
+  "name": "Moved to monthly",
+  "events": {
+   "renews": 365,
+   "moved_to_monthly": 350
+  },
+  "must_get": [
+   "30 days"
+  ],
+  "must_not_get": [
+   "7 days"
+  ]
+ },
+ {
+  "name": "The card fails on the day",
+  "events": {
+   "renews": 365,
+   "payment_failed": 365
+  },
+  "must_get": [
+   "30 days",
+   "7 days"
+  ],
+  "must_not_get": [
+   "receipt"
+  ]
+ }
+]

@@ -1,6 +1,7 @@
 ---
 name: overdue-invoice-emails
 description: Writes invoice reminder and overdue payment emails for business customers, from a friendly note before the due date to a final notice, plus replies to common delays such as missing purchase orders. Use when someone asks for a payment reminder email, overdue invoice email, unpaid invoice follow-up, accounts receivable or collections email, late payment letter, or help getting a client to pay.
+compatibility: The script needs Python 3.9 or later. No packages to install.
 ---
 
 # Overdue invoice emails
@@ -103,6 +104,33 @@ Larger invoices deserve a phone call at the third stage. Suggest it.
 ## Limits
 
 Collecting a debt has legal rules, and they're stricter when the customer is a person rather than a business. Don't write threats, and don't contact the customer's own clients or colleagues to shame them. For a letter before legal action, tell the user to speak to a lawyer in the customer's country.
+
+## Run the whole chase against six customers
+
+The embarrassing email is the one that ignores what the customer told you last week.
+
+| Customer | What should happen |
+| --- | --- |
+| Pays early | Gets nothing |
+| Pays two days late | Gets only the note before the due date |
+| Gives a date, and keeps it | Chasing stops, and doesn't restart |
+| Gives a date, and misses it | Gets a note about **that** date, not the standard reminder |
+| Says the work was wrong | Every reminder stops until it's solved |
+| Silence | Gets each stage, then a phone call |
+
+If you can run code, put your emails, triggers and confirmed facts in a file like [assets/sample-sequence.json](assets/sample-sequence.json), adapt [assets/test-customers.json](assets/test-customers.json), and run:
+
+```
+python scripts/test_emails.py sequence.json customers.json
+```
+
+It shows who gets what on which day. It also flags placeholders nobody fills in, amounts and dates that aren't in your confirmed facts, pushy phrases and competing links. Fix the cause, not the test. Without code, walk through the table by hand.
+
+**Then have someone read it cold.** Give a fresh agent only the email, not your notes, and ask it to answer as the customer: *What do I owe, for what, and by when? Can I pay from this email alone? How does the sender feel about me?* A wrong or missing answer means the email isn't clear yet. Rewrite that sentence, and ask a new reader.
+
+**Read the final notice as the customer's lawyer would.** Is every date and amount right? Does the contract say what the email says it says? Will the user really do it on that day? If one answer is no, it isn't ready.
+
+**With many open invoices,** sort them first: amount x days late, then the ones where nobody has answered. Combine several invoices to one customer in one email with a small table.
 
 ## Deliver
 

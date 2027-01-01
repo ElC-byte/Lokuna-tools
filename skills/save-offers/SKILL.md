@@ -1,6 +1,7 @@
 ---
 name: save-offers
 description: Chooses and writes save offers for customers who are cancelling, such as a pause, smaller plan, discount, extension or extra help, with the math, the rules and a test plan. Use when someone asks about retention offers, a cancellation discount, a pause subscription option, a downgrade offer, "how do we stop customers from cancelling", or whether a discount is worth it.
+compatibility: The script needs Python 3.9 or later. No packages to install.
 ---
 
 # Save offers
@@ -93,6 +94,39 @@ Don't write "last chance", "exclusive" or "only today" unless it's true. If the 
 ## Measure
 
 Judge an offer by who is still paying full price 90 days after it ends, not by how many accepted. Keep a random group that sees no offer. Without one, you can't tell a real save from someone who would have stayed.
+
+## Let the script do the sums
+
+```
+python scripts/offer_math.py discount --price 100 --off 0.30 --months 3 --margin 0.80
+python scripts/offer_math.py smaller --price 49 --new-price 19 --margin 0.80 --new-margin 0.70 --months 12
+```
+
+`real_saves_needed_per_100` is the number to discuss: of 100 people who accept, how many must be people who'd otherwise have left? Run it for two or three offers, and once with a worse margin. If the answer is above 50, the offer needs strong proof before it goes to everyone.
+
+## Try to abuse it
+
+Every offer gets shared. Before launch, go through these as a customer who wants the most for the least:
+
+1. Cancel every month to get the discount again
+2. Accept the pause, and keep using the product
+3. Take the discount, then switch to yearly at the lower price
+4. Take the smaller plan with too much data for it
+5. Accept, then cancel the next day. Is there a refund?
+6. Open a second account
+7. Post a screenshot of the offer in a forum
+
+For each one, write what happens today and the rule that stops it. If a rule would also punish honest customers, accept the small loss.
+
+## Judge the test
+
+Show the offer to a random half. Count who is paying full price 90 days after it ends, in **both** halves:
+
+```
+python scripts/offer_math.py result --offered 200 --offered-paying 92 --hidden 200 --hidden-paying 70
+```
+
+Only call it a win if the verdict says so. "62% accepted" isn't a result.
 
 ## Deliver
 

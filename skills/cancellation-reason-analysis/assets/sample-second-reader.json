@@ -1,0 +1,47 @@
+{
+ "set_aside": [
+  "R6"
+ ],
+ "themes": [
+  {
+   "name": "Import setup fails",
+   "ids": [
+    "R1",
+    "R3"
+   ],
+   "quotes": [
+    {
+     "id": "R1",
+     "text": "couldn't get it to sync"
+    }
+   ]
+  },
+  {
+   "name": "Pays for more than they use",
+   "ids": [
+    "R2",
+    "R5",
+    "R8"
+   ],
+   "quotes": [
+    {
+     "id": "R5",
+     "text": "we only used it twice a month"
+    }
+   ]
+  },
+  {
+   "name": "Needs single sign-on",
+   "ids": [
+    "R4",
+    "R7"
+   ],
+   "quotes": [
+    {
+     "id": "R4",
+     "text": "it has SSO"
+    }
+   ]
+  }
+ ]
+}

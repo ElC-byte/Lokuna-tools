@@ -1,0 +1,22 @@
+{
+  "skill_name": "ai-pricing-margins",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Using the sample files, tell me if we make money and what to charge.",
+      "expectations": [
+        "Uses the script's numbers",
+        "Names the customers that lose money",
+        "Says price tests assume that nobody leaves"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "What's the profit on our $49 plan? We use an LLM but I have no usage data.",
+      "expectations": [
+        "Doesn't invent usage or a token price",
+        "Explains how to estimate from real requests and start logging"
+      ]
+    }
+  ]
+}

@@ -83,6 +83,22 @@ Use a Stripe sandbox and a test clock, never a real customer.
 4. A payment that needs confirmation.
 5. A customer who cancels while past due. The messages must stop.
 
+## Know the right answer before you test
+
+[references/tests.md](references/tests.md) has ten sandbox tests with what should happen in Stripe, in the app and in the customer's inbox. Fill in the business's own choices first. If you decide after the test what "right" is, everything passes.
+
+## Trace three real failures
+
+Settings show what should happen. Take three real invoices from the last 90 days, read only: one that was recovered, one that was lost, and one still open. For each, write a timeline:
+
+```
+Failed → code → each retry → each email (Stripe's and yours) → card changed? → final status → access on that day
+```
+
+This finds what a settings review can't: two emails on the same day, a new card saved in the wrong place, a retry after the customer cancelled, or access that stayed on for months. If the timeline and the settings disagree, believe the timeline.
+
+**Then challenge your list of changes.** Ask of each: which of the three failures would this have changed? If none, move it down. End with the one change to make this week, and the number to look at in 30 days.
+
 ## Deliver
 
 ```

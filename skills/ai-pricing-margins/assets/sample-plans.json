@@ -1,0 +1,5 @@
+[
+  {"name": "Flat $79", "per_customer": 79},
+  {"name": "Per seat $29", "per_seat": 29},
+  {"name": "$39 with 50 included, then $0.20", "per_customer": 39, "included_actions": 50, "per_extra_action": 0.2}
+]

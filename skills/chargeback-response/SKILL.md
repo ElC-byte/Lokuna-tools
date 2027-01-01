@@ -78,6 +78,31 @@ We ask that the dispute be decided in our favor.
 
 Based on the reason, suggest one or two: a clear name on the card statement, a renewal reminder, a cancel link people can find, a receipt with a support address, faster refunds, 3D Secure for risky payments, or Radar rules.
 
+## Build the evidence before the letter
+
+Fill this in first. The letter only says what the table can prove:
+
+| What the bank needs to believe | Record | Date on it | Shows it on its own? | Have / missing |
+| --- | --- | --- | --- | --- |
+| They agreed to a plan that renews | | | | |
+| They got what they paid for | | | | |
+| They didn't cancel before the charge | | | | |
+| [the claim in this dispute] is wrong | | | | |
+
+The last line matters most. If it's empty, consider accepting.
+
+**Put it on a timeline** with sign-up, notices, the charge, each use, each message and the dispute, all in one time zone. Gaps and surprises show up here, such as a cancel request in the support inbox two days before the charge. Search every inbox for the customer's address before you write "they never contacted us".
+
+## Have it read by the bank
+
+Give a fresh agent only the letter and the exhibits, with this brief: "You review 100 of these a day. You have two minutes. The cardholder says: [the claim]. You weren't there, and you trust documents, not adjectives. Who wins, and which exhibit decided it? What would the cardholder answer?"
+
+- It names a different exhibit than you'd expect: move the strong one up
+- It can't decide: the letter answers the wrong question
+- It finds a hole: close it with a record, or change the advice to accept
+
+Then check each date and amount in the letter against the exhibit once more. One wrong date makes the reviewer doubt the rest.
+
 ## Deliver
 
 The recommendation with its reason, the deadline, a checklist of evidence marked have, missing or not needed, the letter, and one step to prevent the next. Mark missing facts as `{{placeholders}}`.

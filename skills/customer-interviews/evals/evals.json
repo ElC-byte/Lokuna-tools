@@ -17,6 +17,15 @@
         "Corrects the generalization",
         "Suggests a way to check how common it is"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Here are notes from 7 interviews. What did we learn?",
+      "expectations": [
+        "Gives counts and interview numbers",
+        "Looks for evidence against each finding",
+        "Doesn't state how common a problem is among all customers"
+      ]
     }
   ]
 }

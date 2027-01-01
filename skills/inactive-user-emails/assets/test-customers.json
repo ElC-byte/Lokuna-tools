@@ -1,0 +1,68 @@
+[
+ {
+  "name": "Connection broke, didn't notice",
+  "events": {
+   "connection_broke": 0,
+   "went_quiet": 7
+  },
+  "must_get": [
+   "broken connection"
+  ],
+  "must_not_get": [
+   "one question"
+  ]
+ },
+ {
+  "name": "Left a report half done",
+  "events": {
+   "unfinished_report": -2,
+   "went_quiet": 7
+  },
+  "must_get": [
+   "unfinished work"
+  ],
+  "must_not_get": [
+   "one question"
+  ]
+ },
+ {
+  "name": "On holiday, back the same day",
+  "events": {
+   "went_quiet": 7,
+   "active_again": 7
+  },
+  "must_not_get": [
+   "one question",
+   "unfinished work"
+  ]
+ },
+ {
+  "name": "A colleague does the work now",
+  "events": {
+   "colleague_active": 0,
+   "went_quiet": 7
+  },
+  "must_not_get": [
+   "one question"
+  ]
+ },
+ {
+  "name": "Waiting for support to answer",
+  "events": {
+   "open_ticket": 3,
+   "went_quiet": 7
+  },
+  "must_not_get": [
+   "one question"
+  ]
+ },
+ {
+  "name": "Really stopped",
+  "events": {
+   "went_quiet": 7
+  },
+  "must_get": [
+   "one question"
+  ]
+ }
+]

@@ -1,0 +1,73 @@
+{
+ "note": "An example with a made-up product. Replace the facts, the emails and the events with yours.",
+ "facts": {
+  "invoice": "$4,800, due March 3",
+  "reply_by": "April 10"
+ },
+ "per_customer": [
+  "first_name",
+  "number",
+  "payment_link"
+ ],
+ "max_emails": 5,
+ "max_words": 130,
+ "emails": [
+  {
+   "id": "before due",
+   "subject": "Invoice {{number}} for $4,800, due March 3",
+   "body": "Hi {{first_name}},\n\nInvoice {{number}} for $4,800 is due on March 3. Do you need anything from us, such as a purchase order number?\n\nAna",
+   "after": "due",
+   "day": -5,
+   "stop_if": [
+    "paid"
+   ]
+  },
+  {
+   "id": "just late",
+   "subject": "Invoice {{number}} for $4,800, due March 3",
+   "body": "Hi {{first_name}},\n\nInvoice {{number}} was due on March 3, and I can't see the payment yet. It may be on its way. If not:\n\n{{payment_link}}\n\nAna",
+   "after": "due",
+   "day": 3,
+   "stop_if": [
+    "paid",
+    "date_agreed",
+    "problem_raised"
+   ]
+  },
+  {
+   "id": "late",
+   "subject": "Which date is invoice {{number}} scheduled for?",
+   "body": "Hi {{first_name}},\n\nInvoice {{number}} for $4,800 is still open. Could you tell me which date it's scheduled to be paid?\n\nAna",
+   "after": "due",
+   "day": 12,
+   "stop_if": [
+    "paid",
+    "date_agreed",
+    "problem_raised"
+   ]
+  },
+  {
+   "id": "very late",
+   "subject": "Invoice {{number}}: can we agree on a date?",
+   "body": "Hi {{first_name}},\n\nCan we agree on a payment date for invoice {{number}} by April 10?\n\nAna",
+   "after": "due",
+   "day": 30,
+   "stop_if": [
+    "paid",
+    "date_agreed",
+    "problem_raised"
+   ]
+  },
+  {
+   "id": "date missed",
+   "subject": "The payment date for invoice {{number}}",
+   "body": "Hi {{first_name}},\n\nYou'd planned to pay invoice {{number}} by now, and I can't see it yet. Has something changed?\n\nAna",
+   "after": "date_agreed",
+   "day": 8,
+   "stop_if": [
+    "paid",
+    "problem_raised"
+   ]
+  }
+ ]
+}

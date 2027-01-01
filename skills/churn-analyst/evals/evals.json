@@ -16,6 +16,15 @@
       "expectations": [
         "Says a rate can't be calculated without the full customer list"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Is this result solid enough to show our investors?",
+      "expectations": [
+        "Checks some rows by hand against the source",
+        "Offers another explanation",
+        "Says what's too small to conclude"
+      ]
     }
   ]
 }

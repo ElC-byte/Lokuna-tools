@@ -1,6 +1,7 @@
 ---
 name: card-expiry-emails
 description: Writes and schedules card expiring emails and in-app notices that get customers to update a card before the next renewal fails, including backup payment methods and annual renewals. Use when someone asks for a card expiration reminder, "update your payment method" email, pre-dunning messages, or a way to prevent failed payments before they happen.
+compatibility: The script needs Python 3.9 or later. No packages to install.
 ---
 
 # Card expiry emails
@@ -91,6 +92,32 @@ Only write this if the product really works that way, and the customer agrees to
 ## Measure it
 
 Compare two groups: customers whose card would have expired before the charge and who got the message, and similar customers from before you started. Look at the share whose renewal went through the first time. Don't count automatic card updates as a result of the email.
+
+## Try it on five customers before you switch it on
+
+The usual complaint about these emails is "I already changed my card". Prove that can't happen.
+
+| Customer | What should happen |
+| --- | --- |
+| Ignores the first email | Gets both |
+| The bank updated the card by itself | Gets neither |
+| Updates it after the first email | Doesn't get the second |
+| Already cancelled | Gets neither |
+| Has a second card on file | Gets neither, if you really charge the backup |
+
+If you can run code, put your emails, triggers and confirmed facts in a file like [assets/sample-sequence.json](assets/sample-sequence.json), adapt [assets/test-customers.json](assets/test-customers.json), and run:
+
+```
+python scripts/test_emails.py sequence.json customers.json
+```
+
+It shows who gets what on which day. It also flags placeholders nobody fills in, amounts and dates that aren't in your confirmed facts, pushy phrases and competing links. Fix the cause, not the test. Without code, walk through the table by hand.
+
+**Then have someone read it cold.** Give a fresh agent only the email, not your notes, and ask it to answer as the customer: *Is this real or a scam? Which card do they mean? What happens if I do nothing?* A wrong or missing answer means the email isn't clear yet. Rewrite that sentence, and ask a new reader.
+
+**If the reader says it could be a scam, fix that first.** Name the product, show the last four digits, link to your own domain, and tell people they can also go to billing by themselves.
+
+**Check the dates on real data.** Take ten customers whose card expires in the next 60 days, and work out by hand who should get an email. Compare that with the list your rule produces. Months are the usual mistake: a card that expires 04/27 works until April 30.
 
 ## Deliver
 

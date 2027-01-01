@@ -17,6 +17,15 @@
         "Explains the risk",
         "Offers an alternative where online cancelling stays available"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the spec our developer needs for this cancel flow.",
+      "expectations": [
+        "Covers billing, access, email and event for each path",
+        "Lists decisions nobody has made",
+        "Suggests testing the built flow"
+      ]
     }
   ]
 }

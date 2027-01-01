@@ -1,0 +1,80 @@
+[
+ {
+  "name": "Pays early",
+  "events": {
+   "due": 0,
+   "paid": -6
+  },
+  "must_not_get": [
+   "before due",
+   "just late"
+  ]
+ },
+ {
+  "name": "Pays two days late",
+  "events": {
+   "due": 0,
+   "paid": 2
+  },
+  "must_get": [
+   "before due"
+  ],
+  "must_not_get": [
+   "just late"
+  ]
+ },
+ {
+  "name": "Gives a date, and keeps it",
+  "events": {
+   "due": 0,
+   "date_agreed": 4,
+   "paid": 10
+  },
+  "must_get": [
+   "just late"
+  ],
+  "must_not_get": [
+   "late",
+   "date missed"
+  ]
+ },
+ {
+  "name": "Gives a date, and misses it",
+  "events": {
+   "due": 0,
+   "date_agreed": 4
+  },
+  "must_get": [
+   "date missed"
+  ],
+  "must_not_get": [
+   "late"
+  ]
+ },
+ {
+  "name": "Says the work was wrong",
+  "events": {
+   "due": 0,
+   "problem_raised": 5
+  },
+  "must_get": [
+   "just late"
+  ],
+  "must_not_get": [
+   "late",
+   "very late"
+  ]
+ },
+ {
+  "name": "Silence",
+  "events": {
+   "due": 0
+  },
+  "must_get": [
+   "before due",
+   "just late",
+   "late",
+   "very late"
+  ]
+ }
+]

@@ -1,0 +1,4 @@
+[
+  {"competitor": "Example A", "topic": "pricing", "field": "pro plan monthly price", "value": "$49 per seat", "quote": "Pro, $49 per seat per month, billed monthly", "url": "https://example.com/pricing", "seen_on": "2026-12-28", "checker": "confirmed"},
+  {"competitor": "Example A", "topic": "complaints", "field": "slow support", "value": "6 people in 90 days", "quote": "Waited nine days for an answer", "url": "https://example.com/reviews", "seen_on": "2026-12-28"}
+]

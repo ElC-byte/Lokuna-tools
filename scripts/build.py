@@ -143,13 +143,13 @@ npx skills add {REPO} {' '.join('--skill ' + s['name'] for s in p['skills'])}
     readme = (ROOT / "README.md").read_text(encoding="utf-8").replace("\r\n", "\n")
     block = "<!-- skills:start -->\n" + "\n\n".join(tables) + "\n<!-- skills:end -->"
     write("README.md", re.sub(r"<!-- skills:start -->.*<!-- skills:end -->", lambda _: block, readme, flags=re.S))
-    plugins = [{"name": "retention", "source": "./", "strict": False, "description": f"All {len(listed)} Lokuna skills for keeping SaaS customers", "license": "MIT", "homepage": "https://www.lokuna.com", "skills": [f"./skills/{n}" for n in listed]}]
+    plugins = [{"name": "retention", "source": "./", "strict": False, "description": f"All {len(listed)} Lokuna skills for SaaS founders", "license": "MIT", "homepage": "https://www.lokuna.com", "skills": [f"./skills/{n}" for n in listed]}]
     plugins += [{"name": p["id"], "source": "./", "strict": False, "description": f"{p['title']}: {p['line']}", "license": "MIT", "homepage": "https://www.lokuna.com", "skills": [f"./skills/{s['name']}" for s in p["skills"]]} for p in packs]
     plugins += [{"name": s["name"], "source": "./", "strict": False, "description": s["line"], "license": "MIT", "homepage": "https://www.lokuna.com", "keywords": s["keywords"], "skills": [f"./skills/{s['name']}"]} for p in packs for s in p["skills"]]
     names = [x["name"] for x in plugins]
     if len(names) != len(set(names)):
         sys.exit("A pack and a skill can't have the same name")
-    write(".claude-plugin/marketplace.json", json.dumps({"name": "lokuna-tools", "owner": {"name": "Lokuna"}, "metadata": {"description": "Free AI agent skills for SaaS retention, billing and customer emails"}, "plugins": plugins}, indent=2, ensure_ascii=False) + "\n")
+    write(".claude-plugin/marketplace.json", json.dumps({"name": "lokuna-tools", "owner": {"name": "Lokuna"}, "metadata": {"description": "Free AI agent skills for SaaS retention, billing, customer emails and founder decisions"}, "plugins": plugins}, indent=2, ensure_ascii=False) + "\n")
     write("catalog.json", json.dumps([{**p, "url": f"https://github.com/{REPO}/tree/main/packs/{p['id']}#readme", "skills": [{**s, "url": f"{BLOB}/skills/{s['name']}/SKILL.md", "zip": f"https://github.com/{REPO}/raw/main/dist/{s['name']}.zip"} for s in p["skills"]]} for p in packs], indent=1, ensure_ascii=False) + "\n")
     if stale:
         sys.exit("Out of date, run python scripts/build.py:\n" + "\n".join(stale))

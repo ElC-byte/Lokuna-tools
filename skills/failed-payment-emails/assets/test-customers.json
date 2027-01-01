@@ -1,0 +1,76 @@
+[
+ {
+  "name": "Retry worked the next day",
+  "events": {
+   "failed": 0,
+   "paid": 1
+  },
+  "must_get": [
+   "first notice"
+  ],
+  "must_not_get": [
+   "reminder",
+   "last notice"
+  ]
+ },
+ {
+  "name": "Pays from the reminder",
+  "events": {
+   "failed": 0,
+   "paid": 3
+  },
+  "must_get": [
+   "first notice"
+  ],
+  "must_not_get": [
+   "last notice"
+  ]
+ },
+ {
+  "name": "Never opens anything",
+  "events": {
+   "failed": 0,
+   "access_ended": 14
+  },
+  "must_get": [
+   "first notice",
+   "reminder",
+   "last notice",
+   "access ended"
+  ]
+ },
+ {
+  "name": "Cancels while the payment is open",
+  "events": {
+   "failed": 0,
+   "cancelled": 5
+  },
+  "must_get": [
+   "reminder"
+  ],
+  "must_not_get": [
+   "last notice"
+  ]
+ },
+ {
+  "name": "Replies that the bank is fixing it",
+  "events": {
+   "failed": 0,
+   "replied": 2
+  },
+  "must_not_get": [
+   "reminder",
+   "last notice"
+  ]
+ },
+ {
+  "name": "Opens a dispute",
+  "events": {
+   "failed": 0,
+   "disputed": 8
+  },
+  "must_not_get": [
+   "last notice"
+  ]
+ }
+]

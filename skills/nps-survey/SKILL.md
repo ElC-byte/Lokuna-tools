@@ -83,6 +83,33 @@ Only write to people who agreed to be contacted. Don't ask them to change their 
 
 **Tell everyone what changed.** "You told us import was painful. Here's what we did." It's the best way to get answers next time.
 
+## Plan how many you need
+
+Decide how small a change you want to notice **before** sending. A rough guide to the margin on one score:
+
+| Answers | Margin, roughly |
+| --- | --- |
+| 50 | ± 21 to 24 points |
+| 100 | ± 15 to 17 |
+| 400 | ± 7 to 9 |
+
+If 20% answer and you want about 100 answers, you need to ask about 500 people. If you don't have 500, don't report a score by plan or by month. Read the comments, and use the score only to choose whom to call. Margins are wider when there are many promoters **and** many detractors.
+
+## Check before you believe a change
+
+1. Were the same kinds of customers asked, in the same way, at the same moment? An email and a pop-up give different scores.
+2. Did the response rate change? If unhappy people stopped answering, the score goes up.
+3. Is the change larger than the margin the script gives for the difference?
+4. Does it show up in the comments? A real drop has a reason that people write down.
+
+[assets/sample-answers.csv](assets/sample-answers.csv) has two quarters that look different and aren't. Run it with `--by quarter` to see why.
+
+## See if the score means anything here
+
+After six months, take everyone who answered and count who left, by group: detractors, passives, promoters. If detractors don't leave more often, NPS isn't an early warning in this business. Tell the user, and suggest `customer-health-score`.
+
+**Sort the comments with two readers,** as in `cancellation-reason-analysis`, and keep a list of what you changed because of them. If that list is empty after two rounds, stop asking.
+
 ## Don't
 
 - Set bonuses on the score. People will start asking for tens.

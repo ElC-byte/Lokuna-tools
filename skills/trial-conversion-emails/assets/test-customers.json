@@ -1,0 +1,96 @@
+[
+ {
+  "name": "Got value, pays on day 12",
+  "events": {
+   "trial_started": 0,
+   "started": 1,
+   "got_value": 3,
+   "paid": 12,
+   "trial_ends": 14
+  },
+  "must_get": [
+   "your results"
+  ],
+  "must_not_get": [
+   "ended",
+   "more time"
+  ]
+ },
+ {
+  "name": "Got value, doesn't decide",
+  "events": {
+   "trial_started": 0,
+   "started": 1,
+   "got_value": 3,
+   "trial_ends": 14
+  },
+  "must_get": [
+   "your results",
+   "ended"
+  ],
+  "must_not_get": [
+   "offer help"
+  ]
+ },
+ {
+  "name": "Stuck halfway",
+  "events": {
+   "trial_started": 0,
+   "started": 1,
+   "trial_ends": 14
+  },
+  "must_get": [
+   "offer help",
+   "more time",
+   "ended"
+  ],
+  "must_not_get": [
+   "your results",
+   "still useful"
+  ]
+ },
+ {
+  "name": "Got an extension",
+  "events": {
+   "trial_started": 0,
+   "started": 1,
+   "extended": 9,
+   "trial_ends": 21
+  },
+  "must_get": [
+   "ended"
+  ],
+  "must_not_get": [
+   "more time"
+  ]
+ },
+ {
+  "name": "Never signed in again",
+  "events": {
+   "trial_started": 0,
+   "trial_ends": 14
+  },
+  "must_get": [
+   "still useful",
+   "ended"
+  ],
+  "must_not_get": [
+   "your results",
+   "more time"
+  ]
+ },
+ {
+  "name": "Paid on the first day",
+  "events": {
+   "trial_started": 0,
+   "paid": 0,
+   "trial_ends": 14
+  },
+  "must_not_get": [
+   "offer help",
+   "still useful",
+   "your results",
+   "ended"
+  ]
+ }
+]

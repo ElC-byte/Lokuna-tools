@@ -4,14 +4,14 @@
     "name": "Lokuna"
   },
   "metadata": {
-    "description": "Free AI agent skills for SaaS retention, billing and customer emails"
+    "description": "Free AI agent skills for SaaS retention, billing, customer emails and founder decisions"
   },
   "plugins": [
     {
       "name": "retention",
       "source": "./",
       "strict": false,
-      "description": "All 32 Lokuna skills for keeping SaaS customers",
+      "description": "All 39 Lokuna skills for SaaS founders",
       "license": "MIT",
       "homepage": "https://www.lokuna.com",
       "skills": [
@@ -46,7 +46,14 @@
         "./skills/customer-interviews",
         "./skills/nps-survey",
         "./skills/review-mining",
-        "./skills/testimonial-request"
+        "./skills/testimonial-request",
+        "./skills/cancel-flow-stress-test",
+        "./skills/customer-panel",
+        "./skills/competitor-war-room",
+        "./skills/grill-my-startup",
+        "./skills/first-100-customers",
+        "./skills/ai-pricing-margins",
+        "./skills/ai-feature-evals"
       ]
     },
     {
@@ -139,6 +146,33 @@
         "./skills/nps-survey",
         "./skills/review-mining",
         "./skills/testimonial-request"
+      ]
+    },
+    {
+      "name": "agent-teams",
+      "source": "./",
+      "strict": false,
+      "description": "Agent teams: Send several AI agents to test, react or research, then get one answer.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "skills": [
+        "./skills/cancel-flow-stress-test",
+        "./skills/customer-panel",
+        "./skills/competitor-war-room"
+      ]
+    },
+    {
+      "name": "founders-and-ai",
+      "source": "./",
+      "strict": false,
+      "description": "Founders and AI: Test your plan, find your first customers, and price and check an AI product.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "skills": [
+        "./skills/grill-my-startup",
+        "./skills/first-100-customers",
+        "./skills/ai-pricing-margins",
+        "./skills/ai-feature-evals"
       ]
     },
     {
@@ -631,6 +665,111 @@
       ],
       "skills": [
         "./skills/testimonial-request"
+      ]
+    },
+    {
+      "name": "cancel-flow-stress-test",
+      "source": "./",
+      "strict": false,
+      "description": "Send 8 different customers through your real cancel flow, and see where it breaks.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "test cancellation flow",
+        "cancel flow qa"
+      ],
+      "skills": [
+        "./skills/cancel-flow-stress-test"
+      ]
+    },
+    {
+      "name": "customer-panel",
+      "source": "./",
+      "strict": false,
+      "description": "Test a price, email or page on 20 to 50 simulated customers before real ones see it.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "synthetic users",
+        "ai focus group"
+      ],
+      "skills": [
+        "./skills/customer-panel"
+      ]
+    },
+    {
+      "name": "competitor-war-room",
+      "source": "./",
+      "strict": false,
+      "description": "Put one agent on each competitor, and have another check every claim.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "competitor analysis",
+        "battlecard"
+      ],
+      "skills": [
+        "./skills/competitor-war-room"
+      ]
+    },
+    {
+      "name": "grill-my-startup",
+      "source": "./",
+      "strict": false,
+      "description": "Answer hard questions one at a time, and find the guess that could sink the plan.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "validate startup idea",
+        "grill me"
+      ],
+      "skills": [
+        "./skills/grill-my-startup"
+      ]
+    },
+    {
+      "name": "first-100-customers",
+      "source": "./",
+      "strict": false,
+      "description": "Find people who have the problem now, and get from customer 1 to 100.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "first customers",
+        "find early adopters"
+      ],
+      "skills": [
+        "./skills/first-100-customers"
+      ]
+    },
+    {
+      "name": "ai-pricing-margins",
+      "source": "./",
+      "strict": false,
+      "description": "See which customers cost you more in AI than they pay, and test better prices.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "ai pricing",
+        "llm cost per user"
+      ],
+      "skills": [
+        "./skills/ai-pricing-margins"
+      ]
+    },
+    {
+      "name": "ai-feature-evals",
+      "source": "./",
+      "strict": false,
+      "description": "Know if a new prompt or model made your AI feature better or worse.",
+      "license": "MIT",
+      "homepage": "https://www.lokuna.com",
+      "keywords": [
+        "llm evals",
+        "prompt testing"
+      ],
+      "skills": [
+        "./skills/ai-feature-evals"
       ]
     }
   ]

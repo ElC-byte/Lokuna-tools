@@ -1,6 +1,7 @@
 ---
 name: inactive-user-emails
 description: Writes re-engagement emails for customers whose usage has dropped or who have stopped logging in while still paying, with the trigger, one useful next step and rules for when to stay quiet. Use when someone asks for a re-engagement email, an inactive user email, "we haven't seen you in a while", usage drop alerts, or how to bring back dormant accounts before they cancel.
+compatibility: The script needs Python 3.9 or later. No packages to install.
 ---
 
 # Inactive user emails
@@ -105,6 +106,33 @@ One email per quiet period, and one follow-up at most a week later, only if some
 ## Measure
 
 Compare with a random group that got nothing: did the key action happen again within 14 days, and are they still paying after 90 days? Also count cancellations in the week after the email. Some are people who had forgotten about it. That's worth knowing, and it's fairer than hoping they don't notice.
+
+## Test the trigger on six customers
+
+The words are the easy half. A wrong trigger writes to people on holiday.
+
+| Customer | What should happen |
+| --- | --- |
+| Connection broke, didn't notice | Gets the repair email at once, not "where have you been?" |
+| Left a report half done | Gets that report, not a general question |
+| On holiday, back the same day | Gets nothing |
+| A colleague does the work now | Gets nothing. The account isn't inactive. |
+| Waiting for support to answer | Gets nothing automated |
+| Really stopped | Gets one honest question |
+
+If you can run code, put your emails, triggers and confirmed facts in a file like [assets/sample-sequence.json](assets/sample-sequence.json), adapt [assets/test-customers.json](assets/test-customers.json), and run:
+
+```
+python scripts/test_emails.py sequence.json customers.json
+```
+
+It shows who gets what on which day. It also flags placeholders nobody fills in, amounts and dates that aren't in your confirmed facts, pushy phrases and competing links. Fix the cause, not the test. Without code, walk through the table by hand.
+
+**Then have someone read it cold.** Give a fresh agent only the email, not your notes, and ask it to answer as the customer: *Is this useful to me, or to them? How do they know this about me? What would I do next?* A wrong or missing answer means the email isn't clear yet. Rewrite that sentence, and ask a new reader.
+
+**Run the trigger on last quarter before you switch it on.** Who would have got the email? Of those, how many came back within a week without it? If it's most of them, wait longer before you write. How many did cancel? Those are the ones you're trying to reach.
+
+**Look at ten of the names by hand.** If three make you say "no, not them", the rule needs another condition.
 
 ## Deliver
 

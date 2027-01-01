@@ -1,0 +1,41 @@
+{
+ "note": "An example with a made-up product. Replace the facts, the emails and the events with yours.",
+ "facts": {
+  "amount": "$49",
+  "access_ends": "March 14"
+ },
+ "per_customer": [
+  "first_name",
+  "payment_link"
+ ],
+ "max_emails": 5,
+ "max_words": 130,
+ "emails": [
+  {
+   "id": "first notice",
+   "subject": "Your Tidewell payment didn't go through",
+   "body": "Hi {{first_name}},\n\nWe couldn't take today's $49 payment for Tidewell. Your account still works, and it will until March 14.\n\nPay or use another card here:\n\n{{payment_link}}\n\nAna",
+   "after": "failed",
+   "day": 0,
+   "stop_if": [
+    "paid",
+    "cancelled",
+    "replied",
+    "disputed"
+   ]
+  },
+  {
+   "id": "last notice",
+   "subject": "Your Tidewell access ends on March 14",
+   "body": "Hi {{first_name}},\n\nYour $49 payment is still open, so your access ends on March 14. Your data stays where it is.\n\n{{payment_link}}\n\nAna",
+   "after": "failed",
+   "day": 12,
+   "stop_if": [
+    "paid",
+    "cancelled",
+    "replied",
+    "disputed"
+   ]
+  }
+ ]
+}

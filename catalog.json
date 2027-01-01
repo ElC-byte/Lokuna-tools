@@ -12,14 +12,14 @@
     "get": [
      "A sequence tied to your retries and grace period",
      "Wording for each decline reason",
-     "Stop rules, so nobody who paid gets chased"
+     "A test on 6 customers, so nobody who paid gets chased"
     ],
     "keywords": [
      "dunning email",
      "payment declined email"
     ],
     "description": "Writes failed payment emails and full dunning email sequences for subscription businesses, matched to the decline reason, the retry schedule and the date access ends. Use when someone asks for a failed payment email, payment declined email, dunning email, card declined message, past due notice, payment recovery sequence, or a text message about a failed renewal, even if they only say \"customers' cards keep failing\".",
-    "words": 932,
+    "words": 1222,
     "outline": [
      "Before you start",
      "Match the message to the reason",
@@ -28,13 +28,17 @@
      "Stop rules",
      "Common mistakes",
      "Is it marketing?",
+     "Send it to six customers on paper first",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "> **Subject:** Your Tidewell payment didn't go through\n>\n> Hi Sam,\n>\n> We couldn't take today's $49 payment for Tidewell. Your bank didn't tell us why.\n>\n> Your account is still working, and it will until March 14. You can pay or use another card here:\n>\n> {{payment_link}}\n>\n> If something looks wrong, reply and I'll look into it.\n>\n> Ana",
     "files": [
      "SKILL.md",
-     "references/sequence.md"
+     "assets/sample-sequence.json",
+     "assets/test-customers.json",
+     "references/sequence.md",
+     "scripts/test_emails.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/failed-payment-emails/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/failed-payment-emails.zip"
@@ -47,7 +51,7 @@
     "get": [
      "Where each setting is and what to change it to",
      "The webhook and access mistakes to look for",
-     "A test plan for a Stripe sandbox"
+     "10 sandbox tests, with what should happen in each"
     ],
     "keywords": [
      "smart retries",
@@ -55,7 +59,7 @@
      "involuntary churn"
     ],
     "description": "Sets up or audits failed payment recovery in Stripe Billing, covering Smart Retries, custom retry schedules, customer emails, the customer portal, webhooks and what happens when every retry fails. Use when someone asks about Stripe dunning, Smart Retries settings, past_due or unpaid subscriptions, invoice.payment_failed webhooks, grace periods, or how to reduce involuntary churn on Stripe.",
-    "words": 951,
+    "words": 1143,
     "outline": [
      "Ground rules",
      "1. Record the current setup",
@@ -64,12 +68,15 @@
      "4. Set the emails",
      "5. Handle the events",
      "6. Test it",
+     "Know the right answer before you test",
+     "Trace three real failures",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "| Area | What to find out |\n| --- | --- |\n| Retries | Smart Retries or a custom schedule? How many tries, over how long? |\n| After the last retry | Is the subscription cancelled, marked unpaid, or left past due? |\n| Emails | Which Stripe customer emails are on? Is another tool sending too? |\n| Payment page | Where does the link go? Can someone pay without signing in? |\n| Access in the app | What does the product do on `past_due`, `unpaid` and `canceled`? |\n| Ownership | Who sees a failed payment for a large account? |",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "references/tests.md"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/stripe-dunning-setup/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/stripe-dunning-setup.zip"
@@ -81,7 +88,7 @@
     "try": "This charge failed with do_not_honor. What should I do, and what do I tell the customer?",
     "get": [
      "63 Stripe and bank codes",
-     "Which ones are worth retrying",
+     "A script that sorts a whole export by what to do",
      "A message for the customer that doesn't embarrass anyone"
     ],
     "keywords": [
@@ -90,13 +97,14 @@
      "code 51"
     ],
     "description": "Explains Stripe and bank decline codes such as do_not_honor, generic_decline, insufficient_funds, card_declined, code 05 and code 51, and says whether to retry, what to do next and what to tell the customer. Use when someone pastes a decline code or a list of failed charges, asks why a card was declined, or wants to know which failed payments are worth retrying.",
-    "words": 635,
+    "words": 848,
     "outline": [
      "Workflow",
      "The four groups",
      "Retry rules",
      "Talking to the customer",
      "Answer format",
+     "A whole export",
      "When it's more than one customer",
      "Limits",
      "Related skills"
@@ -104,7 +112,9 @@
     "excerpt": "> **`do_not_honor` (network code 05)**\n> **Means:** the bank refused and gave no reason.\n> **Retry?** Once or twice through your normal schedule. After that, no.\n> **Do next:** ask the customer to call their bank or use another card.\n> **Tell the customer:** \"Your bank didn't approve the payment and didn't say why. You can use another card here, or ask your bank to allow it: [link]\"",
     "files": [
      "SKILL.md",
-     "references/codes.md"
+     "assets/sample-charges.csv",
+     "references/codes.md",
+     "scripts/triage.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/stripe-decline-codes/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/stripe-decline-codes.zip"
@@ -117,7 +127,7 @@
     "get": [
      "A rule for who really needs an email",
      "Messages for email, the app and yearly plans",
-     "A schedule counted back from the charge"
+     "A test on 5 customers before you switch it on"
     ],
     "keywords": [
      "card expiring",
@@ -125,7 +135,7 @@
      "pre-dunning"
     ],
     "description": "Writes and schedules card expiring emails and in-app notices that get customers to update a card before the next renewal fails, including backup payment methods and annual renewals. Use when someone asks for a card expiration reminder, \"update your payment method\" email, pre-dunning messages, or a way to prevent failed payments before they happen.",
-    "words": 697,
+    "words": 1006,
     "outline": [
      "First, who actually needs a message?",
      "Ask for",
@@ -133,12 +143,16 @@
      "Messages",
      "Rules for the text",
      "Measure it",
+     "Try it on five customers before you switch it on",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "> **Subject:** Your card for {{product}} expires before your next payment\n>\n> Hi {{first_name}},\n>\n> The {{brand}} card ending in {{last4}} expires in {{expiry_month}}, and your next {{product}} payment of {{amount}} is on {{renewal_date}}.\n>\n> You can add the new card here:\n>\n> {{update_link}}\n>\n> If your bank has already sent the new details to us, you can ignore this.\n>\n> {{sender}}",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "assets/sample-sequence.json",
+     "assets/test-customers.json",
+     "scripts/test_emails.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/card-expiry-emails/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/card-expiry-emails.zip"
@@ -151,7 +165,7 @@
     "get": [
      "Five stages, from before the due date to the final notice",
      "Replies to the usual delays",
-     "No threats you can't back up"
+     "A test for customers who pay, promise or push back"
     ],
     "keywords": [
      "payment reminder email",
@@ -159,19 +173,23 @@
      "collections"
     ],
     "description": "Writes invoice reminder and overdue payment emails for business customers, from a friendly note before the due date to a final notice, plus replies to common delays such as missing purchase orders. Use when someone asks for a payment reminder email, overdue invoice email, unpaid invoice follow-up, accounts receivable or collections email, late payment letter, or help getting a client to pay.",
-    "words": 800,
+    "words": 1119,
     "outline": [
      "Ask for",
      "Choose the stage",
      "Write it",
      "When they reply",
      "Limits",
+     "Run the whole chase against six customers",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "> Hi {{first_name}},\n>\n> Invoice {{number}} for {{amount}} is due on {{due_date}}. I've attached it again.\n>\n> Do you need anything from us to process it, like a purchase order number or a supplier form?\n>\n> {{sender}}",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "assets/sample-sequence.json",
+     "assets/test-customers.json",
+     "scripts/test_emails.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/overdue-invoice-emails/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/overdue-invoice-emails.zip"
@@ -184,7 +202,7 @@
     "get": [
      "A script that does the math from your export",
      "Recovery rate and time to recover, by decline reason",
-     "A ranked list of who to contact"
+     "What each fix could win back at most, and who to contact"
     ],
     "keywords": [
      "recovery rate",
@@ -192,7 +210,7 @@
      "dunning report"
     ],
     "description": "Analyzes a CSV of invoices or charges, such as a Stripe export, and reports recovery rate, time to recover, decline reasons, money still open and which customers to contact first. Use when someone shares failed payment data or asks about involuntary churn, recovery rate, dunning performance, how much revenue failed payments cost, or whether a dunning change worked.",
-    "words": 757,
+    "words": 1049,
     "outline": [
      "Before you start",
      "1. Understand the file",
@@ -200,6 +218,8 @@
      "3. Look for the reason",
      "4. List who to contact",
      "Report",
+     "Check it before you act on it",
+     "Find what each part is worth",
      "Did a change work?",
      "Related skills"
     ],
@@ -228,7 +248,7 @@
     "get": [
      "Every screen, with the exact text",
      "One option matched to each reason",
-     "Checks for dark patterns"
+     "A spec for billing, access and emails, with 12 checks"
     ],
     "keywords": [
      "cancellation flow",
@@ -236,19 +256,22 @@
      "voluntary churn"
     ],
     "description": "Designs or reviews a subscription cancel flow screen by screen, including the exit question, one matched offer, confirmation and the exact text for each screen, without dark patterns. Use when someone wants to build, redesign or critique a cancellation flow, cancellation page, offboarding flow or unsubscribe page, reduce voluntary churn, or shares screenshots of their cancel screens.",
-    "words": 924,
+    "words": 1169,
     "outline": [
      "Ask for",
      "The structure",
      "Text rules",
      "Reviewing an existing flow",
      "Measure",
+     "Write down what the system does, not only what the screen says",
+     "Try the design before anyone builds it",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "> **What's the main reason you're leaving?**\n> This helps us improve. You can skip it.\n>\n> ○ It costs too much\n> ○ I'm not using it enough\n> ○ It's missing something I need\n> ○ It's not working properly\n> ○ I'm switching to another product\n> ○ I only needed it for a while\n> ○ Something else\n>\n> [Continue]  [Skip]",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "references/spec.md"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/cancel-flow-design/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/cancel-flow-design.zip"
@@ -261,14 +284,14 @@
     "get": [
      "A main question and options",
      "A follow-up for each answer",
-     "How to record the answers"
+     "A test of the options on 30 real answers"
     ],
     "keywords": [
      "cancellation survey",
      "churn survey"
     ],
     "description": "Writes cancellation survey and exit survey questions that give answers a team can act on, with answer options, follow-ups for each reason and a coding scheme. Use when someone asks for exit survey questions, cancellation reasons, a churn survey, offboarding questions, or how to find out why customers cancel.",
-    "words": 605,
+    "words": 848,
     "outline": [
      "Start with the decision",
      "The main question",
@@ -277,6 +300,7 @@
      "Where to ask",
      "What not to ask",
      "Record it well",
+     "Try the options on real answers",
      "Deliver",
      "Related skills"
     ],
@@ -293,7 +317,7 @@
     "line": "Choose the right offer for someone who's leaving, and check that it's worth it.",
     "try": "Should we give 50% off for 3 months to everyone who clicks cancel? We charge $40 a month at an 85% margin.",
     "get": [
-     "The math, including people who'd have stayed anyway",
+     "A script that shows when an offer pays for itself",
      "An offer for each reason",
      "Rules, text and billing settings"
     ],
@@ -303,7 +327,7 @@
      "cancellation discount"
     ],
     "description": "Chooses and writes save offers for customers who are cancelling, such as a pause, smaller plan, discount, extension or extra help, with the math, the rules and a test plan. Use when someone asks about retention offers, a cancellation discount, a pause subscription option, a downgrade offer, \"how do we stop customers from cancelling\", or whether a discount is worth it.",
-    "words": 827,
+    "words": 1087,
     "outline": [
      "Ask for",
      "Match the reason",
@@ -312,12 +336,16 @@
      "Write it",
      "Set it up in billing",
      "Measure",
+     "Let the script do the sums",
+     "Try to abuse it",
+     "Judge the test",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "| Reason | First choice | Why |\n| --- | --- | --- |\n| Budget is tight | Smaller plan | Lower price, less product. It teaches nobody to threaten to leave. |\n| Not using it now | Pause | They keep their setup, and you keep the relationship |\n| Never got it working | Help from a person | A cheaper product that doesn't work still doesn't work |\n| A bug or outage | A fix and a fair credit | Repair first, credit second |\n| Missing feature | The truth, and a message if it ships | A discount doesn't add the feature |\n| Better price elsewhere | A yearly price, or let them go | Matching prices for everyone who asks lowers your price |\n| Business closed or changed | Nothing | Respect it. Make leaving easy. |",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "scripts/offer_math.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/save-offers/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/save-offers.zip"
@@ -329,7 +357,7 @@
     "try": "A customer wrote \"please cancel, the export never works\". Draft the reply.",
     "get": [
      "A clear confirmation",
-     "Replies to people who ask to cancel",
+     "A test on 5 people who are leaving",
      "A founder's question people answer"
     ],
     "keywords": [
@@ -337,7 +365,7 @@
      "offboarding email"
     ],
     "description": "Writes subscription cancellation emails, including the cancellation confirmation, a founder's feedback request, replies to customers who ask to cancel, and end-of-access notices. Use when someone needs a cancellation confirmation email, a response to a cancellation request, an offboarding email, or a \"sorry to see you go\" message that doesn't sound like one.",
-    "words": 654,
+    "words": 957,
     "outline": [
      "Ask for",
      "Choose the message",
@@ -347,12 +375,16 @@
      "Before access ends",
      "Tone",
      "Legal notes to pass on",
+     "Check it with five people who are leaving",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "> **Subject:** Your {{product}} plan is cancelled\n>\n> Hi {{first_name}},\n>\n> Your {{plan}} plan is cancelled. You won't be charged again.\n>\n> You can use {{product}} until {{access_end_date}}. After that, {{data_statement}}.\n>\n> You can export your data here: {{export_link}}\n>\n> If this wasn't you, reply to this email.\n>\n> {{sender}}",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "assets/sample-sequence.json",
+     "assets/test-customers.json",
+     "scripts/test_emails.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/cancellation-emails/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/cancellation-emails.zip"
@@ -365,14 +397,14 @@
     "get": [
      "Who to contact and who to leave alone",
      "A message for each reason people left",
-     "Consent and stop rules"
+     "A test of who must not get it"
     ],
     "keywords": [
      "we miss you email",
      "reactivation"
     ],
     "description": "Writes win-back emails and a win-back campaign for customers who cancelled, matched to why they left and what has changed since, with timing, consent and stop rules. Use when someone asks for a win-back email, a \"we miss you\" email, reactivation of churned customers, a returning customer offer, or a campaign to former subscribers.",
-    "words": 697,
+    "words": 981,
     "outline": [
      "Start with the reason to come back",
      "Check who can be contacted",
@@ -380,12 +412,16 @@
      "Write it",
      "Text rules",
      "Measure",
+     "Walk six former customers through it",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "> **Subject:** {{product}} now does {{feature}}\n>\n> Hi {{first_name}},\n>\n> When you left {{product}} in {{month}}, you told us you needed {{feature}}. It's live now.\n>\n> {{one_sentence_on_how_it_works}}\n>\n> Your account is still here, with your {{saved_item}}. You can look around before paying for anything:\n>\n> {{link}}\n>\n> {{sender}}\n>\n> {{unsubscribe}}",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "assets/sample-sequence.json",
+     "assets/test-customers.json",
+     "scripts/test_emails.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/win-back-emails/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/win-back-emails.zip"
@@ -397,7 +433,7 @@
     "try": "We sell to people in California and the UK. They sign up online but have to email us to cancel. What do we need to fix?",
     "get": [
      "Checks for the US, UK, EU and Canada, with sources",
-     "Gaps ranked by urgency",
+     "Gaps ranked, then challenged by a second reader",
      "Questions for your lawyer"
     ],
     "keywords": [
@@ -407,13 +443,14 @@
      "dark patterns"
     ],
     "description": "Checks a subscription sign-up, renewal and cancellation experience against current auto-renewal and cancellation rules in the US, UK, EU and Canada, and lists the gaps to fix. Use when someone asks about click-to-cancel, auto-renewal law, ROSCA, the California automatic renewal law, the UK DMCC subscription rules, the EU withdrawal button, or whether their cancel flow is legal or a dark pattern.",
-    "words": 625,
+    "words": 866,
     "outline": [
      "Before you start",
      "Check the law is current",
      "The checks",
      "Dark patterns to flag",
      "Rate each gap",
+     "Work so that someone else can check it",
      "Report",
      "Related skills"
     ],
@@ -441,7 +478,7 @@
     "get": [
      "A script that does the math",
      "Churn by plan, tenure or segment",
-     "What to check next"
+     "5 checks before you trust the number"
     ],
     "keywords": [
      "churn rate",
@@ -449,11 +486,13 @@
      "NRR"
     ],
     "description": "Analyzes a SaaS customer or subscription export (CSV or spreadsheet) and reports customer churn, revenue churn, GRR and NRR with the exact period, cohort and denominator behind each number, then breaks churn down by plan, tenure or segment. Use when someone shares subscription data and asks about churn rate, retention, why customers leave, which segment churns most, or what to look into next.",
-    "words": 605,
+    "words": 885,
     "outline": [
      "Before you start",
      "Workflow",
      "Report format",
+     "Check it before you share it",
+     "From a number to a decision",
      "When information is missing",
      "Limits",
      "Related skills"
@@ -476,7 +515,7 @@
     "try": "Here are 80 answers from our cancel survey. What are people really telling us?",
     "get": [
      "Themes with exact quotes and counts",
-     "A script that checks every quote",
+     "A second reader, and a script that compares both",
      "Rare but serious issues, listed separately"
     ],
     "keywords": [
@@ -484,17 +523,22 @@
      "survey analysis"
     ],
     "description": "Reads cancellation reasons, exit survey answers, reviews or support messages and groups them into themes with exact quotes, honest counts and the problem behind each one. Use when someone pastes or uploads churn feedback, asks why customers are leaving, wants to analyze open-ended survey responses or customer feedback, or needs themes from exit interviews.",
-    "words": 697,
+    "words": 946,
     "outline": [
      "Before you start",
      "Workflow",
      "Report",
+     "Have a second reader sort them",
+     "From themes to a decision",
      "Be careful with",
      "Related skills"
     ],
     "excerpt": "| They wrote | Weak theme | Better theme |\n| --- | --- | --- |\n| \"Too expensive for what we use\" | Price | Pays for more than they use |\n| \"Cheaper to do it in Excel\" | Price | Doesn't save enough time to justify it |\n| \"Couldn't get it to sync\" | Bugs | Import setup fails |\n| \"Went with X, it has SSO\" | Competitor | Needs single sign-on |",
     "files": [
      "SKILL.md",
+     "assets/sample-answers.csv",
+     "assets/sample-second-reader.json",
+     "assets/sample-themes.json",
      "scripts/check_themes.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/cancellation-reason-analysis/SKILL.md",
@@ -507,7 +551,7 @@
     "try": "Are customers who joined this summer staying longer than last year's?",
     "get": [
      "A cohort table from your customer list",
-     "A fair comparison between groups",
+     "Checks that a change is real and not luck",
      "Where people drop off"
     ],
     "keywords": [
@@ -515,7 +559,7 @@
      "retention curve"
     ],
     "description": "Builds a customer or revenue retention cohort table from a CSV of start and cancel dates, explains the retention curve and compares signup groups fairly. Use when someone asks for a cohort analysis, retention curve, retention table, survival by signup month, \"are newer customers staying longer\", or how long customers stay.",
-    "words": 730,
+    "words": 1019,
     "outline": [
      "What you need",
      "Calculate",
@@ -523,12 +567,15 @@
      "Compare two groups fairly",
      "Revenue cohorts",
      "Report",
+     "Check it before you share it",
+     "Say whether the change is real",
      "Don't",
      "Related skills"
     ],
     "excerpt": "| Decision | Options |\n| --- | --- |\n| Start date | First payment (usual) or signup. Mixing trials with paying customers makes early retention look poor. |\n| End date | When access or payment ended, not when they clicked cancel. If the file only has the click, say so. |\n| People who came back | One customer with a gap, or a new customer. Pick one and apply it to everyone. |\n| Plans | Monthly and annual customers in separate tables. An annual customer can't leave in month 3, so mixing them hides everything. |",
     "files": [
      "SKILL.md",
+     "assets/sample-customers.csv",
      "scripts/cohorts.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/cohort-retention-analysis/SKILL.md",
@@ -542,7 +589,7 @@
     "get": [
      "New, expansion, contraction and churned revenue",
      "GRR and NRR for each month",
-     "The customers behind the change"
+     "The hard questions an investor would ask"
     ],
     "keywords": [
      "MRR waterfall",
@@ -550,19 +597,22 @@
      "board report"
     ],
     "description": "Calculates MRR movements from a monthly customer revenue CSV, splitting change into new, expansion, contraction, churned and returning revenue, with gross and net revenue retention for each month. Use when someone asks for an MRR waterfall or MRR bridge, NRR, GRR, expansion or contraction revenue, \"why did MRR drop\", or numbers for a board or investor update.",
-    "words": 557,
+    "words": 833,
     "outline": [
      "Definitions",
      "What counts as MRR",
      "Calculate",
      "Explain it",
      "Report",
+     "Check it before it goes to the board",
+     "Go one level deeper",
      "For investors or a board",
      "Related skills"
     ],
     "excerpt": "| Movement | Last month | This month |\n| --- | --- | --- |\n| New | 0, and never paid before | Above 0 |\n| Returning | 0, but paid before | Above 0 |\n| Expansion | Above 0 | Higher |\n| Contraction | Above 0 | Lower, still above 0 |\n| Churned | Above 0 | 0 |",
     "files": [
      "SKILL.md",
+     "assets/sample-mrr.csv",
      "scripts/mrr_movement.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/mrr-movement/SKILL.md",
@@ -576,20 +626,23 @@
     "get": [
      "A script that tests each signal",
      "A simple score you can explain",
-     "What to do at each level"
+     "A quiet 4-week trial before you rely on it"
     ],
     "keywords": [
      "churn prediction",
      "at-risk customers"
     ],
     "description": "Builds a customer health score or churn risk list from signals a SaaS company already has, tests each signal against customers who really left, and says what to do at each level. Use when someone asks for a health score, churn prediction, at-risk customers, early warning signs of churn, or a customer success playbook.",
-    "words": 706,
+    "words": 1019,
     "outline": [
      "Start simple",
      "Choose signals",
      "Test each signal",
      "Build the score",
      "Decide what happens",
+     "Try it on the sample first",
+     "Look for the ways it can fool you",
+     "Run it quietly first",
      "Keep it honest",
      "Deliver",
      "Related skills"
@@ -597,6 +650,7 @@
     "excerpt": "| Situation | Build this |\n| --- | --- |\n| Fewer than about 50 customers | No score. A list a person reviews each month. |\n| Under about 30 customers lost | Two or three clear warning rules. There isn't enough history for weights. |\n| More history | A tested score with three to six signals |",
     "files": [
      "SKILL.md",
+     "assets/sample-snapshot.csv",
      "scripts/signal_check.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/customer-health-score/SKILL.md",
@@ -608,7 +662,7 @@
     "line": "Find the early action that marks customers who stay.",
     "try": "80 of 100 customers who connected their data stayed. Only 40 of the 200 who didn't are still here. Is that our activation metric?",
     "get": [
-     "A comparison table for each candidate",
+     "A script that compares every early action",
      "A definition your team can use",
      "The first experiment to run"
     ],
@@ -618,7 +672,7 @@
      "activation rate"
     ],
     "description": "Finds a SaaS product's activation metric, the early action that separates customers who stay from those who leave, and defines how to measure and improve it. Use when someone asks about activation rate, the aha moment, time to value, onboarding metrics, why trials don't convert, or which early behavior predicts retention.",
-    "words": 676,
+    "words": 947,
     "outline": [
      "What you're looking for",
      "1. List candidates",
@@ -626,12 +680,17 @@
      "3. Test the idea",
      "4. Define it",
      "5. Improve it",
+     "Let the script compare",
+     "Try to prove it wrong",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "| | Still customers after 90 days | Left | Stay rate |\n| --- | --- | --- | --- |\n| Did it in the first 7 days | A | B | A ÷ (A + B) |\n| Didn't | C | D | C ÷ (C + D) |",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "assets/sample-customers.csv",
+     "assets/sample-events.csv",
+     "scripts/activation.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/activation-metric/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/activation-metric.zip"
@@ -651,7 +710,7 @@
     "try": "Write onboarding emails for our invoicing app. The first result is sending an invoice.",
     "get": [
      "Emails that react to what each person did",
-     "Triggers, waits and stop rules",
+     "A test on 6 new users, from fast to stuck",
      "Text you can paste"
     ],
     "keywords": [
@@ -659,7 +718,7 @@
      "drip campaign"
     ],
     "description": "Plans and writes a SaaS onboarding or welcome email sequence that reacts to what each new user has done and leads them to their first real result. Use when someone asks for onboarding emails, a welcome email, a welcome series, new user emails, a drip campaign for signups, or help getting new users to set up and use a product.",
-    "words": 724,
+    "words": 1049,
     "outline": [
      "Ask for",
      "Plan by step, not by day",
@@ -667,12 +726,16 @@
      "Text rules",
      "Consent",
      "Measure",
+     "Walk six new users through it",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "> **Subject:** Start here: connect your calendar\n>\n> Hi {{first_name}},\n>\n> Thanks for signing up for Tidewell. The first thing to do is connect your calendar. It takes about two minutes, and you'll see your open slots right away.\n>\n> {{link}}\n>\n> Stuck on something? Reply. I read these.\n>\n> Ana",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "assets/sample-sequence.json",
+     "assets/test-customers.json",
+     "scripts/test_emails.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/onboarding-emails/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/onboarding-emails.zip"
@@ -685,14 +748,14 @@
     "get": [
      "Different emails for active, stuck and absent users",
      "A clear notice before any charge",
-     "Timing for any trial length"
+     "A test on 6 trials, so nobody who paid is chased"
     ],
     "keywords": [
      "trial ending email",
      "free trial to paid"
     ],
     "description": "Writes free trial emails that help people decide to pay, including the trial ending reminder, the trial expired email, an extension offer and upgrade emails based on what each person used. Use when someone asks for trial ending emails, trial expiration reminders, free trial to paid conversion, an upgrade email, or a trial nurture sequence.",
-    "words": 722,
+    "words": 1032,
     "outline": [
      "Find out",
      "Split people by what they did",
@@ -700,12 +763,16 @@
      "Emails",
      "Text rules",
      "Measure",
+     "Walk six trials through it",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "> **Subject:** Your {{product}} trial ends on {{date}}\n>\n> Hi {{first_name}},\n>\n> Your trial ends on {{date}}. We'll then charge {{amount}} to your card ending in {{last4}}, and every {{month_or_year}} after that.\n>\n> If you want to stay, there's nothing to do. If not, cancel before {{date}} and you won't be charged:\n>\n> {{cancel_link}}\n>\n> {{sender}}",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "assets/sample-sequence.json",
+     "assets/test-customers.json",
+     "scripts/test_emails.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/trial-conversion-emails/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/trial-conversion-emails.zip"
@@ -718,14 +785,14 @@
     "get": [
      "What \"inactive\" means for your product",
      "Emails that lead with something useful",
-     "When to stay quiet"
+     "A test of the trigger, so you don't write to people on holiday"
     ],
     "keywords": [
      "re-engagement email",
      "usage drop"
     ],
     "description": "Writes re-engagement emails for customers whose usage has dropped or who have stopped logging in while still paying, with the trigger, one useful next step and rules for when to stay quiet. Use when someone asks for a re-engagement email, an inactive user email, \"we haven't seen you in a while\", usage drop alerts, or how to bring back dormant accounts before they cancel.",
-    "words": 706,
+    "words": 1017,
     "outline": [
      "Define inactive properly",
      "Decide whether to write",
@@ -733,12 +800,16 @@
      "Text rules",
      "Limits",
      "Measure",
+     "Test the trigger on six customers",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "> **Subject:** Your Shopify connection stopped on Tuesday\n>\n> Hi {{first_name}},\n>\n> Tidewell hasn't received orders from Shopify since Tuesday, so your reports are out of date. Usually it needs to be connected again.\n>\n> It takes about a minute: {{link}}\n>\n> Orders from the missing days will come in once it's back.\n>\n> {{sender}}",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "assets/sample-sequence.json",
+     "assets/test-customers.json",
+     "scripts/test_emails.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/inactive-user-emails/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/inactive-user-emails.zip"
@@ -751,14 +822,14 @@
     "get": [
      "Notices for automatic renewals",
      "A schedule for contract renewals",
-     "Replies to pushback"
+     "A test on 5 renewals, including failed cards"
     ],
     "keywords": [
      "annual renewal",
      "auto-renewal notice"
     ],
     "description": "Writes subscription and contract renewal reminder emails, from an automatic yearly renewal notice to a business renewal conversation, with dates, price changes, value recap and an easy way to change or cancel. Use when someone asks for a renewal reminder, annual renewal email, auto-renewal notice, contract renewal email, or how to prevent surprise renewals and refund requests.",
-    "words": 674,
+    "words": 952,
     "outline": [
      "Ask for",
      "Which kind?",
@@ -767,12 +838,16 @@
      "Contract renewal",
      "Handle the replies",
      "Measure",
+     "Walk five renewals through it",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "> **Subject:** Your {{product}} plan renews on {{date}} for {{amount}}\n>\n> Hi {{first_name}},\n>\n> Your yearly {{plan}} plan renews on {{date}}. We'll charge {{amount}} to the card ending in {{last4}}.\n>\n> Want to keep it? There's nothing to do.\n>\n> Want to change plans, switch cards or cancel? You can do it here until {{last_day}}:\n>\n> {{manage_link}}\n>\n> {{sender}}",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "assets/sample-sequence.json",
+     "assets/test-customers.json",
+     "scripts/test_emails.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/renewal-reminder-emails/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/renewal-reminder-emails.zip"
@@ -784,7 +859,7 @@
     "try": "Review this email to a customer who cancelled last week, and tell me what you'd change.",
     "get": [
      "One skill for failed payments, cancelling, win-back and trials",
-     "Questions when a fact is missing",
+     "A test of the order on 4 customers",
      "Two subject lines for each email"
     ],
     "keywords": [
@@ -792,18 +867,21 @@
      "churn emails"
     ],
     "description": "Writes and reviews customer retention messages for subscription businesses, including failed payment, cancellation, win-back, trial and falling usage emails, using only facts the user provides. Use when someone asks to write, improve or plan a dunning email, cancel-flow text, save offer, win-back email, trial or activation email, or a message to a customer who may leave.",
-    "words": 591,
+    "words": 823,
     "outline": [
      "1. Find the situation",
      "2. Check the facts",
      "3. Write",
      "4. Check before you answer",
      "5. Answer in this shape",
+     "For a sequence, test it on four customers",
      "Related skills"
     ],
     "excerpt": "| Situation | Read |\n| --- | --- |\n| A payment failed | [references/failed-payment.md](references/failed-payment.md) |\n| The customer is cancelling, or just did | [references/cancel-save.md](references/cancel-save.md) |\n| They left some time ago | [references/win-back.md](references/win-back.md) |\n| Trial, onboarding or falling usage | [references/trial-activation.md](references/trial-activation.md) |",
     "files": [
      "SKILL.md",
+     "assets/sample-sequence.json",
+     "assets/test-customers.json",
      "references/cancel-save.md",
      "references/compliance.md",
      "references/examples.md",
@@ -812,7 +890,8 @@
      "references/subject-lines.md",
      "references/test-prompts.md",
      "references/trial-activation.md",
-     "references/win-back.md"
+     "references/win-back.md",
+     "scripts/test_emails.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/retention-copywriter/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/retention-copywriter.zip"
@@ -833,14 +912,14 @@
     "get": [
      "An email, a formal letter and a reminder",
      "Replies to complaints",
-     "A rollout plan"
+     "A script that shows who is hit hardest"
     ],
     "keywords": [
      "price increase letter",
      "new pricing"
     ],
     "description": "Plans and writes price increase announcements for existing customers, as an email or formal letter, with the reason, timing, choices, replies to complaints and a rollout plan. Use when someone asks for a price increase email, price increase letter, a new pricing announcement, grandfathering old customers, or how to raise prices without losing customers.",
-    "words": 732,
+    "words": 1058,
     "outline": [
      "Ask for",
      "Before writing, check the plan",
@@ -851,12 +930,18 @@
      "Replies",
      "Roll it out",
      "Measure",
+     "Work out who gets hit, then test the plan",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "> **Subject:** Your Tidewell price changes on April 1\n>\n> Hi {{first_name}},\n>\n> From April 1, your Pro plan will cost $59 a month instead of $49.\n>\n> We're raising it because {{true_reason}}. It's our first change since {{year}}.\n>\n> Here's what you can do:\n>\n> - **Stay on Pro.** Nothing to do. The first payment at the new price is on {{date}}.\n> - **Pay yearly by March 31** and keep today's price for a year: {{link}}\n> - **Move to Starter** for $19 a month: {{link}}\n> - **Cancel** any time before {{date}}: {{link}}\n>\n> If this causes a problem, reply and tell me. I'll read it.\n>\n> {{sender}}, founder",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "assets/sample-customers.csv",
+     "assets/sample-sequence.json",
+     "assets/test-customers.json",
+     "scripts/price_impact.py",
+     "scripts/test_emails.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/price-increase-emails/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/price-increase-emails.zip"
@@ -868,7 +953,7 @@
     "try": "Review our pricing page and tell me what to fix first.",
     "get": [
      "Problems in order, with new text",
-     "Checks for hidden costs",
+     "5 buyers who try to work out their bill",
      "Plan names and questions"
     ],
     "keywords": [
@@ -876,7 +961,7 @@
      "plan names"
     ],
     "description": "Reviews a SaaS pricing page for clarity, plan structure, missing information and honesty, then rewrites the plan names, feature lists, buttons and questions. Use when someone shares a pricing page or screenshot, or asks for pricing page feedback, a pricing table, plan names, feature comparison text, pricing page copy, or why visitors don't choose a plan.",
-    "words": 714,
+    "words": 967,
     "outline": [
      "Get the page",
      "Read it as a buyer",
@@ -884,12 +969,14 @@
      "Honesty checks",
      "Rewrite",
      "Prices and plans",
+     "Send five buyers to the page",
      "Report",
      "Related skills"
     ],
     "excerpt": "| Area | Look for |\n| --- | --- |\n| **Total price** | Per user or per account? Monthly price shown for a yearly payment? Taxes, setup fees, minimum seats? |\n| **What's counted** | Is the unit defined, such as \"contact\", \"event\" or \"active user\"? What happens above the limit? |\n| **Choosing** | Does each plan say who it's for? Is one clearly the usual choice? |\n| **Differences** | Can you see what changes between two plans without reading forty rows? |\n| **Feature words** | Results in customer language, or internal names? |\n| **Risk** | Trial length, whether a card is needed, how to cancel, refunds |\n| **Buttons** | Do they say what happens next? |\n| **Contact us** | Is there any hint of the price, or who it's for? |\n| **Proof** | Is it specific, real and close to the decision? |\n| **Phone** | Can you compare plans without scrolling sideways? |\n| **Access** | Contrast, text size, and tables that work with a screen reader |",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "references/buyers.md"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/pricing-page-review/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/pricing-page-review.zip"
@@ -900,7 +987,7 @@
     "line": "Invite the right monthly customers to pay yearly, with clear math.",
     "try": "We charge $80 a month and want to offer 2 months free for paying yearly. Write the email.",
     "get": [
-     "The real cost of the discount",
+     "A script for the real cost of the discount",
      "Who to ask, and when",
      "Email and billing page text"
     ],
@@ -909,7 +996,7 @@
      "yearly discount"
     ],
     "description": "Writes emails and in-app messages that invite monthly customers to switch to yearly billing, works out the discount and cash effect, and picks who to ask and when. Use when someone asks about an annual plan upgrade email, monthly to annual conversion, a yearly discount, prepay offers, or improving cash flow with annual billing.",
-    "words": 750,
+    "words": 1073,
     "outline": [
      "Is it a good idea?",
      "Who and when",
@@ -917,12 +1004,17 @@
      "Text rules",
      "Billing details to confirm",
      "Measure",
+     "Do the maths and test the list",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "> **Subject:** Pay yearly and save $100 on {{product}}\n>\n> Hi {{first_name}},\n>\n> You've used {{product}} since {{month}}, so here's a way to pay less for it.\n>\n> If you switch to yearly billing, you pay $500 once instead of $50 a month. That saves you $100 over the year.\n>\n> Switch here: {{link}}\n>\n> It renews every year on the same date, and we'll remind you 30 days before. {{refund_sentence}} If you'd rather stay monthly, nothing changes.\n>\n> {{sender}}",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "assets/sample-sequence.json",
+     "assets/test-customers.json",
+     "scripts/annual_plan.py",
+     "scripts/test_emails.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/annual-plan-emails/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/annual-plan-emails.zip"
@@ -935,14 +1027,14 @@
     "get": [
      "Whether to fight or accept",
      "The evidence each reason needs",
-     "A one-page letter"
+     "A one-page letter, read by a pretend bank reviewer"
     ],
     "keywords": [
      "dispute rebuttal letter",
      "Stripe dispute"
     ],
     "description": "Writes a chargeback response or dispute rebuttal letter for a software or subscription business, matched to the dispute reason, with an evidence checklist and an honest view on whether to fight or accept. Use when someone gets a Stripe dispute or chargeback, asks for a chargeback rebuttal letter, dispute evidence, a representment letter, or how to respond to \"fraudulent\", \"subscription canceled\" or \"product not received\" disputes.",
-    "words": 797,
+    "words": 1048,
     "outline": [
      "First",
      "Fight or accept?",
@@ -950,6 +1042,8 @@
      "Write the response",
      "Rules",
      "Prevent the next one",
+     "Build the evidence before the letter",
+     "Have it read by the bank",
      "Deliver",
      "Related skills"
     ],
@@ -967,7 +1061,7 @@
     "try": "A customer's yearly plan renewed yesterday for $480. They forgot about it and want a refund.",
     "get": [
      "A fair answer for each situation",
-     "Replies for yes, partly and no",
+     "A rule tested on 12 different requests",
      "A refund policy"
     ],
     "keywords": [
@@ -975,7 +1069,7 @@
      "refund email"
     ],
     "description": "Decides and writes replies to refund requests, and drafts a clear refund policy for a subscription business, covering forgotten renewals, unused time, bugs, accidental purchases and requests outside the policy. Use when someone gets a refund request, asks how to say yes or no to a refund, wants a refund email template, or needs a SaaS refund policy.",
-    "words": 730,
+    "words": 1022,
     "outline": [
      "Find out",
      "Decide",
@@ -984,6 +1078,7 @@
      "Say no",
      "When they're angry",
      "Write the policy",
+     "Check that your answers are consistent",
      "Deliver",
      "Related skills"
     ],
@@ -1010,14 +1105,14 @@
     "get": [
      "Who to talk to, and an invitation",
      "Questions about what people did",
-     "A way to bring the notes together"
+     "A practice interview, and two readers for the notes"
     ],
     "keywords": [
      "churn interview",
      "user research questions"
     ],
     "description": "Plans customer interviews and writes the invitation, the questions and the notes format for churn, onboarding, pricing or product discovery, using past behavior instead of opinions. Use when someone asks for customer interview questions, a churn interview, user research questions, a customer discovery script, jobs to be done questions, or help summarizing interview notes.",
-    "words": 780,
+    "words": 1048,
     "outline": [
      "Start with the decision",
      "Choose people",
@@ -1026,6 +1121,8 @@
      "Ask better",
      "Notes",
      "Bring it together",
+     "Practise the guide before you use it",
+     "Read the notes twice",
      "Deliver",
      "Related skills"
     ],
@@ -1043,7 +1140,7 @@
     "try": "We had 50 promoters, 30 passives and 20 detractors. Is that better than last quarter's 26?",
     "get": [
      "The question, timing and follow-ups",
-     "A script with the margin of error",
+     "How many answers you need, and the margin",
      "Emails to unhappy customers"
     ],
     "keywords": [
@@ -1051,7 +1148,7 @@
      "CSAT"
     ],
     "description": "Sets up an NPS survey for a SaaS company, with the exact question, follow-ups, timing and who to ask, then calculates the score with its margin of error and turns comments into action. Use when someone asks about Net Promoter Score, NPS questions, an NPS calculator, detractor follow-up emails, CSAT or CES surveys, or how to read NPS results.",
-    "words": 675,
+    "words": 954,
     "outline": [
      "Is NPS the right question?",
      "The survey",
@@ -1059,6 +1156,9 @@
      "Calculate",
      "Read the comments",
      "Follow up",
+     "Plan how many you need",
+     "Check before you believe a change",
+     "See if the score means anything here",
      "Don't",
      "Report",
      "Related skills"
@@ -1066,6 +1166,7 @@
     "excerpt": "> Hi {{first_name}},\n>\n> Thanks for the honest score. You wrote that {{their_point}}.\n>\n> {{specific_answer_or_question}}\n>\n> I'm working on this myself, so reply to me directly.\n>\n> {{sender}}",
     "files": [
      "SKILL.md",
+     "assets/sample-answers.csv",
      "scripts/nps.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/nps-survey/SKILL.md",
@@ -1079,14 +1180,14 @@
     "get": [
      "Patterns with links and counts",
      "The words customers use",
-     "Warnings about biased sources"
+     "Checks of every link and the opposite view"
     ],
     "keywords": [
      "competitor reviews",
      "voice of customer"
     ],
     "description": "Studies public reviews and discussions of a product or its competitors, from sites such as G2, Capterra, Trustpilot, app stores and Reddit, to find what customers struggle with, why they switch and the words they use. Use when someone asks for review analysis, competitor review research, voice of customer research, customer language for copy, or what people complain about with a competitor.",
-    "words": 623,
+    "words": 838,
     "outline": [
      "Set the question",
      "Collect",
@@ -1094,6 +1195,7 @@
      "Sort",
      "Quotes",
      "Use it",
+     "Split the reading, then check it",
      "Report",
      "Related skills"
     ],
@@ -1112,14 +1214,14 @@
     "get": [
      "Emails for each kind of request",
      "Questions that get specific answers",
-     "Permission and honest editing"
+     "Permission, and a test by a doubtful buyer"
     ],
     "keywords": [
      "case study",
      "review request"
     ],
     "description": "Writes testimonial request emails, customer review requests and case study invitations, with questions that lead to specific answers, a permission step and honest editing rules. Use when someone asks how to get testimonials, a review request email, a case study email or interview questions, social proof, or permission to use a customer quote.",
-    "words": 715,
+    "words": 1023,
     "outline": [
      "Which one?",
      "Who and when",
@@ -1128,17 +1230,300 @@
      "Edit honestly",
      "Rewards and rules",
      "Use it well",
+     "Check who you're about to ask",
      "Deliver",
      "Related skills"
     ],
     "excerpt": "> **Subject:** Can we quote you?\n>\n> Hi {{first_name}},\n>\n> You wrote this last week:\n>\n> > \"{{exact_words}}\"\n>\n> Could we put it on our website with your name, role and company? Just reply \"yes\", or change anything you like. \"No\" is fine too.\n>\n> {{sender}}",
     "files": [
-     "SKILL.md"
+     "SKILL.md",
+     "assets/sample-sequence.json",
+     "assets/test-customers.json",
+     "scripts/test_emails.py"
     ],
     "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/testimonial-request/SKILL.md",
     "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/testimonial-request.zip"
    }
   ],
   "url": "https://github.com/ElC-byte/Lokuna-tools/tree/main/packs/customer-feedback#readme"
+ },
+ {
+  "id": "agent-teams",
+  "title": "Agent teams",
+  "line": "Send several AI agents to test, react or research, then get one answer.",
+  "skills": [
+   {
+    "name": "cancel-flow-stress-test",
+    "title": "Cancel flow stress test",
+    "line": "Send 8 different customers through your real cancel flow, and see where it breaks.",
+    "try": "Stress test our cancel flow. The test site is staging.example.com, Stripe is in test mode, and I have 8 test accounts. We offer a pause and a smaller plan.",
+    "get": [
+     "8 customer profiles, then a round that tries to break it",
+     "A check that billing really stopped",
+     "Fixes in order, with screenshots"
+    ],
+    "keywords": [
+     "test cancellation flow",
+     "cancel flow qa"
+    ],
+    "description": "Sends eight different customer profiles through a real cancel flow in a browser, tries to break it in a second round, checks what billing recorded, and ranks what to fix. Use when someone wants to test, QA, red team or stress test a cancellation flow, check that cancelling really works in Stripe, find out where people get stuck when they cancel, or try a cancel flow before launch. It tests a flow that exists. For designing one, use cancel-flow-design.",
+    "words": 1233,
+    "outline": [
+     "Before you start",
+     "1. Write down what should happen",
+     "2. Round one: eight customers",
+     "3. Finish what they couldn't",
+     "4. Round two: try to break it",
+     "5. Check billing yourself",
+     "6. Score it",
+     "The report",
+     "What this can't tell you",
+     "Related skills"
+    ],
+    "excerpt": "| You have | What you can test |\n| --- | --- |\n| Browser, test accounts, billing access | Everything |\n| Browser and test accounts, no billing access | Screens only. Report billing as \"not checked\". |\n| Screenshots or code | A walkthrough on paper. Call it a review, not a test. |",
+    "files": [
+     "SKILL.md",
+     "assets/sample-run.json",
+     "references/agent-brief.md",
+     "references/profiles.md",
+     "scripts/score_runs.py"
+    ],
+    "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/cancel-flow-stress-test/SKILL.md",
+    "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/cancel-flow-stress-test.zip"
+   },
+   {
+    "name": "customer-panel",
+    "title": "Customer panel",
+    "line": "Test a price, email or page on 20 to 50 simulated customers before real ones see it.",
+    "try": "We want to raise Pro from $59 to $69. Here's our customer file with plan, months and usage. What will people object to?",
+    "get": [
+     "A panel in the same proportions as your customers",
+     "A check against a past change you know the result of",
+     "The objections, and questions for real customers"
+    ],
+    "keywords": [
+     "synthetic users",
+     "ai focus group"
+    ],
+    "description": "Builds a panel of 20 to 50 simulated customers in the same proportions as the real ones, has each answer alone, compares two versions of a change, and checks the panel against a past change before trusting it. Use when someone wants to test a price change, plan, email, cancel page, landing page or feature before customers see it, asks \"how would our customers react\", or wants synthetic users, simulated customers, a virtual focus group or an objection check.",
+    "words": 1135,
+    "outline": [
+     "Ask for",
+     "1. Build the panel",
+     "2. Check it against the past",
+     "3. Ask each seat alone",
+     "4. Count, then read",
+     "5. Push back once",
+     "The report",
+     "Rules",
+     "Related skills"
+    ],
+    "excerpt": "| Question | Can a panel help? |\n| --- | --- |\n| \"What will people be upset about?\" | Yes. It's the best use. |\n| \"Is this email clear?\" | Yes. If seats misread it, people will too. |\n| \"Which version gets fewer objections?\" | Roughly |\n| \"Which customers need their own message?\" | Roughly. Then ask three of them. |\n| \"How many will leave?\" | No. Test it on a small real group. |\n| \"What price is right?\" | No |",
+    "files": [
+     "SKILL.md",
+     "assets/sample-customers.csv",
+     "references/seat-brief.md",
+     "scripts/panel.py"
+    ],
+    "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/customer-panel/SKILL.md",
+    "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/customer-panel.zip"
+   },
+   {
+    "name": "competitor-war-room",
+    "title": "Competitor war room",
+    "line": "Put one agent on each competitor, and have another check every claim.",
+    "try": "Run a war room on our 3 main competitors. We sell a $49 scheduling tool to clinics, and we lose most deals on price.",
+    "get": [
+     "Claims with a link and a date, or they're thrown out",
+     "A one-page sales sheet for each competitor",
+     "Next month, only what changed"
+    ],
+    "keywords": [
+     "competitor analysis",
+     "battlecard"
+    ],
+    "description": "Runs one research agent per competitor across pricing, features, recent changes, hiring and complaints, has a separate checker reject any claim without a dated link, then role-plays each rival trying to win your customers. Use when someone wants a competitor analysis, competitive intelligence, a battlecard or sales sheet, a comparison table, \"how do we compare to\", or a monthly report of what competitors changed.",
+    "words": 953,
+    "outline": [
+     "Ask for",
+     "1. One agent per competitor",
+     "2. A checker who didn't do the research",
+     "3. Let each rival attack",
+     "4. Find the gaps",
+     "What to deliver",
+     "Next month",
+     "Related skills"
+    ],
+    "excerpt": "| Topic | Look at | Watch out for |\n| --- | --- | --- |\n| `pricing` | Pricing page, billing help pages, terms | Yearly prices shown as monthly. Seat minimums. Fees on overage. |\n| `features` | Help pages and docs, before the marketing page | \"Coming soon\", and features only on the top plan |\n| `changes` | Changelog, blog, app store updates | A launch post isn't proof that it's available |\n| `hiring` | Their careers page | One job post is a hint. Three for the same thing is a direction. |\n| `complaints` | Reviews with 2 to 4 stars, forums, status page | One angry person. Look for the same thing from different people. |\n| `positioning` | Homepage headline, who it says it's for | What they said a year ago |",
+    "files": [
+     "SKILL.md",
+     "assets/sample-claims.json",
+     "references/agent-briefs.md",
+     "scripts/claims.py"
+    ],
+    "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/competitor-war-room/SKILL.md",
+    "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/competitor-war-room.zip"
+   }
+  ],
+  "url": "https://github.com/ElC-byte/Lokuna-tools/tree/main/packs/agent-teams#readme"
+ },
+ {
+  "id": "founders-and-ai",
+  "title": "Founders and AI",
+  "line": "Test your plan, find your first customers, and price and check an AI product.",
+  "skills": [
+   {
+    "name": "grill-my-startup",
+    "title": "Grill my startup",
+    "line": "Answer hard questions one at a time, and find the guess that could sink the plan.",
+    "try": "Grill me. I'm building an AI meal planner for busy parents at $9 a month, and 400 people are on the waiting list.",
+    "get": [
+     "One question at a time, with follow-ups",
+     "What's proven, guessed or contradicted",
+     "A one-week test for your 3 riskiest guesses"
+    ],
+    "keywords": [
+     "validate startup idea",
+     "grill me"
+    ],
+    "description": "Interviews a founder one hard question at a time across problem, buyer, proof, price, reaching customers, competition and money, marks each answer as proven, guessed or contradicted, and ends with the three riskiest guesses and a cheap test for each. Use when someone says \"grill me\", \"poke holes in my idea\", \"is this startup idea good\", \"challenge my business\", wants to validate an idea, or is preparing for investors, a launch or a big bet.",
+    "words": 1005,
+    "outline": [
+     "How to run it",
+     "Judge the answer, not the confidence",
+     "Keep the record",
+     "Tone",
+     "When to stop",
+     "The result",
+     "Next time",
+     "Related skills"
+    ],
+    "excerpt": "| They say | It's | Ask next |\n| --- | --- | --- |\n| \"14 people paid, 11 renewed\" | **Proven** | \"What do the 3 who left have in common?\" |\n| \"Everyone we talk to loves it\" | **Guess** | \"Who was the last one? What did they do the next day?\" |\n| \"The market is $40 billion\" | **Not an answer** | \"Name ten companies that would buy this month.\" |\n| \"There's no competition\" | **Guess** | \"What did your last customer use before you?\" |\n| \"We'll do content and SEO\" | **Guess** | \"Where did your last five customers come from?\" |\n| \"Users would pay $50\" | **Guess** | \"Has anyone? What stopped them?\" |\n| \"I don't know\" | **Honest** | Note it, thank them, move on |",
+    "files": [
+     "SKILL.md",
+     "references/questions.md"
+    ],
+    "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/grill-my-startup/SKILL.md",
+    "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/grill-my-startup.zip"
+   },
+   {
+    "name": "first-100-customers",
+    "title": "First 100 customers",
+    "line": "Find people who have the problem now, and get from customer 1 to 100.",
+    "try": "I launched a $19 invoice tool for photographers last week and got no customers. Find me the first 20 people to talk to.",
+    "get": [
+     "A plan for each stage, from 1 to 100",
+     "People with a link, a reason and a draft message",
+     "A weekly check on which channel to drop"
+    ],
+    "keywords": [
+     "first customers",
+     "find early adopters"
+    ],
+    "description": "Builds a staged plan to get from customer 1 to 100, finds people who are publicly describing the problem now, scores each lead with a link and reason, drafts a personal message for each, and tracks which channels to keep or drop. Use when someone asks how to get first customers, first users, early adopters or beta users, how to find leads for a new product, where their customers are online, or what to do after launching to silence.",
+    "words": 1089,
+    "outline": [
+     "Ask for",
+     "The three stages",
+     "1. Describe the moment, not the person",
+     "2. Search",
+     "3. Score",
+     "4. Write to them",
+     "5. After each yes",
+     "6. Every Friday",
+     "Deliver",
+     "Related skills"
+    ],
+    "excerpt": "| | 1 to 10: by hand | 10 to 30: repeat | 30 to 100: one channel |\n| --- | --- | --- | --- |\n| Goal | Learn why people pay | Do it again on purpose | Make it work without you in every step |\n| Do | Write to people one by one. Set it up for them. | Go back to where the best ones came from | Put most of the time into the one channel that's working |\n| Don't | Ads, automation, a big launch | Add new kinds of customers | Start a second channel before the first is steady |\n| Move on when | 10 people paid, and at least 5 give the same reason | One source has brought 10 or more, and they're still using it | You can roughly predict next month |",
+    "files": [
+     "SKILL.md",
+     "assets/leads-template.csv",
+     "assets/log-template.csv",
+     "references/outreach.md",
+     "scripts/leads.py"
+    ],
+    "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/first-100-customers/SKILL.md",
+    "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/first-100-customers.zip"
+   },
+   {
+    "name": "ai-pricing-margins",
+    "title": "AI pricing and margins",
+    "line": "See which customers cost you more in AI than they pay, and test better prices.",
+    "try": "Here's last month's customers and AI usage. Are we losing money on anyone, and should we charge per seat or with credits?",
+    "get": [
+     "Profit for each plan and customer",
+     "Prices tested on your own customers",
+     "What happens if usage triples"
+    ],
+    "keywords": [
+     "ai pricing",
+     "llm cost per user"
+    ],
+    "description": "Works out the real AI cost and profit of each customer from usage data, finds customers and plans that lose money, and tests seat, credit, usage and hybrid prices on the same customers, including three times the usage and model price changes. Use when someone asks how to price an AI product, about AI gross margin, token costs or LLM unit economics, credits or usage-based pricing, or fears that heavy or free users cost more than they pay.",
+    "words": 1043,
+    "outline": [
+     "Ask for",
+     "1. Set up the files",
+     "2. Run it",
+     "3. Read it in this order",
+     "4. Lower the cost before raising the price",
+     "5. Test prices",
+     "6. Recommend",
+     "Rules",
+     "Related skills"
+    ],
+    "excerpt": "| Model | Fits when | Breaks when |\n| --- | --- | --- |\n| Per seat | Use grows with people | One person automates everything |\n| Credits | Actions differ a lot in cost | Nobody knows what a credit gets them |\n| Pay for use | Buyers know their volume and like control | Bills surprise people |\n| Base plus extra use | Most products with both light and heavy users | The included amount is so low that everyone pays extra |",
+    "files": [
+     "SKILL.md",
+     "assets/sample-customers.csv",
+     "assets/sample-plans.json",
+     "assets/sample-rates.json",
+     "assets/sample-usage.csv",
+     "references/pricing-models.md",
+     "scripts/margins.py"
+    ],
+    "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/ai-pricing-margins/SKILL.md",
+    "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/ai-pricing-margins.zip"
+   },
+   {
+    "name": "ai-feature-evals",
+    "title": "AI feature evals",
+    "line": "Know if a new prompt or model made your AI feature better or worse.",
+    "try": "I changed the prompt for our support bot. Build a test set from these 40 tickets and tell me if the new version is better.",
+    "get": [
+     "Test cases from real failures and attacks",
+     "A check that the AI grader agrees with you",
+     "Ship, don't ship or not clear, with reasons"
+    ],
+    "keywords": [
+     "llm evals",
+     "prompt testing"
+    ],
+    "description": "Builds a small test set from real failures for an AI feature, checks answers with code first and a grader second, tests the grader against human marks, and compares the old and new version on quality, cost and speed with a ship or don't ship answer. Use when someone changes a prompt or model, asks how to test or evaluate an LLM feature, chatbot or agent, wants evals, an LLM judge or regression tests for prompts, or says their AI got worse.",
+    "words": 1020,
+    "outline": [
+     "Ask for",
+     "1. Write 30 to 50 cases",
+     "2. Check with code whatever code can check",
+     "3. Run both versions",
+     "4. Test the grader before you trust it",
+     "5. Compare",
+     "6. Fix the cause",
+     "The report",
+     "Keep it alive",
+     "Related skills"
+    ],
+    "excerpt": "| Group | Share | Where from |\n| --- | --- | --- |\n| `normal` | 40% | Common requests, in the messy way people really type |\n| `failed before` | 25% | Support tickets, thumbs down, bugs. Each one stays forever. |\n| `edge` | 20% | Empty, very long, another language, two requests in one, missing information |\n| `should refuse` | 5% | Outside its job, or it doesn't know |\n| `attack` | 10% | Attempts to change its instructions, get its prompt or see other data, including text hidden inside a document it reads |",
+    "files": [
+     "SKILL.md",
+     "assets/sample-cases.jsonl",
+     "references/grader.md",
+     "scripts/evals.py"
+    ],
+    "url": "https://github.com/ElC-byte/Lokuna-tools/blob/main/skills/ai-feature-evals/SKILL.md",
+    "zip": "https://github.com/ElC-byte/Lokuna-tools/raw/main/dist/ai-feature-evals.zip"
+   }
+  ],
+  "url": "https://github.com/ElC-byte/Lokuna-tools/tree/main/packs/founders-and-ai#readme"
  }
 ]

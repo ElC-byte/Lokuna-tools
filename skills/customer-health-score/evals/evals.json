@@ -16,6 +16,15 @@
         "Suggests candidates and says they must be tested on their own history",
         "Warns about using information from after the snapshot"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Is this result solid enough to show our investors?",
+      "expectations": [
+        "Checks some rows by hand against the source",
+        "Offers another explanation",
+        "Says what's too small to conclude"
+      ]
     }
   ]
 }

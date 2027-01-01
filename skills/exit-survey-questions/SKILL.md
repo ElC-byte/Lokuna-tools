@@ -73,6 +73,27 @@ Save the option's fixed code, not its label, so you can reword it later. Also sa
 
 Add a warning near the text box if people might type personal details, and limit who can read the answers.
 
+## Try the options on real answers
+
+A list of options looks complete until people use it. Test it before launch:
+
+1. Take 30 old cancel messages, support emails or reviews, with names removed. Without those, use the examples below.
+2. Give them to **two fresh agents separately**, with only the options. Each one picks an option for every message.
+3. Compare the picks.
+
+| What you see | Fix |
+| --- | --- |
+| The two pick different options for the same message | Those options overlap. Reword or merge them. |
+| More than about 1 in 7 goes to "Something else" | An option is missing. Read those messages to find it. |
+| One option gets nearly everything | It's too broad to act on. Split it. |
+| An option gets nothing | Drop it, unless you're watching for something new |
+
+Messages that are hard on purpose: "Too pricey for how little I use it" (price or use?), "Couldn't get the import to work so I went back to Excel" (hard to use, not working or switching?), "My boss decided" (none of them?), "Project's over" (only needed it for a while).
+
+If there are no real messages, say that the options are untested, and look at the first 50 answers after launch.
+
+**Check the decision too.** For each option, write what the team would do if 40% chose it. If two options lead to the same action, you only need one. If one leads to nothing, it's there out of curiosity.
+
 ## Deliver
 
 The question, the options with codes, the follow-ups, where it goes, what to record, and the decision each option informs. When answers come in, use `cancellation-reason-analysis`.

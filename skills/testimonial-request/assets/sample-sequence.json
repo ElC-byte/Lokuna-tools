@@ -1,0 +1,48 @@
+{
+ "note": "An example with a made-up product. Replace the facts, the emails and the events with yours.",
+ "facts": {
+  "follow_up": "one"
+ },
+ "per_customer": [
+  "first_name",
+  "exact_words",
+  "result"
+ ],
+ "max_emails": 5,
+ "max_words": 130,
+ "emails": [
+  {
+   "id": "can we quote you",
+   "subject": "Can we quote you?",
+   "body": "Hi {{first_name}},\n\nYou wrote this last week:\n\n\"{{exact_words}}\"\n\nCould we put it on our website with your name, role and company? \"No\" is fine too.\n\nAna",
+   "after": "said_something_good",
+   "day": 3,
+   "not_if": [
+    "open_ticket",
+    "asked_before",
+    "employee"
+   ],
+   "stop_if": [
+    "said_yes",
+    "said_no"
+   ]
+  },
+  {
+   "id": "follow-up",
+   "subject": "Your words on our website",
+   "body": "Hi {{first_name}},\n\nIs it fine for us to use the line you wrote about {{result}}? If I don't hear from you, we won't use it.\n\nAna",
+   "after": "said_something_good",
+   "day": 10,
+   "not_if": [
+    "open_ticket",
+    "asked_before",
+    "employee"
+   ],
+   "stop_if": [
+    "said_yes",
+    "said_no",
+    "replied"
+   ]
+  }
+ ]
+}

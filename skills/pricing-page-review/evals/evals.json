@@ -9,6 +9,15 @@
         "Points out missing cancel, trial or limits information",
         "Doesn't invent a policy or score"
       ]
+    },
+    {
+      "id": 2,
+      "prompt": "Is our pricing clear? Here's the page.",
+      "expectations": [
+        "Works out an exact bill for several buyers",
+        "Quotes the line that misled a buyer",
+        "Tests the rewrite again"
+      ]
     }
   ]
 }

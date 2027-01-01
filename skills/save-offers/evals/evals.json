@@ -17,6 +17,15 @@
         "Has an end date and a way to continue cancelling",
         "Mentions resumes_at or that a pause without an end stays open"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "62% accepted our 50% discount. Should we roll it out?",
+      "expectations": [
+        "Says acceptance isn't a save",
+        "Asks for a group that didn't see the offer",
+        "Gives the number of real saves needed"
+      ]
     }
   ]
 }
